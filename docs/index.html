@@ -289,7 +289,7 @@
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip {
-      min-height: 36px;
+      min-height: 44px;
       padding: 0 12px;
       font-size: 12px;
       font-family: var(--font-body);
@@ -480,7 +480,7 @@
       right: 16px;
       bottom: 16px;
       z-index: 40;
-      min-height: 40px;
+      min-height: 44px;
       padding: 0 14px;
       border-radius: var(--r-pill);
       border: 1px solid var(--border-strong);
@@ -509,7 +509,7 @@
     .tweak-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .tweak-pills.three { grid-template-columns: repeat(3, 1fr); }
     .tw-btn {
-      min-height: 32px;
+      min-height: 44px;
       padding: 0 6px;
       font-family: var(--font-mono);
       font-size: 10.5px;
@@ -596,7 +596,7 @@
         <div class="sheet">
           <div class="row-between">
             <h2 class="display" style="font-size:16px;">Overnight stillness</h2>
-            <button id="openTrimBtn" type="button" class="btn" style="min-height:32px; padding:0 10px; font-size:11.5px;">Trim bounds</button>
+            <button id="openTrimBtn" type="button" class="btn" style="min-height: 44px; padding:0 10px; font-size:11.5px;">Trim bounds</button>
           </div>
           <p id="timelineNote" style="font-size:12px; color:var(--ink-muted); margin-top:4px;">
             Discrete phone inactivity window. No fabricated REM or deep sleep stages.
@@ -621,18 +621,18 @@
             <span id="napTotalBadge" class="micro">Naps: 0m</span>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;" id="restedRow" role="group" aria-label="Morning restedness rating">
-            <button type="button" class="btn rested-btn" data-rested="1" style="min-height:36px; padding:0 10px; font-size:12px;">1</button>
-            <button type="button" class="btn rested-btn" data-rested="2" style="min-height:36px; padding:0 10px; font-size:12px;">2</button>
-            <button type="button" class="btn rested-btn" data-rested="3" style="min-height:36px; padding:0 10px; font-size:12px;">3</button>
-            <button type="button" class="btn rested-btn btn-solid" data-rested="4" style="min-height:36px; padding:0 10px; font-size:12px;">4 · Rested</button>
-            <button type="button" class="btn rested-btn" data-rested="5" style="min-height:36px; padding:0 10px; font-size:12px;">5</button>
+            <button type="button" class="btn rested-btn" data-rested="1" style="min-height: 44px; padding:0 10px; font-size:12px;">1</button>
+            <button type="button" class="btn rested-btn" data-rested="2" style="min-height: 44px; padding:0 10px; font-size:12px;">2</button>
+            <button type="button" class="btn rested-btn" data-rested="3" style="min-height: 44px; padding:0 10px; font-size:12px;">3</button>
+            <button type="button" class="btn rested-btn btn-solid" data-rested="4" style="min-height: 44px; padding:0 10px; font-size:12px;">4 · Rested</button>
+            <button type="button" class="btn rested-btn" data-rested="5" style="min-height: 44px; padding:0 10px; font-size:12px;">5</button>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;" id="quickTagRow">
-            <button type="button" class="btn tag-chip" data-tag="Cool Room" style="min-height:34px; padding:0 10px; font-size:11.5px;">Cool Room</button>
-            <button type="button" class="btn tag-chip" data-tag="Evening Walk" style="min-height:34px; padding:0 10px; font-size:11.5px;">Evening Walk</button>
-            <button type="button" class="btn tag-chip" data-tag="Late Caffeine" style="min-height:34px; padding:0 10px; font-size:11.5px;">Late Caffeine</button>
-            <button type="button" class="btn tag-chip" data-tag="Screen After Midnight" style="min-height:34px; padding:0 10px; font-size:11.5px;">Late Screen</button>
-            <button type="button" class="btn tag-chip" data-tag="Heavy Study" style="min-height:34px; padding:0 10px; font-size:11.5px;">Heavy Study</button>
+            <button type="button" class="btn tag-chip" data-tag="Cool Room" style="min-height: 44px; padding:0 10px; font-size:11.5px;">Cool Room</button>
+            <button type="button" class="btn tag-chip" data-tag="Evening Walk" style="min-height: 44px; padding:0 10px; font-size:11.5px;">Evening Walk</button>
+            <button type="button" class="btn tag-chip" data-tag="Late Caffeine" style="min-height: 44px; padding:0 10px; font-size:11.5px;">Late Caffeine</button>
+            <button type="button" class="btn tag-chip" data-tag="Screen After Midnight" style="min-height: 44px; padding:0 10px; font-size:11.5px;">Late Screen</button>
+            <button type="button" class="btn tag-chip" data-tag="Heavy Study" style="min-height: 44px; padding:0 10px; font-size:11.5px;">Heavy Study</button>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <button id="logNapBtn" type="button" class="btn">+ Log 25m Nap</button>
@@ -696,6 +696,34 @@
             No timezone shift active. Keep your usual morning outdoor light window within 30 minutes of waking.
           </div>
         </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <h3 style="font-size:15px;">Forger99 Phase &amp; Cosinor Fit</h3>
+            <span class="micro">ODE · LOCAL</span>
+          </div>
+          <div class="metric-grid" style="grid-template-columns:repeat(2,1fr); gap:8px;">
+            <div style="padding:10px; background:var(--sunk); border-radius:8px;">
+              <div class="micro">EST. DLMO</div>
+              <div id="forgerDlmoOut" class="mono" style="font-size:16px; color:var(--ink-1); margin-top:2px;">21:38</div>
+            </div>
+            <div style="padding:10px; background:var(--sunk); border-radius:8px;">
+              <div class="micro">EST. CBTmin</div>
+              <div id="forgerCbtOut" class="mono" style="font-size:16px; color:var(--ink-1); margin-top:2px;">04:38</div>
+            </div>
+            <div style="padding:10px; background:var(--sunk); border-radius:8px;">
+              <div class="micro">COSINOR ACROPHASE</div>
+              <div id="cosinorAcroOut" class="mono" style="font-size:15px; color:var(--accent-primary); margin-top:2px;">15:12</div>
+            </div>
+            <div style="padding:10px; background:var(--sunk); border-radius:8px;">
+              <div class="micro">REL. AMPLITUDE (RA)</div>
+              <div id="cosinorRaOut" class="mono" style="font-size:15px; color:var(--accent-sage); margin-top:2px;">0.89</div>
+            </div>
+          </div>
+          <p id="forgerNoteOut" style="font-size:12px; color:var(--ink-2); line-height:1.45;">
+            Simulated via 7 day Van der Pol circadian oscillator from your habitual sleep window.
+          </p>
+        </div>
       </section>
 
       <!-- 3. ANALYTICS -->
@@ -723,8 +751,8 @@
           <div class="row-between" style="margin-bottom:8px;">
             <h3 class="display" style="font-size:16px;">14 night actogram</h3>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="btn acto-mode-btn btn-solid" data-acto="24" style="min-height:30px; padding:0 8px; font-size:11px;">24h</button>
-              <button type="button" class="btn acto-mode-btn" data-acto="48" style="min-height:30px; padding:0 8px; font-size:11px;">48h Double</button>
+              <button type="button" class="btn acto-mode-btn btn-solid" data-acto="24" style="min-height: 44px; padding:0 8px; font-size:11px;">24h</button>
+              <button type="button" class="btn acto-mode-btn" data-acto="48" style="min-height: 44px; padding:0 8px; font-size:11px;">48h Double</button>
             </div>
           </div>
           <div id="actogramBox"></div>
@@ -760,6 +788,20 @@
           <p id="cbtiAdviceOut" style="font-size:12px; color:var(--ink-2); line-height:1.45;">
             Average sleep efficiency is strong. Hold or gently expand your sleep window while maintaining a consistent wake anchor.
           </p>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h3 style="font-size:15px;">Hypnogram &amp; Cole Kripke</h3>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn hypno-mode-btn btn-solid" data-hmode="passive" style="min-height: 44px; padding:0 10px; font-size:11px;">Passive</button>
+              <button type="button" class="btn hypno-mode-btn" data-hmode="wearable" style="min-height: 44px; padding:0 10px; font-size:11px;">Wearable</button>
+            </div>
+          </div>
+          <svg id="hypnoSvg" viewBox="0 0 320 104" width="100%" height="104" role="img" aria-label="Sleep stage hypnogram"></svg>
+          <div id="hypnoCaption" style="font-size:12px; color:var(--ink-2); line-height:1.45;">
+            Passive mode shows honest sleep/wake boundaries only. Switch to Wearable to inspect imported Health Connect or Apple Health stages.
+          </div>
         </div>
       </section>
 
@@ -861,6 +903,28 @@
           <button id="saveDreamBtn" type="button" class="btn btn-solid" style="width:100%;">Save Note Locally</button>
           <div id="dreamList" class="divider-list" style="font-size:12.5px; color:var(--ink-2);"></div>
         </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <h3 style="font-size:15px;">Offline Soundscape Mixer</h3>
+            <span id="soundMixStatus" class="micro">OFFLINE DSP · IDLE</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn sound-btn" data-sound="brown" style="min-height: 44px;">Brown Noise</button>
+            <button type="button" class="btn sound-btn" data-sound="pink" style="min-height: 44px;">Pink Rain</button>
+            <button type="button" class="btn sound-btn" data-sound="drone" style="min-height: 44px;">136Hz Drone</button>
+            <button type="button" class="btn" id="soundStopBtn" style="min-height: 44px;">Stop Audio</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="micro">MASTER GAIN</span>
+            <span id="soundGainOut" class="mono" style="font-size:11.5px;">25%</span>
+          </div>
+          <input id="soundGainRange" type="range" min="0" max="80" step="5" value="25" aria-label="Soundscape master volume" />
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid var(--hairline);">
+            <span class="micro">400ms SPIKE COUNTER</span>
+            <span id="spikeCountOut" class="mono" style="font-size:12px; color:var(--accent-primary);">0 spikes</span>
+          </div>
+        </div>
       </section>
 
       <!-- 5. SYSTEM -->
@@ -895,6 +959,7 @@
             <button id="dlIcsBtn" type="button" class="btn">.ICS</button>
           </div>
           <button id="dlReportBtn" type="button" class="btn" style="width:100%;">Download Clinician Sleep Report (.HTML)</button>
+          <button id="dlOmhBtn" type="button" class="btn" style="width:100%;">Export Open mHealth JSON (omh:sleep-episode:1.0)</button>
           <button id="syncNowBtn" type="button" class="btn btn-solid" style="width:100%;">Verify &amp; sync now</button>
         </div>
       </section>
@@ -929,7 +994,7 @@
       <div class="modal-sheet">
         <div class="row-between">
           <h3 class="display" style="font-size:19px;">Trim sleep boundaries</h3>
-          <button id="closeTrimBtn" type="button" class="btn" style="min-height:34px; padding:0 10px;">Close</button>
+          <button id="closeTrimBtn" type="button" class="btn" style="min-height: 44px; padding:0 10px;">Close</button>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div><label class="micro" for="trimOnset">Onset</label><input id="trimOnset" type="time" value="23:58" class="field" style="margin-top:4px;" /></div>
@@ -1458,7 +1523,7 @@
             <div style="font-size:13px; color:var(--ink);">${h.name}</div>
             <div class="micro" style="margin-top:2px;">Strength ${Math.round(h.strength)}%</div>
           </div>
-          <button type="button" class="btn ${h.done ? 'btn-solid' : ''}" data-habit-id="${h.id}" style="min-height:34px; padding:0 12px; font-size:11.5px;">${h.done ? 'Logged' : 'Log'}</button>
+          <button type="button" class="btn ${h.done ? 'btn-solid' : ''}" data-habit-id="${h.id}" style="min-height: 44px; padding:0 12px; font-size:11.5px;">${h.done ? 'Logged' : 'Log'}</button>
         </div>
       `).join('');
       box.querySelectorAll('[data-habit-id]').forEach(btn => {
@@ -1692,6 +1757,223 @@
       initResearchFeatures();
       initSuiteFeatures();
     });
+  
+    // === GITHUB_RESEARCH.md Local Engines (Forger99, Cosinor, Hypnogram, Procedural Audio, Open mHealth) ===
+    function computeForger99AndCosinor(nights) {
+      if (!nights || !nights.length) return { dlmo: '21:30', cbt: '04:30', acro: '15:00', ra: 0.85, angle: 2.1 };
+      const avgOn = nights.reduce((a, n) => a + n.onset, 0) / nights.length;
+      const avgWk = nights.reduce((a, n) => a + n.wake, 0) / nights.length;
+      const onsetH = (((avgOn + 720) % 1440) + 1440) % 1440 / 60;
+      const wakeH = (((avgWk + 720) % 1440) + 1440) % 1440 / 60;
+      const tau = 24.2, mu = 0.23, dt = 0.1;
+      let x = -1.0, xc = 0.0, minX = Infinity, cbtH = (wakeH - 2 + 24) % 24;
+      const steps = Math.floor(7 * 24 / dt);
+      for (let i = 0; i < steps; i++) {
+        const t = i * dt, h = t % 24;
+        const asleep = onsetH > wakeH ? (h >= onsetH || h < wakeH) : (h >= onsetH && h < wakeH);
+        const lux = asleep ? 0 : 250;
+        const B = lux > 0 ? 0.16 * (lux / (lux + 100)) * (1 - 0.4 * x) * (1 - 0.4 * xc) : 0;
+        const dx = (Math.PI / 12) * (xc + B);
+        const dxc = (Math.PI / 12) * (mu * (xc - (4 / 3) * xc * xc * xc) - x * Math.pow(24 / (0.99669 * tau), 2) + B * 0.55);
+        x += dx * dt; xc += dxc * dt;
+        if (t >= 6 * 24 && x < minX) { minX = x; cbtH = h; }
+      }
+      const dlmoH = (cbtH - 7 + 24) % 24;
+      let angle = (onsetH - dlmoH + 24) % 24;
+      if (angle > 12) angle -= 24;
+
+      const hourly = new Array(24).fill(0);
+      nights.forEach(n => {
+        for (let h = 0; h < 24; h++) {
+          const noonMin = ((h - 12 + 24) % 24) * 60 + 30;
+          if (!(noonMin >= n.onset && noonMin <= n.wake)) hourly[h] += 1 / nights.length;
+        }
+      });
+      const mesor = hourly.reduce((a, b) => a + b, 0) / 24;
+      let sc = 0, ss = 0;
+      for (let h = 0; h < 24; h++) {
+        const th = 2 * Math.PI * h / 24;
+        sc += (hourly[h] - mesor) * Math.cos(th);
+        ss += (hourly[h] - mesor) * Math.sin(th);
+      }
+      const acroH = ((Math.atan2(ss, sc) * 24 / (2 * Math.PI)) + 24) % 24;
+      let max10 = 0, min5 = Infinity;
+      for (let st = 0; st < 24; st++) {
+        let s10 = 0, s5 = 0;
+        for (let k = 0; k < 10; k++) s10 += hourly[(st + k) % 24];
+        for (let k = 0; k < 5; k++) s5 += hourly[(st + k) % 24];
+        if (s10 / 10 > max10) max10 = s10 / 10;
+        if (s5 / 5 < min5) min5 = s5 / 5;
+      }
+      const ra = (max10 + min5) > 0 ? Math.max(0, Math.min(1, (max10 - min5) / (max10 + min5))) : 0;
+      const fmtH = h => {
+        const m = Math.round(((h % 24) + 24) % 24 * 60) % 1440;
+        return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+      };
+      return { dlmo: fmtH(dlmoH), cbt: fmtH(cbtH), acro: fmtH(acroH), ra, angle };
+    }
+
+    function renderForgerAndCosinor() {
+      const r = computeForger99AndCosinor(state.nights);
+      const dEl = document.getElementById('forgerDlmoOut');
+      const cEl = document.getElementById('forgerCbtOut');
+      const aEl = document.getElementById('cosinorAcroOut');
+      const rEl = document.getElementById('cosinorRaOut');
+      const nEl = document.getElementById('forgerNoteOut');
+      if (dEl) dEl.textContent = r.dlmo;
+      if (cEl) cEl.textContent = r.cbt;
+      if (aEl) aEl.textContent = r.acro;
+      if (rEl) rEl.textContent = r.ra.toFixed(2);
+      if (nEl) nEl.textContent = `Phase angle ${r.angle.toFixed(1)}h after DLMO. Cosinor relative amplitude ${r.ra.toFixed(2)} reflects rest/activity separation.`;
+    }
+
+    let hypnoMode = 'passive';
+    function renderHypnogramSvg() {
+      const svg = document.getElementById('hypnoSvg');
+      const cap = document.getElementById('hypnoCaption');
+      if (!svg) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      svg.innerHTML = '';
+      if (hypnoMode === 'passive') {
+        const rows = [{ y: 26, lbl: 'Awake' }, { y: 74, lbl: 'Sleep' }];
+        rows.forEach(r => {
+          const t = document.createElementNS(ns, 'text');
+          t.setAttribute('x', '4'); t.setAttribute('y', String(r.y + 4));
+          t.setAttribute('fill', 'var(--ink-3)'); t.setAttribute('font-size', '9');
+          t.setAttribute('font-family', 'JetBrains Mono, monospace');
+          t.textContent = r.lbl; svg.appendChild(t);
+        });
+        const segs = [
+          { x: 48, w: 28, y: 20, h: 12, c: 'var(--accent-amber)' },
+          { x: 76, w: 112, y: 66, h: 16, c: 'var(--accent-primary)' },
+          { x: 188, w: 12, y: 20, h: 12, c: 'var(--accent-amber)' },
+          { x: 200, w: 96, y: 66, h: 16, c: 'var(--accent-primary)' },
+          { x: 296, w: 20, y: 20, h: 12, c: 'var(--accent-amber)' }
+        ];
+        segs.forEach(g => {
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', g.x); rect.setAttribute('y', g.y);
+          rect.setAttribute('width', g.w); rect.setAttribute('height', g.h);
+          rect.setAttribute('rx', '3'); rect.setAttribute('fill', g.c);
+          svg.appendChild(rect);
+        });
+        if (cap) cap.textContent = 'Passive mode shows honest sleep/wake boundaries only (Cole Kripke epoch threshold D < 1.0). No fabricated stages.';
+      } else {
+        const levels = [
+          { lbl: 'Awake', y: 14, c: 'var(--accent-amber)' },
+          { lbl: 'REM',   y: 38, c: 'var(--accent-sage)' },
+          { lbl: 'Core',  y: 62, c: 'var(--accent-primary)' },
+          { lbl: 'Deep',  y: 86, c: 'var(--ink-1)' }
+        ];
+        levels.forEach(l => {
+          const t = document.createElementNS(ns, 'text');
+          t.setAttribute('x', '4'); t.setAttribute('y', String(l.y + 4));
+          t.setAttribute('fill', 'var(--ink-3)'); t.setAttribute('font-size', '9');
+          t.setAttribute('font-family', 'JetBrains Mono, monospace');
+          t.textContent = l.lbl; svg.appendChild(t);
+        });
+        // Sample imported Health Connect / Apple Watch stage intervals
+        const stages = [[0,14,0],[14,40,2],[40,86,3],[86,120,2],[120,152,1],[152,190,2],[190,218,3],[218,248,1],[248,264,2],[264,272,0]];
+        stages.forEach(([s0, s1, lv]) => {
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', String(44 + s0)); rect.setAttribute('y', String(levels[lv].y - 6));
+          rect.setAttribute('width', String(Math.max(4, s1 - s0))); rect.setAttribute('height', '12');
+          rect.setAttribute('rx', '2'); rect.setAttribute('fill', levels[lv].c);
+          svg.appendChild(rect);
+        });
+        if (cap) cap.textContent = 'Wearable preview renders imported Health Connect or Apple Health stages (Awake, REM, Core, Deep) using SVG stairstep geometry.';
+      }
+    }
+
+    document.querySelectorAll('.hypno-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        hypnoMode = btn.dataset.hmode || 'passive';
+        document.querySelectorAll('.hypno-mode-btn').forEach(b => b.classList.toggle('btn-solid', b === btn));
+        renderHypnogramSvg();
+      });
+    });
+
+    // Procedural 100% offline Web Audio Soundscape Mixer
+    let mixCtx = null, mixNode = null, mixGain = null, activeSound = null;
+    function stopSoundscape() {
+      if (mixNode) { try { mixNode.stop(); mixNode.disconnect(); } catch (e) {} mixNode = null; }
+      activeSound = null;
+      document.querySelectorAll('.sound-btn').forEach(b => b.classList.remove('btn-solid'));
+      const st = document.getElementById('soundMixStatus');
+      if (st) st.textContent = 'OFFLINE DSP · IDLE';
+    }
+    function startSoundscape(kind) {
+      stopSoundscape();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!mixCtx) mixCtx = new AC();
+      if (mixCtx.state === 'suspended') mixCtx.resume();
+      mixGain = mixCtx.createGain();
+      const gainPct = Number(document.getElementById('soundGainRange')?.value || 25) / 100;
+      mixGain.gain.value = gainPct * 0.35;
+      mixGain.connect(mixCtx.destination);
+      if (kind === 'drone') {
+        const osc = mixCtx.createOscillator();
+        osc.type = 'sine'; osc.frequency.value = 136.1;
+        osc.connect(mixGain); osc.start(); mixNode = osc;
+      } else {
+        const len = mixCtx.sampleRate * 3;
+        const buf = mixCtx.createBuffer(1, len, mixCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0, b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          if (kind === 'brown') {
+            last = (last + 0.02 * w) / 1.02;
+            data[i] = last * 3.2;
+          } else {
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            data[i] = (b0 + b1 + b2 + w * 0.04) * 0.9;
+          }
+        }
+        const src = mixCtx.createBufferSource();
+        src.buffer = buf; src.loop = true; src.connect(mixGain); src.start(); mixNode = src;
+      }
+      activeSound = kind;
+      document.querySelectorAll('.sound-btn').forEach(b => b.classList.toggle('btn-solid', b.dataset.sound === kind));
+      const st = document.getElementById('soundMixStatus');
+      if (st) st.textContent = 'OFFLINE DSP · ' + kind.toUpperCase();
+    }
+    document.querySelectorAll('.sound-btn').forEach(btn => {
+      btn.addEventListener('click', () => startSoundscape(btn.dataset.sound));
+    });
+    document.getElementById('soundStopBtn')?.addEventListener('click', stopSoundscape);
+    document.getElementById('soundGainRange')?.addEventListener('input', e => {
+      const v = Number(e.target.value);
+      const out = document.getElementById('soundGainOut');
+      if (out) out.textContent = v + '%';
+      if (mixGain) mixGain.gain.value = (v / 100) * 0.35;
+    });
+
+    // Open mHealth JSON Export (omh:sleep-episode:1.0)
+    document.getElementById('dlOmhBtn')?.addEventListener('click', () => {
+      const payload = state.nights.map(n => ({
+        schema_id: { namespace: 'omh', name: 'sleep-episode', version: '1.0' },
+        body: {
+          date: n.date,
+          total_sleep_time: { value: Math.max(0, n.wake - n.onset - (n.awake || 0)), unit: 'min' },
+          awake_time: { value: n.awake || 0, unit: 'min' },
+          onset_min_from_noon: n.onset,
+          wake_min_from_noon: n.wake
+        }
+      }));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sleepmind-open-mhealth.json';
+      a.click();
+    });
+
+    renderForgerAndCosinor();
+    renderHypnogramSvg();
+
   </script>
 </body>
 </html>

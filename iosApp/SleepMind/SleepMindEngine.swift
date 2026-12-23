@@ -1,6 +1,6 @@
 import Foundation
 
-/// SleepMind 2.0 — Core Sleep Science Engine (iOS SwiftUI parity with Android Kotlin).
+/// SleepMind 2.0   Core Sleep Science Engine (iOS SwiftUI parity with Android Kotlin).
 /// Implements Phillips SRI, circular MCTQ MSFsc & Social Jetlag, Borbely Two-Process curve,
 /// caffeine half-life decay, Modified Z-Score MAD outliers, and sample-size-guarded tag correlations.
 struct NightWindow: Identifiable, Codable {
@@ -175,6 +175,94 @@ enum SleepMindEngine {
     static func updateHabitStrengthEMA(current: Double, completed: Bool, alpha: Double = 0.15) -> Double {
         let target = completed ? 100.0 : 0.0
         return min(100.0, max(0.0, current * (1.0 - alpha) + target * alpha))
+    }
+
+    static func estimateCircadianPhaseForger99(avgOnsetMinFromNoon: Double, avgWakeMinFromNoon: Double) -> (dlmoHour24: Double, cbtMinHour24: Double, phaseAngleHours: Double) {
+        let onsetH = ((avgOnsetMinFromNoon + 720.0).truncatingRemainder(dividingBy: 1440.0) + 1440.0).truncatingRemainder(dividingBy: 1440.0) / 60.0
+        let wakeH = ((avgWakeMinFromNoon + 720.0).truncatingRemainder(dividingBy: 1440.0) + 1440.0).truncatingRemainder(dividingBy: 1440.0) / 60.0
+        let tau = 24.2
+        let mu = 0.23
+        let dt = 0.1
+        var x = -1.0
+        var xc = 0.0
+        var minX = Double.infinity
+        var cbtMinHour = (wakeH - 2.0 + 24.0).truncatingRemainder(dividingBy: 24.0)
+        let totalSteps = Int(7.0 * 24.0 / dt)
+        for step in 0..<totalSteps {
+            let t = Double(step) * dt
+            let hour = t.truncatingRemainder(dividingBy: 24.0)
+            let asleep = onsetH > wakeH ? (hour >= onsetH || hour < wakeH) : (hour >= onsetH && hour < wakeH)
+            let lux = asleep ? 0.0 : 250.0
+            let bDrive = lux > 0 ? 0.16 * (lux / (lux + 100.0)) * (1.0 - 0.4 * x) * (1.0 - 0.4 * xc) : 0.0
+            let dx = (Double.pi / 12.0) * (xc + bDrive)
+            let dxc = (Double.pi / 12.0) * (mu * (xc - (4.0 / 3.0) * xc * xc * xc) - x * pow(24.0 / (0.99669 * tau), 2) + bDrive * 0.55)
+            x += dx * dt
+            xc += dxc * dt
+            if t >= 6.0 * 24.0 && x < minX {
+                minX = x
+                cbtMinHour = hour
+            }
+        }
+        let dlmoHour = (cbtMinHour - 7.0 + 24.0).truncatingRemainder(dividingBy: 24.0)
+        var phaseAngle = (onsetH - dlmoHour + 24.0).truncatingRemainder(dividingBy: 24.0)
+        if phaseAngle > 12.0 { phaseAngle -= 24.0 }
+        return (dlmoHour, cbtMinHour, phaseAngle)
+    }
+
+    static func computeCosinorFit(nights: [NightWindow]) -> (mesor: Double, amplitude: Double, acrophaseHour24: Double, relativeAmplitude: Double) {
+        guard !nights.isEmpty else { return (0.5, 0.0, 14.0, 0.0) }
+        var hourly = Array(repeating: 0.0, count: 24)
+        for n in nights {
+            for h in 0..<24 {
+                let noonMin = ((h - 12 + 24) % 24) * 60 + 30
+                let awake = !(noonMin >= n.onsetMinFromNoon && noonMin <= n.wakeMinFromNoon)
+                hourly[h] += awake ? 1.0 : 0.0
+            }
+        }
+        for h in 0..<24 { hourly[h] /= Double(nights.count) }
+        let mesor = hourly.reduce(0, +) / 24.0
+        var sumCos = 0.0
+        var sumSin = 0.0
+        for h in 0..<24 {
+            let theta = 2.0 * Double.pi * Double(h) / 24.0
+            sumCos += (hourly[h] - mesor) * cos(theta)
+            sumSin += (hourly[h] - mesor) * sin(theta)
+        }
+        let a = (2.0 / 24.0) * sumCos
+        let b = (2.0 / 24.0) * sumSin
+        let amp = hypot(a, b)
+        let acroH = ((atan2(b, a) * 24.0 / (2.0 * Double.pi)) + 24.0).truncatingRemainder(dividingBy: 24.0)
+        var max10 = 0.0
+        var min5 = Double.infinity
+        for start in 0..<24 {
+            var s10 = 0.0
+            for k in 0..<10 { s10 += hourly[(start + k) % 24] }
+            max10 = max(max10, s10 / 10.0)
+            var s5 = 0.0
+            for k in 0..<5 { s5 += hourly[(start + k) % 24] }
+            min5 = min(min5, s5 / 5.0)
+        }
+        let ra = (max10 + min5) > 0 ? min(1.0, max(0.0, (max10 - min5) / (max10 + min5))) : 0.0
+        return (mesor, amp, acroH, ra)
+    }
+
+    static func scoreEpochsColeKripke(_ activityCounts: [Double]) -> [Bool] {
+        let weights: [Double] = [106, 54, 58, 76, 230, 74, 67]
+        let offsets: [Int] = [-4, -3, -2, -1, 0, 1, 2]
+        guard !activityCounts.isEmpty else { return [] }
+        return activityCounts.indices.map { i in
+            var sum = 0.0
+            for k in weights.indices {
+                let idx = min(activityCounts.count - 1, max(0, i + offsets[k]))
+                sum += weights[k] * activityCounts[idx]
+            }
+            return (0.001 * sum) < 1.0
+        }
+    }
+
+    static func formatHour24(_ hour: Double) -> String {
+        let total = Int(round(((hour.truncatingRemainder(dividingBy: 24.0)) + 24.0).truncatingRemainder(dividingBy: 24.0) * 60.0)) % 1440
+        return String(format: "%02d:%02d", total / 60, total % 60)
     }
 
     private static func median(_ values: [Double]) -> Double {

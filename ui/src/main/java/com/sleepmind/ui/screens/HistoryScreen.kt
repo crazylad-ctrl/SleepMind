@@ -71,7 +71,7 @@ fun HistoryScreen(
 
         // Monthly Sleep Calendar
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("${currentMonth.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${currentMonth.year}", style = MaterialTheme.typography.titleMedium)
                     val daysInMonth = currentMonth.lengthOfMonth()
@@ -127,7 +127,7 @@ fun HistoryScreen(
         if (state.naps.isNotEmpty()) {
             item { Text("Naps", style = MaterialTheme.typography.titleMedium) }
             items(state.naps, key = { "nap_${it.id}" }) { nap ->
-                Card(shape = RoundedCornerShape(16.dp)) {
+                Card(shape = RoundedCornerShape(12.dp)) {
                     Row(
                         Modifier.fillMaxWidth().padding(14.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -160,7 +160,7 @@ fun HistoryScreen(
             }
         } else {
             items(state.sessionsDescending, key = { "sess_${it.id}_${it.dateIso}" }) { s ->
-                Card(shape = RoundedCornerShape(16.dp)) {
+                Card(shape = RoundedCornerShape(12.dp)) {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(s.dateIso, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -181,7 +181,7 @@ fun HistoryScreen(
         if (state.journals.isNotEmpty()) {
             item { Text("Subjective Morning Journals", style = MaterialTheme.typography.titleMedium) }
             items(state.journals.take(10), key = { "j_${it.id}_${it.dateIso}" }) { j ->
-                Card(shape = RoundedCornerShape(16.dp)) {
+                Card(shape = RoundedCornerShape(12.dp)) {
                     Column(Modifier.fillMaxWidth().padding(14.dp)) {
                         Text(
                             "${j.dateIso}: " + if (j.skipped) "Skipped" else "Rested ${j.restedRating}/5 • Quality ${j.overallQualityRating}/5 • Dreams: ${if (j.rememberedDreams) "Yes" else "No"}",

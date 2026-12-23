@@ -3,7 +3,8 @@ package com.sleepmind.core.model
 enum class AppThemeMode {
     SYSTEM,
     DARK,
-    LIGHT
+    LIGHT,
+    BRAUN
 }
 
 data class SleepGoalConfig(

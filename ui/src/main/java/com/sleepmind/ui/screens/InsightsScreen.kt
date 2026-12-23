@@ -46,7 +46,7 @@ fun InsightsScreen(
         state.dailyReport?.let { rep ->
             item {
                 Card(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
                 ) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -61,7 +61,7 @@ fun InsightsScreen(
         // Smart Bedtime Recommendation
         state.smartWeekdayBedtime?.let { wk ->
             item {
-                Card(shape = RoundedCornerShape(20.dp)) {
+                Card(shape = RoundedCornerShape(12.dp)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Smart Bedtime Recommendation", style = MaterialTheme.typography.titleMedium)
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -86,7 +86,7 @@ fun InsightsScreen(
 
         // Weekly Sleep Review
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Weekly Sleep Review", style = MaterialTheme.typography.titleMedium)
                     Text(state.weeklyReview.headline, style = MaterialTheme.typography.titleLarge)
@@ -110,7 +110,7 @@ fun InsightsScreen(
 
         // Actionable Recommendations
         items(state.recommendations, key = { it.id }) { rec ->
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(rec.category.name.replace('_', ' '), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
                     Text(rec.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -125,12 +125,12 @@ fun InsightsScreen(
 
         // Optional LLM Coaching Enhancement
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Optional AI API Summary", style = MaterialTheme.typography.titleMedium)
                     val configured = state.goalConfig.llmApiKey.isNotBlank() && state.goalConfig.llmApiBaseUrl.isNotBlank()
                     Text(
-                        if (configured) "Custom LLM endpoint configured (${state.goalConfig.llmModel})." else "Not configured—offline deterministic coach is active. Add an optional API endpoint in Settings if desired.",
+                        if (configured) "Custom LLM endpoint configured (${state.goalConfig.llmModel})." else "Not configured. Offline deterministic coach is active. Add an optional API endpoint in Settings if desired.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

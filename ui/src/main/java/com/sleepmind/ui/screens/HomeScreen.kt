@@ -281,7 +281,7 @@ fun HomeScreen(
 
             // Evidence & Uncertainty Card
             item {
-                Card(shape = RoundedCornerShape(20.dp)) {
+                Card(shape = RoundedCornerShape(12.dp)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("Estimate Evidence & Uncertainty", style = MaterialTheme.typography.titleMedium)
                         latest.supportingEvidence.forEach { ev ->
@@ -301,7 +301,7 @@ fun HomeScreen(
             // Nighttime Interruptions Classification Card
             if (latest.interruptions.isNotEmpty()) {
                 item {
-                    Card(shape = RoundedCornerShape(20.dp)) {
+                    Card(shape = RoundedCornerShape(12.dp)) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Nighttime Phone Interruptions (${latest.interruptions.size})", style = MaterialTheme.typography.titleMedium)
                             Text(
@@ -338,7 +338,7 @@ fun HomeScreen(
         } else {
             // Honest zero-fake-data empty state
             item {
-                Card(shape = RoundedCornerShape(24.dp)) {
+                Card(shape = RoundedCornerShape(12.dp)) {
                     Column(
                         Modifier.fillMaxWidth().padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -365,7 +365,7 @@ fun HomeScreen(
         val latestVitals = state.vitals.firstOrNull()
         if (latestVitals != null) {
             item {
-                Card(shape = RoundedCornerShape(20.dp)) {
+                Card(shape = RoundedCornerShape(12.dp)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Health Connect Vitals (${latestVitals.dateIso})", style = MaterialTheme.typography.titleMedium)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -513,14 +513,14 @@ private fun QuickMorningJournalCard(
     var dreams by remember { mutableStateOf(false) }
     var notes by remember { mutableStateOf("") }
 
-    Card(shape = RoundedCornerShape(20.dp)) {
+    Card(shape = RoundedCornerShape(12.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("30-Second Morning Check-In", style = MaterialTheme.typography.titleMedium)
+                Text("Morning Check In", style = MaterialTheme.typography.titleMedium)
                 TextButton(onClick = {
                     onSave(SleepJournalEntry(dateIso = dateIso, createdAtEpochMs = System.currentTimeMillis(), skipped = true))
                 }) { Text("Skip") }

@@ -267,6 +267,142 @@ object CircadianAndRegularityEngine {
         return (currentStrength * (1.0 - alpha) + target * alpha).coerceIn(0.0, 100.0)
     }
 
+    data class CircadianPhaseEstimate(
+        val dlmoHour24: Double,
+        val cbtMinHour24: Double,
+        val phaseAngleHours: Double
+    )
+
+    data class CosinorFitResult(
+        val mesor: Double,
+        val amplitude: Double,
+        val acrophaseHour24: Double,
+        val relativeAmplitude: Double
+    )
+
+    /**
+     * Forger99 simplified Van der Pol circadian oscillator integrator (adapted from Arcascope/circadian, MIT).
+     * Estimates Core Body Temperature Minimum (CBTmin) and Dim Light Melatonin Onset (DLMO ~7h prior).
+     */
+    fun estimateCircadianPhaseForger99(avgOnsetMinFromNoon: Double, avgWakeMinFromNoon: Double): CircadianPhaseEstimate {
+        val onsetH = (((avgOnsetMinFromNoon + 720.0) % 1440.0) + 1440.0) % 1440.0 / 60.0
+        val wakeH = (((avgWakeMinFromNoon + 720.0) % 1440.0) + 1440.0) % 1440.0 / 60.0
+        val tau = 24.2
+        val mu = 0.23
+        val dt = 0.1
+        var x = -1.0
+        var xc = 0.0
+        var minX = Double.POSITIVE_INFINITY
+        var cbtMinHour = (wakeH - 2.0 + 24.0) % 24.0
+        val totalSteps = (7 * 24 / dt).toInt()
+        for (step in 0 until totalSteps) {
+            val t = step * dt
+            val hour = t % 24.0
+            val asleep = if (onsetH > wakeH) (hour >= onsetH || hour < wakeH) else (hour >= onsetH && hour < wakeH)
+            val lux = if (asleep) 0.0 else 250.0
+            val bDrive = if (lux > 0.0) 0.16 * (lux / (lux + 100.0)) * (1.0 - 0.4 * x) * (1.0 - 0.4 * xc) else 0.0
+            val dx = (PI / 12.0) * (xc + bDrive)
+            val dxc = (PI / 12.0) * (mu * (xc - (4.0 / 3.0) * xc * xc * xc) - x * ((24.0 / (0.99669 * tau)).pow(2)) + bDrive * 0.55)
+            x += dx * dt
+            xc += dxc * dt
+            if (t >= 6 * 24.0 && x < minX) {
+                minX = x
+                cbtMinHour = hour
+            }
+        }
+        val dlmoHour = (cbtMinHour - 7.0 + 24.0) % 24.0
+        val phaseAngle = ((onsetH - dlmoHour + 24.0) % 24.0).let { if (it > 12.0) it - 24.0 else it }
+        return CircadianPhaseEstimate(dlmoHour, cbtMinHour, phaseAngle)
+    }
+
+    /**
+     * Least squares 24h Cosinor rhythm fit and Relative Amplitude (RA = (M10 - L5)/(M10 + L5)).
+     */
+    fun computeCosinorFit(nights: List<NightWindow>): CosinorFitResult {
+        if (nights.isEmpty()) return CosinorFitResult(0.5, 0.0, 14.0, 0.0)
+        val hourly = DoubleArray(24)
+        for (n in nights) {
+            for (h in 0 until 24) {
+                val noonMin = ((h - 12 + 24) % 24) * 60 + 30
+                val awake = noonMin !in n.onsetMinFromNoon..n.wakeMinFromNoon
+                hourly[h] += if (awake) 1.0 else 0.0
+            }
+        }
+        for (h in 0 until 24) hourly[h] /= nights.size.toDouble()
+        val mesor = hourly.average()
+        var sumCos = 0.0
+        var sumSin = 0.0
+        for (h in 0 until 24) {
+            val theta = 2.0 * PI * h / 24.0
+            sumCos += (hourly[h] - mesor) * kotlin.math.cos(theta)
+            sumSin += (hourly[h] - mesor) * sin(theta)
+        }
+        val a = (2.0 / 24.0) * sumCos
+        val b = (2.0 / 24.0) * sumSin
+        val amp = kotlin.math.hypot(a, b)
+        val acroH = (((kotlin.math.atan2(b, a) * 24.0) / (2.0 * PI)) + 24.0) % 24.0
+        var max10 = 0.0
+        var min5 = Double.POSITIVE_INFINITY
+        for (start in 0 until 24) {
+            var s10 = 0.0
+            for (k in 0 until 10) s10 += hourly[(start + k) % 24]
+            if (s10 / 10.0 > max10) max10 = s10 / 10.0
+            var s5 = 0.0
+            for (k in 0 until 5) s5 += hourly[(start + k) % 24]
+            if (s5 / 5.0 < min5) min5 = s5 / 5.0
+        }
+        val ra = if (max10 + min5 > 0.0) ((max10 - min5) / (max10 + min5)).coerceIn(0.0, 1.0) else 0.0
+        return CosinorFitResult(mesor, amp, acroH, ra)
+    }
+
+    /**
+     * Cole Kripke (1992) published clinical actigraphy epoch sleep scorer.
+     */
+    fun scoreEpochsColeKripke(activityCounts: DoubleArray): BooleanArray {
+        val weights = doubleArrayOf(106.0, 54.0, 58.0, 76.0, 230.0, 74.0, 67.0)
+        val offsets = intArrayOf(-4, -3, -2, -1, 0, 1, 2)
+        return BooleanArray(activityCounts.size) { i ->
+            var sum = 0.0
+            for (k in weights.indices) {
+                val idx = (i + offsets[k]).coerceIn(0, activityCounts.lastIndex)
+                sum += weights[k] * activityCounts[idx]
+            }
+            (0.001 * sum) < 1.0
+        }
+    }
+
+    /**
+     * Open mHealth (omh:sleep-episode:1.0, Apache 2.0) JSON local backup exporter.
+     */
+    fun exportOpenMHealthJson(nights: List<NightWindow>): String {
+        val items = nights.joinToString(",\n") { n ->
+            "  {\"schema_id\":{\"namespace\":\"omh\",\"name\":\"sleep-episode\",\"version\":\"1.0\"},\"body\":{\"date\":\"${n.dateIso}\",\"total_sleep_time\":{\"value\":${n.tstMin},\"unit\":\"min\"},\"awake_time\":{\"value\":${n.awakeMin},\"unit\":\"min\"},\"onset_min_from_noon\":${n.onsetMinFromNoon},\"wake_min_from_noon\":${n.wakeMinFromNoon}}}"
+        }
+        return "[\n$items\n]"
+    }
+
+    /**
+     * Zero dependency RFC 5545 .ics calendar file generator for target bedtime routine.
+     */
+    fun generateBedtimeIcs(bedtimeHour: Int, bedtimeMinute: Int, windDownMinutes: Int = 30): String {
+        val total = (bedtimeHour * 60 + bedtimeMinute - windDownMinutes + 1440) % 1440
+        val start = "%02d%02d00".format(total / 60, total % 60)
+        val end = "%02d%02d00".format(bedtimeHour, bedtimeMinute)
+        return listOf(
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//SleepMind//Offline Circadian Schedule//EN",
+            "BEGIN:VEVENT",
+            "SUMMARY:SleepMind Wind Down Window",
+            "DESCRIPTION:Dim lights and prepare for sleep. Generated locally by SleepMind.",
+            "DTSTART:20261224T$start",
+            "DTEND:20261224T$end",
+            "RRULE:FREQ=DAILY",
+            "END:VEVENT",
+            "END:VCALENDAR"
+        ).joinToString("\r\n")
+    }
+
     private fun median(values: List<Double>): Double {
         val sorted = values.sorted()
         val mid = sorted.size / 2

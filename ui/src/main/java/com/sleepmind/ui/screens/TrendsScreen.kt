@@ -45,17 +45,17 @@ fun TrendsScreen(state: SleepMindUiState) {
 
         // Weekly Summary Card
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Weekly Summary (${weekly.nightsTracked} nights)", style = MaterialTheme.typography.titleMedium)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         StatCol("Avg Sleep", TimeUtils.formatDuration(weekly.avgSleepMinutes))
-                        StatCol("Avg Bed", weekly.avgBedtimeMinuteOfDay?.let { TimeUtils.formatMinuteOfDay(it) } ?: "—")
-                        StatCol("Avg Wake", weekly.avgWakeMinuteOfDay?.let { TimeUtils.formatMinuteOfDay(it) } ?: "—")
+                        StatCol("Avg Bed", weekly.avgBedtimeMinuteOfDay?.let { TimeUtils.formatMinuteOfDay(it) } ?: "Pending")
+                        StatCol("Avg Wake", weekly.avgWakeMinuteOfDay?.let { TimeUtils.formatMinuteOfDay(it) } ?: "Pending")
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         StatCol("Weekly Debt", TimeUtils.formatDuration(weekly.accumulatedSleepDebtMinutes))
-                        StatCol("WoW Change", weekly.weekOverWeekDeltaMinutes?.let { TimeUtils.formatSignedMinutes(it) } ?: "—")
+                        StatCol("WoW Change", weekly.weekOverWeekDeltaMinutes?.let { TimeUtils.formatSignedMinutes(it) } ?: "Pending")
                         StatCol("Consistency", "±${weekly.bedtimeConsistencyStdMin}m")
                     }
                     Text(
@@ -69,7 +69,7 @@ fun TrendsScreen(state: SleepMindUiState) {
 
         // Weekly Duration Bar Chart
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Weekly Sleep Duration", style = MaterialTheme.typography.titleMedium)
                     if (last7.isEmpty()) {
@@ -89,7 +89,7 @@ fun TrendsScreen(state: SleepMindUiState) {
 
         // Sleep Debt Visualization
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Daily Sleep Deficit (Hours Below Target)", style = MaterialTheme.typography.titleMedium)
                     if (last7.isEmpty()) {
@@ -108,7 +108,7 @@ fun TrendsScreen(state: SleepMindUiState) {
 
         // Monthly Sleep Trends
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Monthly Sleep Trend (${monthly.nightsTracked} nights)", style = MaterialTheme.typography.titleMedium)
                     Text(monthly.behavioralSummary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -131,7 +131,7 @@ fun TrendsScreen(state: SleepMindUiState) {
 
         // Phone Usage & Sleep Relationship + Scatter Plot
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Phone Usage & Sleep Relationship", style = MaterialTheme.typography.titleMedium)
                     Text(corr.insightText, style = MaterialTheme.typography.bodyMedium)

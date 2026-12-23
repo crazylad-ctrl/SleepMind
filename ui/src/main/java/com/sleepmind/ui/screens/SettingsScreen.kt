@@ -72,7 +72,7 @@ fun SettingsScreen(
 
         // 1. Device & Permissions Card
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Device & Android Permissions", style = MaterialTheme.typography.titleMedium)
                     dev?.let {
@@ -90,7 +90,7 @@ fun SettingsScreen(
                         }
                         PermissionRow("Usage Access (Passive Tracking)", it.hasUsageStatsPermission, onOpenUsageAccess)
                         PermissionRow("Notifications (Reminders & Alarm)", it.hasNotificationPermission, onRequestNotificationPermission)
-                        PermissionRow("Exact Alarms (Gentle Wake-Up)", it.canScheduleExactAlarms, onOpenExactAlarmSettings)
+                        PermissionRow("Exact Alarms (Gentle Wake Up)", it.canScheduleExactAlarms, onOpenExactAlarmSettings)
                         PermissionRow("Unrestricted Battery", it.isIgnoringBatteryOptimizations, onOpenBatterySettings)
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -109,7 +109,7 @@ fun SettingsScreen(
 
         // 2. Google Health Connect
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Google Health Connect", style = MaterialTheme.typography.titleMedium)
                     Text(
@@ -134,7 +134,7 @@ fun SettingsScreen(
 
         // 3. Sleep Goals & Reminders
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Smart Sleep Schedule & Reminders", style = MaterialTheme.typography.titleMedium)
                     Text("Daily Sleep Target: ${TimeUtils.formatDuration(goal.targetSleepMinutes)}", style = MaterialTheme.typography.bodyMedium)
@@ -161,7 +161,7 @@ fun SettingsScreen(
 
         // 4. Smart Alarm
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Text("Gentle Smart Alarms", style = MaterialTheme.typography.titleMedium)
@@ -176,7 +176,7 @@ fun SettingsScreen(
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Column {
                                 Text(
-                                    String.format("%02d:%02d — %s", alarm.hour, alarm.minute, alarm.label),
+                                    String.format("%02d:%02d (%s)", alarm.hour, alarm.minute, alarm.label),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 Text("Gradual ramp: ${alarm.gradualVolumeSeconds}s • Snooze: ${alarm.snoozeMinutes}m", style = MaterialTheme.typography.labelSmall)
@@ -193,7 +193,7 @@ fun SettingsScreen(
 
         // 5. Appearance
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Appearance", style = MaterialTheme.typography.titleMedium)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -211,7 +211,7 @@ fun SettingsScreen(
 
         // 6. Optional AI Coach LLM API
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Optional LLM Coach API", style = MaterialTheme.typography.titleMedium)
                     Text("Leave blank to stay 100% offline with built-in coaching.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -227,7 +227,7 @@ fun SettingsScreen(
 
         // 7. Data Export, Backup & Privacy
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
+            Card(shape = RoundedCornerShape(12.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Export, Encrypted Backup & Privacy", style = MaterialTheme.typography.titleMedium)
                     Text(

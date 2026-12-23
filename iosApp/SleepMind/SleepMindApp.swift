@@ -41,12 +41,26 @@ struct SleepMindPalette {
         sage: Color(red: 0.498, green: 0.663, blue: 0.545),        // #7FA98B
         clay: Color(red: 0.851, green: 0.502, blue: 0.439)         // #D98070
     )
+
+    static let braun = SleepMindPalette(
+        canvas: Color(red: 0.918, green: 0.902, blue: 0.875),      // #EAE6DF
+        paper: Color(red: 0.957, green: 0.945, blue: 0.922),       // #F4F1EB
+        sunk: Color(red: 0.875, green: 0.859, blue: 0.827),        // #DFDBD3
+        inkPrimary: Color(red: 0.102, green: 0.098, blue: 0.094),  // #1A1918
+        inkSecondary: Color(red: 0.290, green: 0.275, blue: 0.251),// #4A4640
+        inkMuted: Color(red: 0.420, green: 0.392, blue: 0.357),    // #6B645B
+        hairline: Color(red: 0.812, green: 0.792, blue: 0.753),    // #CFCAC0
+        indigo: Color(red: 0.851, green: 0.325, blue: 0.118),      // #D9531E Signal Orange
+        amber: Color(red: 0.561, green: 0.369, blue: 0.090),       // #8F5E17
+        sage: Color(red: 0.247, green: 0.369, blue: 0.282),        // #3F5E48
+        clay: Color(red: 0.541, green: 0.247, blue: 0.196)         // #8A3F32
+    )
 }
 
 @main
 struct SleepMindApp: App {
     @StateObject private var healthKit = HealthKitManager()
-    @AppStorage("sleepmind_dark_mode") private var isDark = false
+    @AppStorage("sleepmind_theme_recipe") private var themeRecipe = "alabaster"
     @AppStorage("sleepmind_calm_mode") private var calmMode = true
     @AppStorage("sleepmind_shift_mode") private var shiftWorkerMode = false
     @AppStorage("sleepmind_partner_mode") private var partnerInBedMode = false
@@ -54,19 +68,19 @@ struct SleepMindApp: App {
     var body: some Scene {
         WindowGroup {
             SleepMindRootView(
-                isDark: $isDark,
+                themeRecipe: $themeRecipe,
                 calmMode: $calmMode,
                 shiftWorkerMode: $shiftWorkerMode,
                 partnerInBedMode: $partnerInBedMode
             )
             .environmentObject(healthKit)
-            .preferredColorScheme(isDark ? .dark : .light)
+            .preferredColorScheme(themeRecipe == "obsidian" ? .dark : .light)
         }
     }
 }
 
 struct SleepMindRootView: View {
-    @Binding var isDark: Bool
+    @Binding var themeRecipe: String
     @Binding var calmMode: Bool
     @Binding var shiftWorkerMode: Bool
     @Binding var partnerInBedMode: Bool
@@ -76,14 +90,14 @@ struct SleepMindRootView: View {
     @State private var caffeineMg: Double = 95
     @State private var hoursToBed: Double = 8.5
 
-    var palette: SleepMindPalette { isDark ? .dark : .light }
+    var palette: SleepMindPalette { themeRecipe == "obsidian" ? .dark : (themeRecipe == "braun" ? .braun : .light) }
 
     var body: some View {
         TabView {
             BriefingView(
                 nights: $nights,
                 sleepNeedHours: sleepNeedHours,
-                isDark: $isDark,
+                themeRecipe: $themeRecipe,
                 calmMode: $calmMode,
                 palette: palette
             )
@@ -113,7 +127,7 @@ struct SleepMindRootView: View {
 struct BriefingView: View {
     @Binding var nights: [NightWindow]
     let sleepNeedHours: Double
-    @Binding var isDark: Bool
+    @Binding var themeRecipe: String
     @Binding var calmMode: Bool
     let palette: SleepMindPalette
     @State private var showTrimSheet = false
@@ -139,12 +153,14 @@ struct BriefingView: View {
                                 .foregroundStyle(palette.inkPrimary)
                         }
                         .frame(minHeight: 44)
-                        Button(action: { isDark.toggle() }) {
-                            Image(systemName: isDark ? "sun.max" : "moon")
+                        Button(action: {
+                            themeRecipe = themeRecipe == "alabaster" ? "braun" : (themeRecipe == "braun" ? "obsidian" : "alabaster")
+                        }) {
+                            Image(systemName: themeRecipe == "obsidian" ? "sun.max" : (themeRecipe == "braun" ? "dial.low" : "moon"))
                                 .foregroundStyle(palette.inkPrimary)
                                 .frame(width: 44, height: 44)
                         }
-                        .accessibilityLabel(isDark ? "Switch to light theme" : "Switch to dark theme")
+                        .accessibilityLabel("Cycle Alabaster, Braun, and Obsidian theme recipes")
                     }
 
                     Text("Steady recovery, aligned with your rhythm.")
@@ -302,6 +318,23 @@ struct CircadianView: View {
                     .background(palette.paper)
                     .overlay(RoundedRectangle(cornerRadius: 8).stroke(palette.hairline, lineWidth: 1))
 
+                    let avgOn = nights.map { Double($0.onsetMinFromNoon) }.reduce(0, +) / Double(max(1, nights.count))
+                    let avgWk = nights.map { Double($0.wakeMinFromNoon) }.reduce(0, +) / Double(max(1, nights.count))
+                    let phase = SleepMindEngine.estimateCircadianPhaseForger99(avgOnsetMinFromNoon: avgOn, avgWakeMinFromNoon: avgWk)
+                    let cosinor = SleepMindEngine.computeCosinorFit(nights: nights)
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text("DLMO / CBTMIN (FORGER99)").font(.system(size: 10, design: .monospaced)).foregroundStyle(palette.inkMuted)
+                            Text("\(SleepMindEngine.formatHour24(phase.dlmoHour24)) / \(SleepMindEngine.formatHour24(phase.cbtMinHour24))")
+                                .font(.system(size: 14, design: .monospaced)).monospacedDigit()
+                        }
+                        Spacer()
+                        VStack(alignment: .trailing) {
+                            Text("COSINOR RA").font(.system(size: 10, design: .monospaced)).foregroundStyle(palette.inkMuted)
+                            Text(String(format: "%.2f · Peak %@", cosinor.relativeAmplitude, SleepMindEngine.formatHour24(cosinor.acrophaseHour24)))
+                                .font(.system(size: 14, design: .monospaced)).monospacedDigit()
+                        }
+                    }
                     HStack {
                         VStack(alignment: .leading) {
                             Text("CHRONOTYPE (MSFsc)").font(.system(size: 10, design: .monospaced)).foregroundStyle(palette.inkMuted)

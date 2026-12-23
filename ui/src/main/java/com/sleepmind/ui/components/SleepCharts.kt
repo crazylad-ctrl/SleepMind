@@ -26,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -63,7 +62,7 @@ fun SleepScoreGauge(
                 style = Stroke(width = stroke, cap = StrokeCap.Round)
             )
             drawArc(
-                brush = Brush.sweepGradient(listOf(primary, tertiary, primary)),
+                color = primary,
                 startAngle = 135f,
                 sweepAngle = 270f * (score.coerceIn(0, 100) / 100f),
                 useCenter = false,
@@ -122,7 +121,7 @@ fun SleepTimelineBar(
                         tooltip = if (nearestIntr != null && abs(nearestIntr.timestampEpochMs - tappedMs) < 20 * 60_000L) {
                             "Interruption at ${TimeUtils.formatClockTime(nearestIntr.timestampEpochMs, zoneId)} (${(nearestIntr.durationMs / 60_000L).coerceAtLeast(1)}m, ${nearestIntr.classification.name.lowercase().replace('_', ' ')})"
                         } else {
-                            "Around ${TimeUtils.formatClockTime(tappedMs, zoneId)} — ${if (frac < onsetFrac) "Estimated wind-down/onset" else "Estimated sleep window"}"
+                            "Around ${TimeUtils.formatClockTime(tappedMs, zoneId)}: ${if (frac < onsetFrac) "Estimated wind down and onset" else "Estimated sleep window"}"
                         }
                     }
                 }
@@ -155,12 +154,12 @@ fun SleepTimelineBar(
                     )
                 }
             } else {
-                // Passive estimate: onset band + continuous sleep band (never fabricating stages!)
+                // Passive estimate: onset band + continuous sleep band (never fabricating stages)
                 drawRoundRect(
-                    brush = Brush.horizontalGradient(listOf(SleepMindColors.SoftLavender, SleepMindColors.MutedBlue)),
+                    color = SleepMindColors.MutedBlue,
                     topLeft = Offset(w * onsetFrac, h * 0.2f),
                     size = Size(w * (1f - onsetFrac), h * 0.6f),
-                    cornerRadius = CornerRadius(12f, 12f)
+                    cornerRadius = CornerRadius(10f, 10f)
                 )
             }
             // Nighttime interruption markers
