@@ -1,0 +1,60 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: iosApp
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        working-directory: iosApp
+        run: |
+          xcodebuild \
+            -project SleepMind.xcodeproj \
+            -scheme SleepMind \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        working-directory: iosApp
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/SleepMind.app Payload/
+          zip -r SleepMind-unsigned.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SleepMind-unsigned-ipa
+          path: iosApp/SleepMind-unsigned.ipa
+
+      - name: Publish Latest iOS IPA Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-ios
+          name: SleepMind iOS IPA (Latest Unsigned)
+          files: iosApp/SleepMind-unsigned.ipa
+          prerelease: false
+          make_latest: false
