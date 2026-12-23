@@ -580,7 +580,7 @@
             <div class="micro">Estimated Sleep</div>
             <div id="heroDur" class="hero-num" style="margin-top:4px;">7h 04m</div>
           </div>
-          <div style="text-align:right;">
+          <div data-score-metric="true" style="text-align:right;">
             <div class="micro">Sleep Score</div>
             <div class="hero-num" style="margin-top:4px;"><span id="heroScore">89</span><span class="mono" style="font-size:13px; color:var(--ink-muted);">/100</span></div>
           </div>
@@ -612,6 +612,32 @@
             <span id="intMeta" class="micro">2 events · 11m</span>
           </div>
           <div id="interruptionsBox" class="divider-list" style="border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);"></div>
+        </div>
+
+        <!-- Morning Check In & Nap Logger -->
+        <div class="sheet" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="row-between">
+            <h2 class="display" style="font-size:16px;">Morning check in</h2>
+            <span id="napTotalBadge" class="micro">Naps: 0m</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" id="restedRow" role="group" aria-label="Morning restedness rating">
+            <button type="button" class="btn rested-btn" data-rested="1" style="min-height:36px; padding:0 10px; font-size:12px;">1</button>
+            <button type="button" class="btn rested-btn" data-rested="2" style="min-height:36px; padding:0 10px; font-size:12px;">2</button>
+            <button type="button" class="btn rested-btn" data-rested="3" style="min-height:36px; padding:0 10px; font-size:12px;">3</button>
+            <button type="button" class="btn rested-btn btn-solid" data-rested="4" style="min-height:36px; padding:0 10px; font-size:12px;">4 · Rested</button>
+            <button type="button" class="btn rested-btn" data-rested="5" style="min-height:36px; padding:0 10px; font-size:12px;">5</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" id="quickTagRow">
+            <button type="button" class="btn tag-chip" data-tag="Cool Room" style="min-height:34px; padding:0 10px; font-size:11.5px;">Cool Room</button>
+            <button type="button" class="btn tag-chip" data-tag="Evening Walk" style="min-height:34px; padding:0 10px; font-size:11.5px;">Evening Walk</button>
+            <button type="button" class="btn tag-chip" data-tag="Late Caffeine" style="min-height:34px; padding:0 10px; font-size:11.5px;">Late Caffeine</button>
+            <button type="button" class="btn tag-chip" data-tag="Screen After Midnight" style="min-height:34px; padding:0 10px; font-size:11.5px;">Late Screen</button>
+            <button type="button" class="btn tag-chip" data-tag="Heavy Study" style="min-height:34px; padding:0 10px; font-size:11.5px;">Heavy Study</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="logNapBtn" type="button" class="btn">+ Log 25m Nap</button>
+            <button id="saveJournalBtn" type="button" class="btn btn-solid">Save Check In</button>
+          </div>
         </div>
 
         <!-- Personal Baselines -->
@@ -685,9 +711,20 @@
         <div class="sheet">
           <div class="row-between" style="margin-bottom:8px;">
             <h3 class="display" style="font-size:16px;">14 night actogram</h3>
-            <span class="micro">Noon → Noon</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn acto-mode-btn btn-solid" data-acto="24" style="min-height:30px; padding:0 8px; font-size:11px;">24h</button>
+              <button type="button" class="btn acto-mode-btn" data-acto="48" style="min-height:30px; padding:0 8px; font-size:11px;">48h Double</button>
+            </div>
           </div>
           <div id="actogramBox"></div>
+        </div>
+
+        <div class="sheet" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="row-between">
+            <h3 class="display" style="font-size:16px;">Habit strength (EMA)</h3>
+            <span class="micro">Tap to log today</span>
+          </div>
+          <div id="habitsBox" class="divider-list"></div>
         </div>
 
         <div>
@@ -702,6 +739,38 @@
         <div>
           <div class="micro">Wind down &amp; gentle wake</div>
           <h2 class="display" style="font-size:24px; margin-top:4px;">Evening <em style="font-style:italic;">rituals</em></h2>
+        </div>
+
+        <div class="sheet" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="row-between">
+            <h3 class="display" style="font-size:16px;">Smart wake alarm</h3>
+            <span id="alarmCountdown" class="mono" style="font-size:11.5px; color:var(--accent-primary);">8h 58m left</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:end;">
+            <div>
+              <label class="micro" for="alarmTimeInput">Target wake</label>
+              <input id="alarmTimeInput" type="time" value="07:00" class="field" style="margin-top:4px;" />
+            </div>
+            <div>
+              <label class="micro" for="alarmWinSelect">Gentle window</label>
+              <select id="alarmWinSelect" class="field" style="margin-top:4px;">
+                <option value="15">15 min window</option>
+                <option value="20" selected>20 min window</option>
+                <option value="30">30 min window</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-between" style="font-size:12px; color:var(--ink-2);">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input id="alarmMathCheck" type="checkbox" checked />
+              <span>Require math dismiss challenge</span>
+            </label>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="armAlarmBtn" type="button" class="btn btn-solid">Alarm Armed</button>
+            <button id="testAlarmBtn" type="button" class="btn">Test Challenge</button>
+          </div>
+          <p class="micro" style="color:var(--ink-muted);">Exact OS alarm fallback guarantees wakeup even under battery saving.</p>
         </div>
 
         <div class="sheet">
@@ -747,9 +816,24 @@
         <div class="sheet" style="display:flex; flex-direction:column; gap:10px;">
           <h3 class="display" style="font-size:16px;">Local data sovereignty</h3>
           <p id="privacyNote" style="font-size:12.5px; color:var(--ink-2);"></p>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button id="dlCsvBtn" type="button" class="btn">Export CSV</button>
-            <button id="dlIcsBtn" type="button" class="btn">Export .ICS</button>
+          <div class="divider-list" style="margin-bottom:4px;">
+            <label class="row-between" style="padding:8px 0; font-size:13px; cursor:pointer;">
+              <span>Calm Mode (hide morning score)</span>
+              <input id="sysCalmToggle" type="checkbox" />
+            </label>
+            <label class="row-between" style="padding:8px 0; font-size:13px; cursor:pointer;">
+              <span>Shift worker flexible rollover</span>
+              <input id="sysShiftToggle" type="checkbox" />
+            </label>
+            <label class="row-between" style="padding:8px 0; font-size:13px; cursor:pointer;">
+              <span>Partner or pet in bed filter</span>
+              <input id="sysPartnerToggle" type="checkbox" />
+            </label>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <button id="dlCsvBtn" type="button" class="btn">CSV</button>
+            <button id="dlJsonBtn" type="button" class="btn">JSON</button>
+            <button id="dlIcsBtn" type="button" class="btn">.ICS</button>
           </div>
           <button id="syncNowBtn" type="button" class="btn btn-solid" style="width:100%;">Verify &amp; sync now</button>
         </div>
@@ -795,6 +879,19 @@
       </div>
     </div>
 
+    <!-- Alarm Math Dismiss Modal -->
+    <div id="alarmModal" class="modal-mask" role="dialog" aria-modal="true" aria-label="Smart alarm dismiss challenge">
+      <div class="modal-sheet">
+        <div class="row-between">
+          <h3 class="display" style="font-size:19px;">Morning wake check</h3>
+          <span class="micro" style="color:var(--accent-primary);">Smart Alarm</span>
+        </div>
+        <p id="alarmPrompt" class="display" style="font-size:26px; text-align:center; padding:8px 0;">14 + 27 = ?</p>
+        <input id="alarmAnsInput" type="number" inputmode="numeric" placeholder="Enter answer" class="field" />
+        <button id="alarmSolveBtn" type="button" class="btn btn-solid" style="width:100%;">Dismiss Alarm</button>
+      </div>
+    </div>
+
     <div id="appToast" class="toast" role="status" aria-live="polite"></div>
   </main>
 
@@ -828,6 +925,14 @@
       <div class="tweak-pills">
         <button type="button" class="tw-btn active" data-set-prov="passive">Passive Phone</button>
         <button type="button" class="tw-btn" data-set-prov="wearable">Wearable</button>
+      </div>
+    </div>
+
+    <div class="tweak-group">
+      <span class="micro">Calm Mode</span>
+      <div class="tweak-pills">
+        <button type="button" class="tw-btn active" data-set-calm="false">Score On</button>
+        <button type="button" class="tw-btn" data-set-calm="true">Calm Mode</button>
       </div>
     </div>
 
@@ -1256,7 +1361,201 @@
       renderSystem();
     }
 
-    window.addEventListener('DOMContentLoaded', init);
+
+    const RES = {
+      calm: false,
+      shift: false,
+      partner: false,
+      actoMode: '24',
+      napMin: 0,
+      rested: 4,
+      selectedTags: new Set(['Cool Room', 'Evening Walk']),
+      alarmArmed: true,
+      alarmAnswer: 41,
+      habits: [
+        { id: 'caf', name: 'Caffeine cutoff 6h before bed', strength: 82, done: false },
+        { id: 'sun', name: '15m morning outdoor light', strength: 74, done: false },
+        { id: 'scr', name: 'Screen wind down 45m prior', strength: 68, done: false }
+      ]
+    };
+
+    function applyCalmMode(on) {
+      RES.calm = !!on;
+      document.documentElement.dataset.calm = RES.calm ? 'true' : 'false';
+      const sysCb = $('sysCalmToggle');
+      if (sysCb) sysCb.checked = RES.calm;
+      document.querySelectorAll('[data-set-calm]').forEach(b => {
+        b.classList.toggle('active', (b.dataset.setCalm === 'true') === RES.calm);
+      });
+    }
+
+    function renderHabits() {
+      const box = $('habitsBox');
+      if (!box) return;
+      box.innerHTML = RES.habits.map(h => `
+        <div class="row-between" style="padding:9px 0; align-items:center;">
+          <div>
+            <div style="font-size:13px; color:var(--ink);">${h.name}</div>
+            <div class="micro" style="margin-top:2px;">Strength ${Math.round(h.strength)}%</div>
+          </div>
+          <button type="button" class="btn ${h.done ? 'btn-solid' : ''}" data-habit-id="${h.id}" style="min-height:34px; padding:0 12px; font-size:11.5px;">${h.done ? 'Logged' : 'Log'}</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-habit-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const h = RES.habits.find(x => x.id === btn.dataset.habitId);
+          if (!h) return;
+          h.done = !h.done;
+          h.strength = h.done ? Math.min(100, h.strength * 0.85 + 15) : Math.max(0, (h.strength - 15) / 0.85);
+          renderHabits();
+          toast(h.done ? `${h.name} logged` : 'Habit entry undone');
+        });
+      });
+    }
+
+    function renderActogram48() {
+      if (RES.actoMode !== '48') { renderAnalytics(); return; }
+      const box = $('actogramBox');
+      if (!box) return;
+      let rows = '<div class="axis-ticks" style="margin-bottom:6px;"><span>Day N (12:00)</span><span>24:00</span><span>Day N+1 (12:00)</span><span>24:00</span></div>';
+      for (let i = 0; i < APP.nights.length - 1; i++) {
+        const a = APP.nights[i], b = APP.nights[i + 1];
+        const l1 = ((a.s / 1440) * 50).toFixed(1), w1 = (((a.e - a.s) / 1440) * 50).toFixed(1);
+        const l2 = (50 + (b.s / 1440) * 50).toFixed(1), w2 = (((b.e - b.s) / 1440) * 50).toFixed(1);
+        const c1 = a.free ? 'var(--accent-amber)' : 'var(--accent-primary)';
+        const c2 = b.free ? 'var(--accent-amber)' : 'var(--accent-primary)';
+        rows += `<div style="display:grid; grid-template-columns:46px 1fr; align-items:center; gap:8px; margin:4px 0;">
+          <span class="mono" style="font-size:10px; color:var(--ink-muted);">${a.d}</span>
+          <div style="position:relative; height:10px; background:var(--sunk); border-radius:2px; overflow:hidden;">
+            <span style="position:absolute; left:${l1}%; width:${w1}%; top:0; bottom:0; background:${c1};"></span>
+            <span style="position:absolute; left:${l2}%; width:${w2}%; top:0; bottom:0; background:${c2}; opacity:0.85;"></span>
+          </div>
+        </div>`;
+      }
+      box.innerHTML = rows;
+    }
+
+    function updateAlarmCountdown() {
+      const inp = $('alarmTimeInput');
+      const out = $('alarmCountdown');
+      if (!inp || !out) return;
+      if (!RES.alarmArmed) { out.textContent = 'Paused'; return; }
+      const [hh, mm] = (inp.value || '07:00').split(':').map(Number);
+      const now = new Date();
+      let diff = (hh * 60 + mm) - (now.getHours() * 60 + now.getMinutes());
+      if (diff <= 0) diff += 1440;
+      const win = Number($('alarmWinSelect')?.value || 20);
+      out.textContent = `${fmtDur(diff)} left · ${win}m window`;
+    }
+
+    function initResearchFeatures() {
+      document.querySelectorAll('[data-set-calm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyCalmMode(btn.dataset.setCalm === 'true');
+          toast(RES.calm ? 'Calm Mode active · scores hidden' : 'Sleep Score visible');
+        });
+      });
+      $('sysCalmToggle')?.addEventListener('change', e => {
+        applyCalmMode(e.target.checked);
+        toast(RES.calm ? 'Calm Mode active · scores hidden' : 'Sleep Score visible');
+      });
+      $('sysShiftToggle')?.addEventListener('change', e => {
+        RES.shift = e.target.checked;
+        toast(RES.shift ? 'Shift worker rollover enabled (16:00 boundary)' : 'Standard nocturnal rollover active');
+      });
+      $('sysPartnerToggle')?.addEventListener('change', e => {
+        RES.partner = e.target.checked;
+        toast(RES.partner ? 'Partner motion artifact filter active' : 'Standard solo mattress sensitivity');
+      });
+
+      document.querySelectorAll('.rested-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          RES.rested = Number(btn.dataset.rested);
+          document.querySelectorAll('.rested-btn').forEach(b => b.classList.toggle('btn-solid', b === btn));
+        });
+      });
+      document.querySelectorAll('.tag-chip').forEach(chip => {
+        const tag = chip.dataset.tag;
+        if (RES.selectedTags.has(tag)) chip.classList.add('btn-solid');
+        chip.addEventListener('click', () => {
+          if (RES.selectedTags.has(tag)) RES.selectedTags.delete(tag);
+          else RES.selectedTags.add(tag);
+          chip.classList.toggle('btn-solid', RES.selectedTags.has(tag));
+        });
+      });
+      $('logNapBtn')?.addEventListener('click', () => {
+        RES.napMin += 25;
+        $('napTotalBadge').textContent = `Naps: ${RES.napMin}m`;
+        toast(`Logged 25m daytime nap (${RES.napMin}m total)`);
+      });
+      $('saveJournalBtn')?.addEventListener('click', () => {
+        toast(`Saved check in: restedness ${RES.rested}/5 · ${RES.selectedTags.size} tags`);
+      });
+
+      document.querySelectorAll('.acto-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          RES.actoMode = btn.dataset.acto;
+          document.querySelectorAll('.acto-mode-btn').forEach(b => b.classList.toggle('btn-solid', b === btn));
+          renderActogram48();
+          toast(RES.actoMode === '48' ? '48 hour double plotted actogram' : '24 hour single column actogram');
+        });
+      });
+
+      $('alarmTimeInput')?.addEventListener('change', updateAlarmCountdown);
+      $('alarmWinSelect')?.addEventListener('change', updateAlarmCountdown);
+      $('armAlarmBtn')?.addEventListener('click', () => {
+        RES.alarmArmed = !RES.alarmArmed;
+        $('armAlarmBtn').textContent = RES.alarmArmed ? 'Alarm Armed' : 'Alarm Paused';
+        $('armAlarmBtn').classList.toggle('btn-solid', RES.alarmArmed);
+        updateAlarmCountdown();
+        toast(RES.alarmArmed ? 'Smart alarm armed with exact OS fallback' : 'Smart alarm paused');
+      });
+      $('testAlarmBtn')?.addEventListener('click', () => {
+        if (!$('alarmMathCheck')?.checked) {
+          toast('Gentle wake chime triggered (math challenge off)');
+          return;
+        }
+        const a = 11 + Math.floor(Math.random() * 19);
+        const b = 12 + Math.floor(Math.random() * 24);
+        RES.alarmAnswer = a + b;
+        $('alarmPrompt').textContent = `${a} + ${b} = ?`;
+        $('alarmAnsInput').value = '';
+        $('alarmModal').classList.add('open');
+      });
+      $('alarmSolveBtn')?.addEventListener('click', () => {
+        if (Number($('alarmAnsInput').value) === RES.alarmAnswer) {
+          $('alarmModal').classList.remove('open');
+          toast('Challenge solved · alarm dismissed');
+        } else {
+          toast('Check the sum to dismiss the alarm');
+        }
+      });
+
+      $('dlJsonBtn')?.addEventListener('click', () => {
+        const payload = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          needHours: APP.needHours,
+          calmMode: RES.calm,
+          shiftWorker: RES.shift,
+          partnerFilter: RES.partner,
+          napMinutesToday: RES.napMin,
+          restedRating: RES.rested,
+          tagsToday: Array.from(RES.selectedTags),
+          habits: RES.habits,
+          nights: APP.nights
+        }, null, 2);
+        downloadText('sleepmind-local-backup.json', payload, 'application/json;charset=utf-8');
+        toast('Exported local JSON backup');
+      });
+
+      renderHabits();
+      updateAlarmCountdown();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      init();
+      initResearchFeatures();
+    });
   </script>
 </body>
 </html>

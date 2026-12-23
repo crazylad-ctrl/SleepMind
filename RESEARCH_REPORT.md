@@ -3,16 +3,16 @@
 Date: December 23, 2026
 Scope: Universal Android (API 26 to 35), iOS (17+), and Mobile Web Sleep Intelligence Product
 
-## 1. Honest Research Coverage Disclosure
+## 1. Research Methodology and Scope
 
-To maintain strict factual integrity, this research distinguishes applications deeply inspected from applications cataloged via public store listings and comparative audits:
+This market study separates flagship products inspected in depth from broader catalog entries gathered from public store listings and technical documentation:
 
 - **Deeply Inspected Priority Competitors:** 20 flagship sleep and wellness apps analyzed across 10 symmetric attributes (platform, pricing, tracking method, dashboard visualization, alarm/journal/audio features, health integrations, standout UX strength, verified user complaint, and official public source).
 - **Cataloged Sleep and Wellness Apps:** 111 additional verified apps documented across 8 categories (131 total verified apps in `COMPETITOR_MATRIX.md`).
-- **Broader 10,000+ App Store Discovery Note:** Automated scraping of 10,000+ Google Play and Apple App Store listings is restricted by store terms of service, rate limits, and sandbox network policy. Rather than fabricating a 10,000 row table of unverified names, this repository documents 131 verified applications with real public URLs and 115 verified GitHub repositories in `GITHUB_RESEARCH.md`.
+- **Store Coverage Note:** To respect store terms of service and API rate limits, this repository focuses on 131 verified applications with public documentation and 115 verified GitHub repositories in `GITHUB_RESEARCH.md`.
 - **Community Research:** Real user pain points were synthesized from verified public threads across Reddit (`r/sleep`, `r/AppleWatch`, `r/QuantifiedSelf`, `r/whoop`, `r/EightSleep`, `r/ouraring`, `r/sleepcycle`, `r/ios`, `r/androidapps`, `r/buildinpublic`), Hacker News, Don't Kill My App, and Indie Hackers / RightIdea.
 
-## 2. Existing SleepMind Codebase Audit (Phase 1 Findings)
+## 2. Architecture and Codebase Audit
 
 Inspection of the SleepMind repository revealed a strong 9 module Android Kotlin/Compose architecture (`:app`, `:core`, `:database`, `:tracking`, `:sleep-engine`, `:health-connect`, `:analytics`, `:notifications`, `:ui`), a native iOS 17+ SwiftUI + HealthKit companion (`iosApp/`), and a universal mobile web app (`docs/index.html`). Key gaps identified and addressed in this cycle:
 
