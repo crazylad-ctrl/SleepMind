@@ -136,6 +136,47 @@ enum SleepMindEngine {
         return "\(m / 60)h \(String(format: "%02d", m % 60))m"
     }
 
+    static func computeNonParametricRhythm(nights: [NightWindow]) -> (isVal: Double, ivVal: Double) {
+        guard nights.count >= 2 else { return (0, 0) }
+        let hours = 24
+        var series: [Double] = []
+        var hourlySum = Array(repeating: 0.0, count: hours)
+        for n in nights {
+            for h in 0..<hours {
+                let midMin = h * 60 + 30
+                let act = (midMin >= n.onsetMinFromNoon && midMin <= n.wakeMinFromNoon) ? 0.0 : 1.0
+                series.append(act)
+                hourlySum[h] += act
+            }
+        }
+        let nTotal = Double(series.count)
+        let meanAll = series.reduce(0, +) / nTotal
+        let totalVar = series.reduce(0) { $0 + pow($1 - meanAll, 2) }
+        guard totalVar > 0 else { return (1.0, 0.0) }
+        let hourlyMean = hourlySum.map { $0 / Double(nights.count) }
+        let isNum = nTotal * hourlyMean.reduce(0) { $0 + pow($1 - meanAll, 2) }
+        let isVal = min(1.0, max(0.0, isNum / (Double(hours) * totalVar)))
+        var diffSq = 0.0
+        for i in 1..<series.count { diffSq += pow(series[i] - series[i - 1], 2) }
+        let ivVal = min(2.0, max(0.0, (nTotal * diffSq) / ((nTotal - 1.0) * totalVar)))
+        return (isVal, ivVal)
+    }
+
+    static func computeCbtiAdvice(nights: [NightWindow], currentTibMin: Int) -> (effPct: Int, recTibMin: Int, adjMin: Int) {
+        guard !nights.isEmpty else { return (0, max(330, currentTibMin), 0) }
+        let avgEff = Int(round(nights.map { n -> Double in
+            let tib = max(1, n.wakeMinFromNoon - n.onsetMinFromNoon)
+            return (Double(n.tstMin) / Double(tib)) * 100.0
+        }.reduce(0, +) / Double(nights.count)))
+        let adj = avgEff >= 90 ? 15 : (avgEff < 85 ? -15 : 0)
+        return (avgEff, min(600, max(330, currentTibMin + adj)), adj)
+    }
+
+    static func updateHabitStrengthEMA(current: Double, completed: Bool, alpha: Double = 0.15) -> Double {
+        let target = completed ? 100.0 : 0.0
+        return min(100.0, max(0.0, current * (1.0 - alpha) + target * alpha))
+    }
+
     private static func median(_ values: [Double]) -> Double {
         let s = values.sorted()
         let mid = s.count / 2

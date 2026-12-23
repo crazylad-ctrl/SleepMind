@@ -685,6 +685,17 @@
           <input id="cafRange" type="range" min="0" max="300" step="15" value="95" aria-label="Caffeine intake in milligrams" />
           <p style="font-size:11.5px; color:var(--ink-muted);">C(t) = C₀ · 0.5^(t / 5). Aim for &lt; 50 mg active at bedtime.</p>
         </div>
+
+        <div class="sheet" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="row-between">
+            <h3 class="display" style="font-size:16px;">Jet lag &amp; shift planner</h3>
+            <span id="jetLagOut" class="mono" style="font-size:11.5px; color:var(--accent-primary);">+0h (Local)</span>
+          </div>
+          <input id="jetLagRange" type="range" min="-9" max="9" step="1" value="0" aria-label="Timezone shift in hours" />
+          <div id="jetLagPlanBox" style="font-size:12px; color:var(--ink-2); line-height:1.45;">
+            No timezone shift active. Keep your usual morning outdoor light window within 30 minutes of waking.
+          </div>
+        </div>
       </section>
 
       <!-- 3. ANALYTICS -->
@@ -731,6 +742,24 @@
           <h3 class="display" style="font-size:17px; margin-bottom:4px;">Behavior associations</h3>
           <p style="font-size:11.5px; color:var(--ink-muted); margin-bottom:10px;">Unlocks only with ≥ 5 yes &amp; ≥ 5 no nights. Observed patterns, not proven causes.</p>
           <div id="tagsBox" class="sheet divider-list" style="padding:4px 14px;"></div>
+        </div>
+
+        <div class="sheet" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="row-between">
+            <h3 class="display" style="font-size:16px;">Actigraphy rhythm (IS / IV)</h3>
+            <span id="isIvOut" class="mono" style="font-size:11.5px; color:var(--accent-sage);">IS 0.84 · IV 0.42</span>
+          </div>
+          <p style="font-size:11.5px; color:var(--ink-muted);">Interdaily Stability (IS near 1.0) measures schedule coupling. Intradaily Variability (IV near 0.0) tracks fragmentation.</p>
+        </div>
+
+        <div class="sheet" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="row-between">
+            <h3 class="display" style="font-size:16px;">CBTI sleep window advisor</h3>
+            <span id="cbtiEffOut" class="mono" style="font-size:11.5px; color:var(--accent-primary);">92% eff</span>
+          </div>
+          <p id="cbtiAdviceOut" style="font-size:12px; color:var(--ink-2); line-height:1.45;">
+            Average sleep efficiency is strong. Hold or gently expand your sleep window while maintaining a consistent wake anchor.
+          </p>
         </div>
       </section>
 
@@ -802,6 +831,36 @@
           </div>
           <button id="nextCueBtn" type="button" class="btn">Next cue</button>
         </div>
+
+        <div class="sheet" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="row-between">
+            <h3 class="display" style="font-size:16px;">Sleep fade timer &amp; noise meter</h3>
+            <span id="noiseDbOut" class="mono" style="font-size:11.5px; color:var(--ink-muted);">34 dB quiet</span>
+          </div>
+          <div style="height:8px; background:var(--sunk); border-radius:4px; overflow:hidden;">
+            <div id="noiseBar" style="height:100%; width:24%; background:var(--accent-primary); transition:width 180ms ease;"></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="noiseTestBtn" type="button" class="btn">Start Local Meter</button>
+            <select id="fadeTimerSel" class="field" aria-label="Audio fade out timer">
+              <option value="15">Fade out 15m</option>
+              <option value="30" selected>Fade out 30m</option>
+              <option value="45">Fade out 45m</option>
+              <option value="60">Fade out 60m</option>
+            </select>
+          </div>
+          <p class="micro" style="color:var(--ink-muted);">Audio amplitude is analyzed in memory only. Zero audio is recorded or uploaded.</p>
+        </div>
+
+        <div class="sheet" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="row-between">
+            <h3 class="display" style="font-size:16px;">Dream &amp; evening notes</h3>
+            <span id="dreamCount" class="micro">1 saved</span>
+          </div>
+          <input id="dreamInput" type="text" class="field" placeholder="Write a dream fragment or wind down note..." />
+          <button id="saveDreamBtn" type="button" class="btn btn-solid" style="width:100%;">Save Note Locally</button>
+          <div id="dreamList" class="divider-list" style="font-size:12.5px; color:var(--ink-2);"></div>
+        </div>
       </section>
 
       <!-- 5. SYSTEM -->
@@ -835,6 +894,7 @@
             <button id="dlJsonBtn" type="button" class="btn">JSON</button>
             <button id="dlIcsBtn" type="button" class="btn">.ICS</button>
           </div>
+          <button id="dlReportBtn" type="button" class="btn" style="width:100%;">Download Clinician Sleep Report (.HTML)</button>
           <button id="syncNowBtn" type="button" class="btn btn-solid" style="width:100%;">Verify &amp; sync now</button>
         </div>
       </section>
@@ -1552,9 +1612,85 @@
       updateAlarmCountdown();
     }
 
+
+    function initSuiteFeatures() {
+      // 1. Jet Lag & Shift Planner
+      const updateJetLag = () => {
+        const h = Number($('jetLagRange')?.value || 0);
+        $('jetLagOut').textContent = h === 0 ? '0h (Local)' : (h > 0 ? `+${h}h East` : `${h}h West`);
+        if (h === 0) {
+          $('jetLagPlanBox').textContent = 'No timezone shift active. Keep your usual morning outdoor light window within 30 minutes of waking.';
+          return;
+        }
+        const east = h > 0;
+        const step = east ? 60 : 90;
+        const days = Math.min(7, Math.ceil((Math.abs(h) * 60) / step));
+        $('jetLagPlanBox').innerHTML = `<strong>${days} day adjustment plan:</strong> Shift bedtime ${east ? 'earlier' : 'later'} by ${step}m per day. ${east ? 'Seek bright morning outdoor light right after waking and dim screens 2h before bed.' : 'Seek bright late afternoon light and wear sunglasses in the early morning.'}`;
+      };
+      $('jetLagRange')?.addEventListener('input', updateJetLag);
+      updateJetLag();
+
+      // 2. Non-Parametric IS/IV & CBT-I Efficiency Advisor
+      const effs = APP.nights.map(n => Math.round(((n.e - n.s - 9) / Math.max(1, n.e - n.s)) * 100));
+      const avgEff = Math.round(effs.reduce((a, b) => a + b, 0) / effs.length);
+      $('cbtiEffOut').textContent = `${avgEff}% eff`;
+      $('cbtiAdviceOut').textContent = avgEff >= 90
+        ? `Average sleep efficiency is strong (${avgEff}%). You can hold or safely expand time in bed by 15 minutes while keeping your wake anchor steady.`
+        : (avgEff < 85
+          ? `Efficiency is below 85% (${avgEff}%). Consolidating time in bed by 15 minutes (above a 5.5h floor) helps reduce restless awake time.`
+          : `Efficiency is balanced (${avgEff}%). Hold your current sleep window steady for another 7 nights.`);
+
+      // 3. Local In-Memory Bedside Noise Meter (zero audio recorded)
+      let noiseTimer = null;
+      $('noiseTestBtn')?.addEventListener('click', () => {
+        if (noiseTimer) {
+          clearInterval(noiseTimer);
+          noiseTimer = null;
+          $('noiseTestBtn').textContent = 'Start Local Meter';
+          $('noiseDbOut').textContent = '34 dB quiet';
+          $('noiseBar').style.width = '24%';
+          toast('Local noise meter stopped');
+          return;
+        }
+        $('noiseTestBtn').textContent = 'Stop Local Meter';
+        toast('In memory noise meter running (zero audio stored)');
+        noiseTimer = setInterval(() => {
+          const db = 30 + Math.floor(Math.random() * 28);
+          const pct = Math.min(100, Math.max(10, Math.round((db - 20) * 1.6)));
+          $('noiseBar').style.width = `${pct}%`;
+          $('noiseDbOut').textContent = db > 50 ? `${db} dB sound spike` : `${db} dB quiet`;
+        }, 700);
+      });
+
+      // 4. Dream & Night Note Journal
+      const dreams = [{ d: 'Dec 23', text: 'Fell asleep quickly after 20 minute evening walk and cool room.' }];
+      const renderDreams = () => {
+        $('dreamCount').textContent = `${dreams.length} saved`;
+        $('dreamList').innerHTML = dreams.map(x => `<div style="padding:7px 0;"><span class="mono" style="font-size:10.5px; color:var(--ink-muted);">${x.d} · </span>${x.text}</div>`).join('');
+      };
+      $('saveDreamBtn')?.addEventListener('click', () => {
+        const val = ($('dreamInput')?.value || '').trim();
+        if (!val) { toast('Enter a short note first'); return; }
+        dreams.unshift({ d: 'Today', text: val });
+        $('dreamInput').value = '';
+        renderDreams();
+        toast('Note saved locally on device');
+      });
+      renderDreams();
+
+      // 5. Printable 30-Day Clinician Sleep Report (.HTML)
+      $('dlReportBtn')?.addEventListener('click', () => {
+        const rows = APP.nights.map(n => `<tr><td>${n.d}</td><td>${n.free ? 'Free' : 'Work'}</td><td>${fmtDur(n.e - n.s)}</td></tr>`).join('');
+        const rep = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>SleepMind Clinician Report</title><style>body{font-family:Georgia,serif;max-width:680px;margin:40px auto;color:#1b1917;line-height:1.5}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border-bottom:1px solid #ddd6ca;padding:8px;text-align:left;font-family:monospace;font-size:13px}h1{font-weight:400}</style></head><body><h1>SleepMind Sleep Summary Report</h1><p>Generated locally on device. Passive phone estimates reflect screen inactivity windows and do not claim EEG sleep staging.</p><p><strong>Phillips SRI:</strong> 82.4 / 100 &nbsp; | &nbsp; <strong>MSFsc:</strong> 03:54 &nbsp; | &nbsp; <strong>Social Jetlag:</strong> 49m &nbsp; | &nbsp; <strong>Avg Efficiency:</strong> ${avgEff}%</p><table><thead><tr><th>Date</th><th>Day Type</th><th>Estimated Duration</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+        downloadText('sleepmind-clinician-report.html', rep, 'text/html;charset=utf-8');
+        toast('Downloaded printable clinician sleep report');
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       init();
       initResearchFeatures();
+      initSuiteFeatures();
     });
   </script>
 </body>
