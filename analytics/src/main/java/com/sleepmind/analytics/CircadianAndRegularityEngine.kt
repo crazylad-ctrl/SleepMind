@@ -403,6 +403,167 @@ object CircadianAndRegularityEngine {
         ).joinToString("\r\n")
     }
 
+    data class CircularSummary(
+        val circularMeanHour24: Double,
+        val circularSdHours: Double,
+        val resultantLengthR: Double
+    )
+
+    data class LightPrcWindows(
+        val dlmoHour24: Double,
+        val cbtMinHour24: Double,
+        val advanceSeekStartHour24: Double,
+        val advanceSeekEndHour24: Double,
+        val delayAvoidStartHour24: Double,
+        val delayAvoidEndHour24: Double
+    )
+
+    data class ExtendedMctqSummary(
+        val signedSjlRelMin: Double,
+        val weeklySleepLossMin: Double,
+        val msfScValid: Boolean
+    )
+
+    /**
+     * ropensci/mctq (MIT): Signed relative Social Jetlag with shorter-interval circular wrap (-12h, +12h],
+     * Weekly Sleep Loss (SLoss_week), and free-day alarm validity guard.
+     */
+    fun computeExtendedMctq(nights: List<NightWindow>, alarmUsedOnFreeDays: Boolean = false): ExtendedMctqSummary {
+        val work = nights.filter { !it.isFreeDay }
+        val free = nights.filter { it.isFreeDay }
+        val msw = work.map { it.midpointMinFromNoon }.average().takeIf { !it.isNaN() } ?: 930.0
+        val msf = free.map { it.midpointMinFromNoon }.average().takeIf { !it.isNaN() } ?: msw
+        val delta = (((msf - msw) % 1440.0) + 1440.0) % 1440.0
+        val sjlRel = if (delta <= 720.0) delta else delta - 1440.0
+
+        val wd = work.size.coerceIn(0, 7).let { if (it == 0 && free.isEmpty()) 5 else (5).coerceAtMost(7) }
+        val fd = 7 - wd
+        val sdW = work.map { it.tstMin.toDouble() }.average().takeIf { !it.isNaN() } ?: 450.0
+        val sdF = free.map { it.tstMin.toDouble() }.average().takeIf { !it.isNaN() } ?: sdW
+        val sdWeek = (sdW * wd + sdF * fd) / 7.0
+        val sLoss = if (sdWeek > sdW) (sdWeek - sdW) * wd else (sdWeek - sdF) * fd
+        return ExtendedMctqSummary(sjlRel, sLoss.coerceAtLeast(0.0), !alarmUsedOnFreeDays)
+    }
+
+    /**
+     * circadia-bio/zeitR (MIT): Unit circle circular mean, resultant vector length R,
+     * and Mardia circular SD in hours (prevents midnight wrap artifacts).
+     */
+    fun computeCircularClockStats(hours24: List<Double>): CircularSummary {
+        if (hours24.isEmpty()) return CircularSummary(0.0, 0.0, 1.0)
+        var cSum = 0.0
+        var sSum = 0.0
+        for (h in hours24) {
+            val theta = ((((h % 24.0) + 24.0) % 24.0) * 2.0 * PI) / 24.0
+            cSum += kotlin.math.cos(theta)
+            sSum += sin(theta)
+        }
+        val cBar = cSum / hours24.size
+        val sBar = sSum / hours24.size
+        val meanH = ((kotlin.math.atan2(sBar, cBar) * 24.0 / (2.0 * PI)) + 24.0) % 24.0
+        val rBar = kotlin.math.hypot(cBar, sBar).coerceIn(1e-9, 1.0)
+        val sdH = if (hours24.size < 2) 0.0 else kotlin.math.sqrt(-2.0 * kotlin.math.ln(rBar)) * (24.0 / (2.0 * PI))
+        return CircularSummary(meanH, sdH, rBar)
+    }
+
+    /**
+     * Arcascope/circadian (MIT): Full 3-state (x, xc, n) Forger99 RK4 integrator with photoreceptor
+     * adaptation and Phase Response Curve (PRC) light seek / light avoid windows anchored to CBTmin.
+     */
+    fun computeForger99Rk4LightPrc(avgOnsetMinFromNoon: Double, avgWakeMinFromNoon: Double): LightPrcWindows {
+        val onsetH = (((avgOnsetMinFromNoon + 720.0) % 1440.0) + 1440.0) % 1440.0 / 60.0
+        val wakeH = (((avgWakeMinFromNoon + 720.0) % 1440.0) + 1440.0) % 1440.0 / 60.0
+        val tau = 24.2; val mu = 0.23; val g = 33.75; val alpha0 = 0.05; val beta = 0.0075
+        val pExp = 0.50; val i0 = 9500.0; val kDrive = 0.55; val dt = 0.1
+        var x = -0.0843259; var xc = -1.09607546; var nState = 0.45584306
+
+        fun deriv(sX: Double, sXc: Double, sN: Double, lux: Double): Triple<Double, Double, Double> {
+            val alpha = if (lux > 0.0) alpha0 * (lux / i0).pow(pExp) else 0.0
+            val bHat = g * (1.0 - sN) * alpha * (1.0 - 0.4 * sX) * (1.0 - 0.4 * sXc)
+            val dx = (PI / 12.0) * (sXc + bHat)
+            val freqSq = (24.0 / (0.99669 * tau)).pow(2)
+            val dxc = (PI / 12.0) * (mu * (sXc - (4.0 / 3.0) * sXc * sXc * sXc) - sX * (freqSq + kDrive * bHat))
+            val dn = 60.0 * (alpha * (1.0 - sN) - beta * sN)
+            return Triple(dx, dxc, dn)
+        }
+
+        var minX = Double.POSITIVE_INFINITY
+        var cbtMinH = (wakeH - 2.0 + 24.0) % 24.0
+        val steps = (10 * 24 / dt).toInt()
+        for (step in 0 until steps) {
+            val t = step * dt
+            val hour = t % 24.0
+            val asleep = if (onsetH > wakeH) (hour >= onsetH || hour < wakeH) else (hour >= onsetH && hour < wakeH)
+            val lux = if (asleep) 0.0 else 300.0
+            val k1 = deriv(x, xc, nState, lux)
+            val k2 = deriv(x + 0.5 * dt * k1.first, xc + 0.5 * dt * k1.second, nState + 0.5 * dt * k1.third, lux)
+            val k3 = deriv(x + 0.5 * dt * k2.first, xc + 0.5 * dt * k2.second, nState + 0.5 * dt * k2.third, lux)
+            val k4 = deriv(x + dt * k3.first, xc + dt * k3.second, nState + dt * k3.third, lux)
+            x += (dt / 6.0) * (k1.first + 2 * k2.first + 2 * k3.first + k4.first)
+            xc += (dt / 6.0) * (k1.second + 2 * k2.second + 2 * k3.second + k4.second)
+            nState = (nState + (dt / 6.0) * (k1.third + 2 * k2.third + 2 * k3.third + k4.third)).coerceIn(0.0, 1.0)
+            if (t >= 9 * 24.0 && x < minX) {
+                minX = x
+                cbtMinH = hour
+            }
+        }
+        val dlmoH = (cbtMinH - 7.0 + 24.0) % 24.0
+        return LightPrcWindows(
+            dlmoHour24 = dlmoH,
+            cbtMinHour24 = cbtMinH,
+            advanceSeekStartHour24 = cbtMinH,
+            advanceSeekEndHour24 = (cbtMinH + 3.0) % 24.0,
+            delayAvoidStartHour24 = (cbtMinH - 3.0 + 24.0) % 24.0,
+            delayAvoidEndHour24 = cbtMinH
+        )
+    }
+
+    /**
+     * wadpac/GGIR (Apache-2.0): Sadeh (1994) 11-minute centered window sleep epoch scorer.
+     */
+    fun scoreEpochsSadeh1994(activityCounts: DoubleArray): BooleanArray {
+        val n = activityCounts.size
+        val capped = DoubleArray(n) { activityCounts[it].coerceIn(0.0, 300.0) }
+        return BooleanArray(n) { i ->
+            if (i < 5 || i + 5 >= n) return@BooleanArray false
+            var sum = 0.0
+            var nat = 0
+            for (k in (i - 5)..(i + 5)) {
+                sum += capped[k]
+                if (capped[k] > 50.0 && capped[k] < 100.0) nat++
+            }
+            val meanW5 = sum / 11.0
+            var sumLast = 0.0
+            for (k in i..(i + 5)) sumLast += capped[k]
+            val meanLast = sumLast / 6.0
+            var varLast = 0.0
+            for (k in i..(i + 5)) varLast += (capped[k] - meanLast).pow(2)
+            val sdLast = kotlin.math.sqrt(varLast / 5.0)
+            val logAct = kotlin.math.ln(capped[i] + 1.0)
+            val ps = 7.601 - 0.065 * meanW5 - 1.08 * nat - 0.056 * sdLast - 0.703 * logAct
+            ps >= 0.0
+        }
+    }
+
+    /**
+     * Clean room Lim et al. (2011) Rest-to-Activity Fragmentation Probability (k_RA)
+     * and Winnebeck (2018) LIDS transform helper.
+     */
+    fun computeRestFragmentationKra(isAsleepEpochs: BooleanArray): Double {
+        if (isAsleepEpochs.size < 2) return 0.0
+        var restEpochs = 0
+        var restToWakeTransitions = 0
+        for (i in 0 until isAsleepEpochs.lastIndex) {
+            if (isAsleepEpochs[i]) {
+                restEpochs++
+                if (!isAsleepEpochs[i + 1]) restToWakeTransitions++
+            }
+        }
+        return if (restEpochs == 0) 0.0 else (restToWakeTransitions.toDouble() / restEpochs.toDouble()).coerceIn(0.0, 1.0)
+    }
+
+    fun lidsTransform(activityCount: Double): Double = 100.0 / (activityCount.coerceAtLeast(0.0) + 1.0)
+
     private fun median(values: List<Double>): Double {
         val sorted = values.sorted()
         val mid = sorted.size / 2
