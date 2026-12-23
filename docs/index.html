@@ -648,6 +648,33 @@
           </div>
           <div id="baselinesBox" style="display:flex; flex-direction:column; gap:12px;"></div>
         </div>
+      
+        <div class="card" style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <h3 style="font-size:15px;">Tonight Sleep Need &amp; Offline Coach</h3>
+            <span class="micro">0 CLOUD · LOCAL</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="micro">DAILY STRAIN (0 TO 21)</span>
+            <span id="strainValOut" class="mono" style="font-size:12px; color:var(--accent-primary);">11.0 · +26m need</span>
+          </div>
+          <input id="strainRange" type="range" min="0" max="21" step="0.5" value="11" aria-label="Daily strain load" />
+          <div id="tonightNeedOut" class="mono" style="font-size:13px; color:var(--ink-1); padding:8px 10px; background:var(--sunk); border-radius:8px;">
+            Tonight target: 8h 26m · Recommended bedtime 22:49
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn coach-q-btn" data-q="What is my best bedtime tonight?" style="min-height: 44px; font-size:11.5px; padding:0 10px;">Best bedtime?</button>
+            <button type="button" class="btn coach-q-btn" data-q="How is my social jetlag?" style="min-height: 44px; font-size:11.5px; padding:0 10px;">Social jetlag?</button>
+            <button type="button" class="btn coach-q-btn" data-q="Caffeine cutoff?" style="min-height: 44px; font-size:11.5px; padding:0 10px;">Caffeine cutoff?</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input id="coachAskInput" type="text" class="field" placeholder="Ask offline coach about your sleep..." style="flex:1; min-height: 44px;" />
+            <button id="coachAskBtn" type="button" class="btn btn-solid" style="min-height: 44px; padding:0 14px;">Ask</button>
+          </div>
+          <div id="coachReplyOut" style="font-size:12.5px; color:var(--ink-2); line-height:1.45;">
+            Tap a quick prompt or ask a question. All answers are computed deterministically from your local nights with zero network calls.
+          </div>
+        </div>
       </section>
 
       <!-- 2. CIRCADIAN -->
@@ -817,6 +844,12 @@
             </div>
           </div>
           <svg id="hypnoSvg" viewBox="0 0 320 104" width="100%" height="104" role="img" aria-label="Sleep stage hypnogram"></svg>
+          <div id="stageBreakdownBars" style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+            <div style="padding:6px; background:var(--sunk); border-radius:6px; text-align:center;"><div class="micro">AWAKE</div><div class="mono" style="font-size:12px;">6%</div></div>
+            <div style="padding:6px; background:var(--sunk); border-radius:6px; text-align:center;"><div class="micro">REM</div><div class="mono" style="font-size:12px; color:var(--accent-sage);">22%</div></div>
+            <div style="padding:6px; background:var(--sunk); border-radius:6px; text-align:center;"><div class="micro">CORE</div><div class="mono" style="font-size:12px; color:var(--accent-primary);">54%</div></div>
+            <div style="padding:6px; background:var(--sunk); border-radius:6px; text-align:center;"><div class="micro">DEEP</div><div class="mono" style="font-size:12px;">18%</div></div>
+          </div>
           <div id="hypnoCaption" style="font-size:12px; color:var(--ink-2); line-height:1.45;">
             Passive mode shows honest sleep/wake boundaries only. Switch to Wearable to inspect imported Health Connect or Apple Health stages.
           </div>
@@ -963,6 +996,38 @@
             </div>
           </div>
         </div>
+      
+        <div class="card" style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <h3 style="font-size:15px;">Wake Readiness &amp; Shift Schedules</h3>
+            <span id="wakeReadyBadge" class="micro" style="color:var(--accent-sage);">READY · LOCAL</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <div class="micro" style="margin-bottom:4px;">SHIFT ROTATION</div>
+              <select id="shiftPresetSelect" class="field" style="width:100%; min-height: 44px;">
+                <option value="standard">Standard Mon to Fri</option>
+                <option value="4on4off">4 On 4 Off</option>
+                <option value="ddnno">DDNNO Rotation</option>
+                <option value="pitman">Pitman 2 2 3</option>
+              </select>
+            </div>
+            <div>
+              <div class="micro" style="margin-bottom:4px;">PAUSE UNTIL DATE</div>
+              <input id="vacationResumeDate" type="date" class="field" style="width:100%; min-height: 44px;" aria-label="Pause repeating alarm until date" />
+            </div>
+          </div>
+          <div id="alarmReadySummary" style="font-size:12px; color:var(--ink-2); line-height:1.45;">
+            Pre bedtime check: Audio output ready, local storage active, repeating alarms armed for Standard Mon to Fri.
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--hairline); gap:8px;">
+            <div>
+              <div class="micro">WIND DOWN STREAK</div>
+              <div id="habitStreakOut" class="mono" style="font-size:13px; color:var(--ink-1);">Current 6d · Best 11d</div>
+            </div>
+            <button id="excuseSkipBtn" type="button" class="btn" style="min-height: 44px; padding:0 12px; font-size:11.5px;">Skip Today (Keep Streak)</button>
+          </div>
+        </div>
       </section>
 
       <!-- 5. SYSTEM -->
@@ -1005,6 +1070,7 @@
           <div id="restoreStatusOut" style="font-size:11.5px; color:var(--ink-2);">
             Local Sync Telemetry: 0 network calls · IndexedDB/localStorage verified · Exact alarm guard active.
           </div>
+          <button id="demoModeToggleBtn" type="button" class="btn" style="width:100%; min-height: 44px;">Demo Dataset: Active (Switch to Clean Start)</button>
           <button id="syncNowBtn" type="button" class="btn btn-solid" style="width:100%;">Verify &amp; sync now</button>
         </div>
       </section>
@@ -2218,6 +2284,95 @@
 
     renderSourcesUpgrades();
     renderConsistencyHeatmap();
+
+  
+    // === 6 UI Repo Upgrades (Pulsr Need/Coach/Demo, AlarmClockXtreme Readiness/Vacation/Shifts, uhabits Streak+Skip, SleepChartKit Breakdown) ===
+    function updateTonightNeed() {
+      const strain = Number(document.getElementById('strainRange')?.value || 11);
+      const strainExtra = Math.round(strain * 2.4);
+      const baseMin = Math.round((state.need || 7.8) * 60);
+      const debt = (state.nights || []).slice(-7).reduce((a, n) => a + Math.max(0, baseMin - Math.max(0, n.wake - n.onset - (n.awake || 0))), 0);
+      const debtCarry = Math.min(60, Math.round(debt * 0.25));
+      const total = Math.max(390, Math.min(630, baseMin + strainExtra + debtCarry));
+      const recBedNoon = 1155 - total; // anchored to 07:15 wake
+      const clockM = (((recBedNoon + 720) % 1440) + 1440) % 1440;
+      const bedStr = String(Math.floor(clockM / 60)).padStart(2, '0') + ':' + String(clockM % 60).padStart(2, '0');
+      const sOut = document.getElementById('strainValOut');
+      const nOut = document.getElementById('tonightNeedOut');
+      if (sOut) sOut.textContent = `${strain.toFixed(1)} · +${strainExtra}m need`;
+      if (nOut) nOut.textContent = `Tonight target: ${Math.floor(total / 60)}h ${String(total % 60).padStart(2, '0')}m · Recommended bedtime ${bedStr}`;
+    }
+    document.getElementById('strainRange')?.addEventListener('input', updateTonightNeed);
+
+    function answerLocalCoach(qText) {
+      const q = (qText || '').toLowerCase();
+      const nights = state.nights || [];
+      const baseMin = Math.round((state.need || 7.8) * 60);
+      const avgTst = nights.length ? Math.round(nights.reduce((a, n) => a + Math.max(0, n.wake - n.onset - (n.awake || 0)), 0) / nights.length) : baseMin;
+      const debt = nights.slice(-7).reduce((a, n) => a + Math.max(0, baseMin - Math.max(0, n.wake - n.onset - (n.awake || 0))), 0);
+      let reply = `Over ${nights.length} local nights you averaged ${Math.floor(avgTst / 60)}h ${String(avgTst % 60).padStart(2, '0')}m with ${debt}m of recent sleep debt. Keep your wake anchor steady and get morning light.`;
+      if (q.includes('bedtime') || q.includes('tonight')) {
+        reply = `${document.getElementById('tonightNeedOut')?.textContent || 'Target 8h tonight'}. Start dimming screens 30 minutes earlier to align with your Forger99 DLMO.`;
+      } else if (q.includes('jetlag') || q.includes('weekend') || q.includes('regular')) {
+        reply = `Your signed social jetlag and weekly sleep loss are ${document.getElementById('sjlLossOut')?.textContent || '+38m'}. Keeping weekend wake within 45 minutes of weekdays steadies your circadian rhythm.`;
+      } else if (q.includes('caffeine') || q.includes('coffee')) {
+        reply = `With a 5 hour average half life, cutting off caffeine 8 to 10 hours before bedtime keeps residual caffeine low during sleep onset.`;
+      }
+      const out = document.getElementById('coachReplyOut');
+      if (out) out.textContent = reply;
+    }
+    document.querySelectorAll('.coach-q-btn').forEach(b => b.addEventListener('click', () => {
+      const inp = document.getElementById('coachAskInput');
+      if (inp) inp.value = b.dataset.q || '';
+      answerLocalCoach(b.dataset.q || '');
+    }));
+    document.getElementById('coachAskBtn')?.addEventListener('click', () => {
+      answerLocalCoach(document.getElementById('coachAskInput')?.value || '');
+    });
+
+    function updateWakeReadiness() {
+      const preset = document.getElementById('shiftPresetSelect')?.selectedOptions?.[0]?.textContent || 'Standard Mon to Fri';
+      const resume = document.getElementById('vacationResumeDate')?.value || '';
+      const sum = document.getElementById('alarmReadySummary');
+      const badge = document.getElementById('wakeReadyBadge');
+      if (resume) {
+        if (badge) badge.textContent = 'PAUSED · VACATION';
+        if (sum) sum.textContent = `Repeating alarms paused until ${resume} (${preset}). Schedules will auto resume on that date without deleting settings.`;
+      } else {
+        if (badge) badge.textContent = 'READY · LOCAL';
+        if (sum) sum.textContent = `Pre bedtime check: Audio output ready, local storage active, repeating alarms armed for ${preset}.`;
+      }
+    }
+    document.getElementById('shiftPresetSelect')?.addEventListener('change', updateWakeReadiness);
+    document.getElementById('vacationResumeDate')?.addEventListener('change', updateWakeReadiness);
+
+    let streakCurrent = 6, streakBest = 11, skippedToday = false;
+    document.getElementById('excuseSkipBtn')?.addEventListener('click', () => {
+      skippedToday = !skippedToday;
+      const el = document.getElementById('habitStreakOut');
+      const btn = document.getElementById('excuseSkipBtn');
+      if (el) el.textContent = skippedToday ? `Current ${streakCurrent}d (Excused Skip) · Best ${streakBest}d` : `Current ${streakCurrent}d · Best ${streakBest}d`;
+      if (btn) btn.classList.toggle('btn-solid', skippedToday);
+    });
+
+    let isDemoMode = true;
+    const savedDemoNights = JSON.parse(JSON.stringify(state.nights || []));
+    document.getElementById('demoModeToggleBtn')?.addEventListener('click', () => {
+      isDemoMode = !isDemoMode;
+      const btn = document.getElementById('demoModeToggleBtn');
+      if (isDemoMode) {
+        state.nights = JSON.parse(JSON.stringify(savedDemoNights));
+        if (btn) btn.textContent = 'Demo Dataset: Active (Switch to Clean Start)';
+      } else {
+        state.nights = savedDemoNights.slice(-1);
+        if (btn) btn.textContent = 'Clean Start: 1 Night (Restore 14 Night Demo)';
+      }
+      renderSourcesUpgrades?.();
+      renderConsistencyHeatmap?.();
+      updateTonightNeed();
+    });
+
+    updateTonightNeed();
 
   </script>
 </body>

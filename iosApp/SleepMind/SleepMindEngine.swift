@@ -265,6 +265,30 @@ enum SleepMindEngine {
         return String(format: "%02d:%02d", total / 60, total % 60)
     }
 
+    static func computeTonightSleepNeed(baseGoalMin: Int, dailyStrain: Double, rollingDebtMin: Int, targetWakeMinFromNoon: Int) -> (totalNeedMin: Int, recBedMinFromNoon: Int) {
+        let strainExtra = Int(round(min(21.0, max(0.0, dailyStrain)) * 2.4))
+        let debtCarry = min(60, Int(round(Double(max(0, rollingDebtMin)) * 0.25)))
+        let total = min(630, max(390, baseGoalMin + strainExtra + debtCarry))
+        return (total, targetWakeMinFromNoon - total)
+    }
+
+    static func computeHabitStreakWithSkips(_ dayCodes: [Character], alpha: Double = 0.15) -> (current: Int, best: Int, strengthPct: Int) {
+        var cur = 0, best = 0
+        var ema = 50.0
+        for c in dayCodes {
+            if c == "Y" {
+                cur += 1; best = max(best, cur)
+                ema = ema * (1.0 - alpha) + 100.0 * alpha
+            } else if c == "S" {
+                // Excused skip preserves streak and strength
+            } else {
+                cur = 0
+                ema = ema * (1.0 - alpha)
+            }
+        }
+        return (cur, best, min(100, max(0, Int(round(ema)))))
+    }
+
     private static func median(_ values: [Double]) -> Double {
         let s = values.sorted()
         let mid = s.count / 2
