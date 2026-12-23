@@ -88,6 +88,7 @@ fun HomeScreen(
     val latest = state.latestSession
     val daily = state.latestDailyMetrics
     val hasTodayJournal = state.journals.any { it.dateIso == todayIso }
+    var calmMode by remember { mutableStateOf(false) }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -109,7 +110,12 @@ fun HomeScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                Row {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    FilterChip(
+                        selected = calmMode,
+                        onClick = { calmMode = !calmMode },
+                        label = { Text(if (calmMode) "Calm Mode" else "Score On") }
+                    )
                     IconButton(onClick = onAnalyzeNow) {
                         Icon(Icons.Default.Refresh, contentDescription = "Run passive analysis")
                     }
@@ -122,7 +128,8 @@ fun HomeScreen(
         if (!state.goalConfig.passiveTrackingConsentGranted || (dev != null && !dev.hasUsageStatsPermission)) {
             item {
                 Card(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
                 ) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -132,7 +139,7 @@ fun HomeScreen(
                             Text("Enable Passive Sleep Detection", style = MaterialTheme.typography.titleMedium)
                         }
                         Text(
-                            "SleepMind estimates your sleep locally using Android Usage Access (screen-off & unlock timestamps). All data stays encrypted on your device.",
+                            "SleepMind estimates your sleep locally using Android Usage Access (screen off and unlock timestamps). All data stays encrypted on your device.",
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -152,20 +159,13 @@ fun HomeScreen(
         if (latest != null && daily != null) {
             item {
                 Card(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(
-                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-                                        MaterialTheme.colorScheme.surface
-                                    )
-                                )
-                            )
                             .padding(18.dp)
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -180,7 +180,7 @@ fun HomeScreen(
                                         shape = RoundedCornerShape(50)
                                     ) {
                                         Text(
-                                            text = "${latest.source.name.replace('_', ' ')} • ${latest.confidenceScore}% conf (±${latest.uncertaintyMinutes}m)",
+                                            text = "${latest.source.name.replace('_', ' ')} · ${latest.confidenceScore}% conf (±${latest.uncertaintyMinutes}m)",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -193,15 +193,17 @@ fun HomeScreen(
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Time in bed: ${TimeUtils.formatDuration(latest.timeInBedMinutes)}  •  ${TimeUtils.formatShortDate(latest.dateIso)}",
+                                        text = "Time in bed: ${TimeUtils.formatDuration(latest.timeInBedMinutes)}  ·  ${TimeUtils.formatShortDate(latest.dateIso)}",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
-                                SleepScoreGauge(
-                                    score = daily.score.totalScore,
-                                    modifier = Modifier.clickable { showScoreBreakdown = !showScoreBreakdown }
-                                )
+                                if (!calmMode) {
+                                    SleepScoreGauge(
+                                        score = daily.score.totalScore,
+                                        modifier = Modifier.clickable { showScoreBreakdown = !showScoreBreakdown }
+                                    )
+                                }
                             }
 
                             // 4 Key KPI pills
@@ -210,7 +212,7 @@ fun HomeScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 MetricPill("Bedtime", TimeUtils.formatClockTime(latest.bedtimeEpochMs, zone))
-                                MetricPill("Wake-Up", TimeUtils.formatClockTime(latest.wakeUpEpochMs, zone))
+                                MetricPill("Wake time", TimeUtils.formatClockTime(latest.wakeUpEpochMs, zone))
                                 MetricPill("Interruptions", "${latest.interruptions.size}")
                                 MetricPill("Goal", "${daily.goalAchievementPercent}%")
                             }
@@ -222,8 +224,16 @@ fun HomeScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                TextButton(onClick = { showScoreBreakdown = !showScoreBreakdown }) {
-                                    Text(if (showScoreBreakdown) "Hide Score Breakdown" else "Why this Score?")
+                                if (!calmMode) {
+                                    TextButton(onClick = { showScoreBreakdown = !showScoreBreakdown }) {
+                                        Text(if (showScoreBreakdown) "Hide Score Breakdown" else "Why this Score?")
+                                    }
+                                } else {
+                                    Text(
+                                        "Calm Mode hides composite scores",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
                                 }
                                 OutlinedButton(onClick = { showCorrectionDialog = true }) {
                                     Icon(Icons.Default.Edit, contentDescription = null)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// SleepMind 2.0 — Editorial Alabaster & Obsidian Theme Tokens for SwiftUI (iOS 17+).
+/// SleepMind Editorial Alabaster and Obsidian Theme Tokens for SwiftUI (iOS 17+).
 struct SleepMindPalette {
     let canvas: Color
     let paper: Color
@@ -47,18 +47,29 @@ struct SleepMindPalette {
 struct SleepMindApp: App {
     @StateObject private var healthKit = HealthKitManager()
     @AppStorage("sleepmind_dark_mode") private var isDark = false
+    @AppStorage("sleepmind_calm_mode") private var calmMode = true
+    @AppStorage("sleepmind_shift_mode") private var shiftWorkerMode = false
+    @AppStorage("sleepmind_partner_mode") private var partnerInBedMode = false
 
     var body: some Scene {
         WindowGroup {
-            SleepMindRootView(isDark: $isDark)
-                .environmentObject(healthKit)
-                .preferredColorScheme(isDark ? .dark : .light)
+            SleepMindRootView(
+                isDark: $isDark,
+                calmMode: $calmMode,
+                shiftWorkerMode: $shiftWorkerMode,
+                partnerInBedMode: $partnerInBedMode
+            )
+            .environmentObject(healthKit)
+            .preferredColorScheme(isDark ? .dark : .light)
         }
     }
 }
 
 struct SleepMindRootView: View {
     @Binding var isDark: Bool
+    @Binding var calmMode: Bool
+    @Binding var shiftWorkerMode: Bool
+    @Binding var partnerInBedMode: Bool
     @EnvironmentObject var healthKit: HealthKitManager
     @State private var nights: [NightWindow] = SampleNights.default14
     @State private var sleepNeedHours: Double = 7.8
@@ -69,20 +80,31 @@ struct SleepMindRootView: View {
 
     var body: some View {
         TabView {
-            BriefingView(nights: $nights, sleepNeedHours: sleepNeedHours, isDark: $isDark, palette: palette)
-                .tabItem { Label("Briefing", systemImage: "moon.stars") }
+            BriefingView(
+                nights: $nights,
+                sleepNeedHours: sleepNeedHours,
+                isDark: $isDark,
+                calmMode: $calmMode,
+                palette: palette
+            )
+            .tabItem { Label("Briefing", systemImage: "moon.stars") }
 
             CircadianView(nights: nights, caffeineMg: $caffeineMg, hoursToBed: $hoursToBed, palette: palette)
                 .tabItem { Label("Circadian", systemImage: "clock") }
 
-            AnalyticsView(nights: nights, sleepNeedHours: $sleepNeedHours, palette: palette)
+            AnalyticsView(nights: nights, sleepNeedHours: $sleepNeedHours, calmMode: calmMode, palette: palette)
                 .tabItem { Label("Analytics", systemImage: "chart.bar.xaxis") }
 
             RitualsView(palette: palette)
                 .tabItem { Label("Rituals", systemImage: "wind") }
 
-            SystemView(palette: palette)
-                .tabItem { Label("System", systemImage: "slider.horizontal.3") }
+            SystemView(
+                calmMode: $calmMode,
+                shiftWorkerMode: $shiftWorkerMode,
+                partnerInBedMode: $partnerInBedMode,
+                palette: palette
+            )
+            .tabItem { Label("System", systemImage: "slider.horizontal.3") }
         }
         .tint(palette.indigo)
     }
@@ -92,9 +114,12 @@ struct BriefingView: View {
     @Binding var nights: [NightWindow]
     let sleepNeedHours: Double
     @Binding var isDark: Bool
+    @Binding var calmMode: Bool
     let palette: SleepMindPalette
+    @State private var showTrimSheet = false
 
     var latest: NightWindow { nights.last ?? SampleNights.default14[0] }
+    var sri: Double { SleepMindEngine.computeSRI(nights: nights) }
 
     var body: some View {
         NavigationStack {
@@ -105,10 +130,21 @@ struct BriefingView: View {
                             .font(.system(size: 11, design: .monospaced))
                             .foregroundStyle(palette.indigo)
                         Spacer()
+                        Button(action: { calmMode.toggle() }) {
+                            Text(calmMode ? "Calm Mode" : "Score Mode")
+                                .font(.system(size: 11, design: .monospaced))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .overlay(Capsule().stroke(palette.hairline, lineWidth: 1))
+                                .foregroundStyle(palette.inkPrimary)
+                        }
+                        .frame(minHeight: 44)
                         Button(action: { isDark.toggle() }) {
                             Image(systemName: isDark ? "sun.max" : "moon")
                                 .foregroundStyle(palette.inkPrimary)
+                                .frame(width: 44, height: 44)
                         }
+                        .accessibilityLabel(isDark ? "Switch to light theme" : "Switch to dark theme")
                     }
 
                     Text("Steady recovery, aligned with your rhythm.")
@@ -127,10 +163,10 @@ struct BriefingView: View {
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 4) {
-                            Text("ONSET → WAKE")
+                            Text("ONSET TO WAKE")
                                 .font(.system(size: 10, design: .monospaced))
                                 .foregroundStyle(palette.inkMuted)
-                            Text("\(SleepMindEngine.formatClockFromNoon(Double(latest.onsetMinFromNoon))) – \(SleepMindEngine.formatClockFromNoon(Double(latest.wakeMinFromNoon)))")
+                            Text("\(SleepMindEngine.formatClockFromNoon(Double(latest.onsetMinFromNoon))) to \(SleepMindEngine.formatClockFromNoon(Double(latest.wakeMinFromNoon)))")
                                 .font(.system(size: 14, design: .monospaced))
                                 .foregroundStyle(palette.inkPrimary)
                         }
@@ -138,6 +174,27 @@ struct BriefingView: View {
                     .padding(.vertical, 12)
                     .overlay(Rectangle().frame(height: 1).foregroundStyle(palette.hairline), alignment: .top)
                     .overlay(Rectangle().frame(height: 1).foregroundStyle(palette.hairline), alignment: .bottom)
+
+                    if !calmMode {
+                        HStack {
+                            Text("REGULARITY INDEX")
+                                .font(.system(size: 10, design: .monospaced))
+                                .foregroundStyle(palette.inkMuted)
+                            Spacer()
+                            Text(String(format: "%.1f / 100", sri))
+                                .font(.system(size: 16, design: .monospaced))
+                                .foregroundStyle(palette.indigo)
+                        }
+                        .padding(14)
+                        .background(palette.paper)
+                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(palette.hairline, lineWidth: 1))
+                    }
+
+                    Button("Trim Last Night Boundaries") {
+                        showTrimSheet = true
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .buttonStyle(.bordered)
 
                     Text("Screen inactivity does not prove sleep. Trim boundaries if you were reading, studying, or charging your phone away from bed. SleepMind never fabricates REM or deep stages without wearable data.")
                         .font(.footnote)
@@ -148,7 +205,64 @@ struct BriefingView: View {
             .background(palette.canvas.ignoresSafeArea())
             .navigationTitle("SleepMind")
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $showTrimSheet) {
+                TrimWindowSheet(nights: $nights, palette: palette)
+            }
         }
+    }
+}
+
+struct TrimWindowSheet: View {
+    @Binding var nights: [NightWindow]
+    let palette: SleepMindPalette
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                if let last = nights.last {
+                    Text("Adjust last night window in 15 minute steps")
+                        .font(.subheadline)
+                        .foregroundStyle(palette.inkSecondary)
+                    HStack(spacing: 12) {
+                        Button("Onset +15m") { adjustLast(onsetDelta: 15, wakeDelta: 0) }
+                            .buttonStyle(.bordered)
+                            .frame(minHeight: 44)
+                        Button("Wake 15m earlier") { adjustLast(onsetDelta: 0, wakeDelta: -15) }
+                            .buttonStyle(.bordered)
+                            .frame(minHeight: 44)
+                    }
+                    Text("Current: \(SleepMindEngine.formatClockFromNoon(Double(last.onsetMinFromNoon))) to \(SleepMindEngine.formatClockFromNoon(Double(last.wakeMinFromNoon))) (\(SleepMindEngine.formatDuration(last.tstMin)))")
+                        .font(.system(size: 14, design: .monospaced))
+                }
+                Spacer()
+            }
+            .padding(20)
+            .navigationTitle("Trim Window")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium])
+    }
+
+    private func adjustLast(onsetDelta: Int, wakeDelta: Int) {
+        guard !nights.isEmpty else { return }
+        let idx = nights.count - 1
+        let cur = nights[idx]
+        let newOnset = cur.onsetMinFromNoon + onsetDelta
+        let newWake = max(newOnset + 60, cur.wakeMinFromNoon + wakeDelta)
+        nights[idx] = NightWindow(
+            dateISO: cur.dateISO,
+            dayLabel: cur.dayLabel,
+            isFreeDay: cur.isFreeDay,
+            onsetMinFromNoon: newOnset,
+            wakeMinFromNoon: newWake,
+            awakeMin: cur.awakeMin,
+            tags: cur.tags
+        )
     }
 }
 
@@ -164,7 +278,7 @@ struct CircadianView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("24-Hour Polar Sleep Dial")
+                    Text("24 Hour Polar Sleep Dial")
                         .font(.system(size: 24, design: .serif))
                         .foregroundStyle(palette.inkPrimary)
 
@@ -204,7 +318,7 @@ struct CircadianView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Caffeine Half-Life Decay (t½ = 5h)")
+                        Text("Caffeine Half Life Decay (t1/2 = 5h)")
                             .font(.system(size: 18, design: .serif))
                         Slider(value: $caffeineMg, in: 0...300, step: 15)
                         let rem = Int(round(SleepMindEngine.remainingCaffeineMg(initialMg: caffeineMg, hoursElapsed: hoursToBed)))
@@ -228,6 +342,7 @@ struct CircadianView: View {
 struct AnalyticsView: View {
     let nights: [NightWindow]
     @Binding var sleepNeedHours: Double
+    let calmMode: Bool
     let palette: SleepMindPalette
 
     var sri: Double { SleepMindEngine.computeSRI(nights: nights) }
@@ -242,7 +357,9 @@ struct AnalyticsView: View {
                     HStack {
                         VStack(alignment: .leading) {
                             Text("SLEEP REGULARITY (SRI)").font(.system(size: 10, design: .monospaced)).foregroundStyle(palette.inkMuted)
-                            Text(String(format: "%.1f / 100", sri)).font(.system(size: 24, design: .serif)).monospacedDigit()
+                            Text(calmMode ? "Consistent" : String(format: "%.1f / 100", sri))
+                                .font(.system(size: 24, design: .serif))
+                                .monospacedDigit()
                         }
                         Spacer()
                         VStack(alignment: .trailing) {
@@ -253,7 +370,7 @@ struct AnalyticsView: View {
 
                     Slider(value: $sleepNeedHours, in: 6.5...9.5, step: 0.1)
 
-                    Text("Behavior Associations (≥ 5 yes & ≥ 5 no guard)")
+                    Text("Behavior Associations (at least 5 yes and 5 no nights)")
                         .font(.system(size: 18, design: .serif))
                     VStack(spacing: 0) {
                         ForEach(tags) { item in
@@ -261,7 +378,7 @@ struct AnalyticsView: View {
                                 Text(item.tag).font(.subheadline)
                                 Spacer()
                                 if let delta = item.deltaMinutes {
-                                    Text("\(delta >= 0 ? "+" : "−")\(abs(delta)) min (\(item.yesCount)y/\(item.noCount)n)")
+                                    Text(delta >= 0 ? "+\(delta) min (\(item.yesCount)y/\(item.noCount)n)" : "\(abs(delta)) min shorter (\(item.yesCount)y/\(item.noCount)n)")
                                         .font(.system(size: 12, design: .monospaced))
                                         .foregroundStyle(delta >= 0 ? palette.sage : palette.clay)
                                 } else {
@@ -287,12 +404,33 @@ struct AnalyticsView: View {
 struct RitualsView: View {
     let palette: SleepMindPalette
     private let cues = ["Lantern", "Cedar", "Pebble", "Harbor", "Linen", "Compass", "Meadow", "Porcelain"]
+    private let phases = [("Inhale", 4), ("Hold", 7), ("Exhale", 8)]
     @State private var cueIndex = 0
+    @State private var phaseIndex = 0
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    Text("4 · 7 · 8 Breathing Pacer")
+                        .font(.system(size: 22, design: .serif))
+                    HStack {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(phases[phaseIndex].0)
+                                .font(.system(size: 28, design: .serif))
+                            Text("\(phases[phaseIndex].1) seconds")
+                                .font(.system(size: 13, design: .monospaced))
+                                .foregroundStyle(palette.inkMuted)
+                        }
+                        Spacer()
+                        Button("Next phase") { phaseIndex = (phaseIndex + 1) % phases.count }
+                            .buttonStyle(.bordered)
+                            .frame(minHeight: 44)
+                    }
+                    .padding()
+                    .background(palette.paper)
+                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(palette.hairline, lineWidth: 1))
+
                     Text("Cognitive Shuffle")
                         .font(.system(size: 22, design: .serif))
                     HStack {
@@ -300,6 +438,7 @@ struct RitualsView: View {
                         Spacer()
                         Button("Next cue") { cueIndex = (cueIndex + 1) % cues.count }
                             .buttonStyle(.bordered)
+                            .frame(minHeight: 44)
                     }
                     .padding()
                     .background(palette.paper)
@@ -316,23 +455,32 @@ struct RitualsView: View {
 
 struct SystemView: View {
     @EnvironmentObject var healthKit: HealthKitManager
+    @Binding var calmMode: Bool
+    @Binding var shiftWorkerMode: Bool
+    @Binding var partnerInBedMode: Bool
     let palette: SleepMindPalette
 
     var body: some View {
         NavigationStack {
             List {
-                Section("Apple HealthKit") {
+                Section("Apple Health") {
                     HStack {
                         Text("Sync Status")
                         Spacer()
                         Text(healthKit.lastSyncLabel).font(.system(size: 12, design: .monospaced)).foregroundStyle(palette.inkMuted)
                     }
-                    Button("Connect & Sync HealthKit") {
+                    Button("Connect with Apple Health") {
                         Task { await healthKit.requestAuthorization() }
                     }
+                    .frame(minHeight: 44)
                 }
-                Section("Honesty & Privacy") {
-                    Text("SleepMind keeps all analytics on-device and never fabricates REM or Deep sleep stages from phone inactivity.")
+                Section("Personalization and Schedule") {
+                    Toggle("Calm Mode (hide composite scores)", isOn: $calmMode)
+                    Toggle("Shift Worker Flexible Rollover", isOn: $shiftWorkerMode)
+                    Toggle("Partner or Pet in Bed Calibration", isOn: $partnerInBedMode)
+                }
+                Section("Honesty and Privacy") {
+                    Text("SleepMind keeps all analytics on your device with no account required and never fabricates REM or Deep sleep stages from phone inactivity.")
                         .font(.footnote)
                         .foregroundStyle(palette.inkSecondary)
                 }

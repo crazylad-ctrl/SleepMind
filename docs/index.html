@@ -528,6 +528,20 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    html[data-calm="true"] [data-score-metric="true"] {
+      display: none !important;
+    }
+    .device-frame {
+      container-type: inline-size;
+      container-name: shell;
+    }
+    @container shell (max-width: 360px) {
+      .kpi-grid, .metric-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1033,9 +1047,9 @@
     function renderSystem() {
       const isA = APP.os === 'android';
       $('osLabelTop').textContent = isA ? 'Android · Universal' : 'iOS · iPhone';
-      $('healthBridgeBadge').textContent = isA ? 'Health Connect' : 'Apple HealthKit';
+      $('healthBridgeBadge').textContent = isA ? 'Health Connect' : 'Apple Health';
       $('sysSub').textContent = isA ? 'Android (API 26 to 35) · All Devices' : 'iOS 17+ · SwiftUI & HealthKit';
-      $('sysHead').textContent = isA ? 'Device & Health Connect' : 'iPhone & Apple HealthKit';
+      $('sysHead').textContent = isA ? 'Device & Health Connect' : 'iPhone & Apple Health';
 
       const items = isA ? [
         { k: 'Battery optimization', v: 'Unrestricted and Doze safe across OEMs' },
@@ -1043,7 +1057,7 @@
         { k: 'UsageStatsManager', v: 'Passive screen gap detection active' },
         { k: 'Health Connect SDK', v: 'Two way sync · 30 day history granted' }
       ] : [
-        { k: 'Apple HealthKit', v: 'HKCategoryType sleepAnalysis authorized' },
+        { k: 'Apple Health', v: 'HKCategoryType sleepAnalysis authorized' },
         { k: 'Wearable precedence', v: 'Imports Watch stages only when worn' },
         { k: 'Sleep Focus schedule', v: 'Wind down & bedtime boundaries linked' },
         { k: 'Background App Refresh', v: 'Enabled · Low power compliant' }
@@ -1141,7 +1155,7 @@
         document.documentElement.setAttribute('data-os', APP.os);
         document.querySelectorAll('[data-set-os]').forEach(x => x.classList.toggle('active', x === b));
         renderBriefing(); renderSystem();
-        toast(APP.os === 'android' ? 'Platform: Android (Health Connect)' : 'Platform: iOS (Apple HealthKit)');
+        toast(APP.os === 'android' ? 'Platform: Android (Health Connect)' : 'Platform: iOS (Apple Health)');
       }));
       document.querySelectorAll('[data-set-prov]').forEach(b => b.addEventListener('click', () => {
         APP.prov = b.dataset.setProv;
@@ -1235,7 +1249,7 @@
         downloadText('sleepmind-schedule.ics', ics, 'text/calendar;charset=utf-8');
       });
       $('syncNowBtn').addEventListener('click', () => {
-        toast(APP.os === 'android' ? 'Health Connect synced · 0 duplicates' : 'Apple HealthKit synced · 14 nights');
+        toast(APP.os === 'android' ? 'Health Connect synced · 0 duplicates' : 'Apple Health synced · 14 nights');
       });
 
       renderBriefing();
