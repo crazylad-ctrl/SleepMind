@@ -1,4 +1,4 @@
-# SleepMind — Personal AI Sleep Intelligence & Tracking System
+# SleepMind : Personal AI Sleep Intelligence & Tracking System
 
 SleepMind is a privacy-first, offline-capable Android application built with Kotlin, Jetpack Compose, Material 3, Room + SQLCipher (AES-256), Hilt, WorkManager, UsageStatsManager, and Google Health Connect.
 
@@ -14,7 +14,8 @@ SleepMind is a privacy-first, offline-capable Android application built with Kot
 - `:ui` — Material 3 Dark/Light/System theme, interactive Compose Canvas charts with touch tooltips, and 5-tab navigation (Home, Trends, Insights, History, Settings).
 - `:app` — Hilt application, `MainActivity`, `HealthConnectRationaleActivity`, `FileProvider`, and manifest permissions.
 
-## Installing on Your Xiaomi Redmi Note 12 4G
+## Installing on Your Phone
+
 
 1. Transfer `SleepMind-v1.0.0-debug.apk` to your Redmi Note 12 4G (USB cable, AirDrop alternative, or Google Drive).
 2. Tap the APK in **Files** → allow **Install from unknown sources** for your file manager → tap **Install**.
