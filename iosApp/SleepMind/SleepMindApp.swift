@@ -15,30 +15,30 @@ struct SleepMindPalette {
     let clay: Color
 
     static let light = SleepMindPalette(
-        canvas: Color(red: 0.969, green: 0.953, blue: 0.925),      // #F7F3EC
-        paper: Color(red: 0.988, green: 0.984, blue: 0.973),       // #FCFBF8
+        canvas: Color(red: 0.949, green: 0.957, blue: 0.973),      // #F7F3EC
+        paper: Color(red: 1.000, green: 1.000, blue: 1.000),       // #FCFBF8
         sunk: Color(red: 0.937, green: 0.914, blue: 0.875),        // #EFE9DF
         inkPrimary: Color(red: 0.106, green: 0.098, blue: 0.090),  // #1B1917
         inkSecondary: Color(red: 0.306, green: 0.286, blue: 0.259),// #4E4942
         inkMuted: Color(red: 0.420, green: 0.392, blue: 0.357),    // #6B645B
         hairline: Color(red: 0.867, green: 0.839, blue: 0.792),    // #DDD6CA
-        indigo: Color(red: 0.180, green: 0.290, blue: 0.420),      // #2E4A6B
+        indigo: Color(red: 0.145, green: 0.388, blue: 0.922),      // #2E4A6B
         amber: Color(red: 0.561, green: 0.369, blue: 0.090),       // #8F5E17
         sage: Color(red: 0.247, green: 0.369, blue: 0.282),        // #3F5E48
         clay: Color(red: 0.541, green: 0.247, blue: 0.196)         // #8A3F32
     )
 
     static let dark = SleepMindPalette(
-        canvas: Color(red: 0.055, green: 0.059, blue: 0.063),      // #0E0F10
-        paper: Color(red: 0.086, green: 0.090, blue: 0.098),       // #161719
-        sunk: Color(red: 0.035, green: 0.039, blue: 0.043),        // #090A0B
+        canvas: Color(red: 0.043, green: 0.051, blue: 0.071),      // #0E0F10
+        paper: Color(red: 0.078, green: 0.094, blue: 0.129),       // #161719
+        sunk: Color(red: 0.106, green: 0.125, blue: 0.173),        // #090A0B
         inkPrimary: Color(red: 0.918, green: 0.902, blue: 0.875),  // #EAE6DF
         inkSecondary: Color(red: 0.702, green: 0.675, blue: 0.635),// #B3ACA2
         inkMuted: Color(red: 0.549, green: 0.522, blue: 0.482),    // #8C857B
         hairline: Color(red: 0.149, green: 0.153, blue: 0.165),    // #26272A
-        indigo: Color(red: 0.510, green: 0.651, blue: 0.800),      // #82A6CC
-        amber: Color(red: 0.831, green: 0.627, blue: 0.337),       // #D4A056
-        sage: Color(red: 0.498, green: 0.663, blue: 0.545),        // #7FA98B
+        indigo: Color(red: 0.431, green: 0.620, blue: 1.000),      // #82A6CC
+        amber: Color(red: 0.965, green: 0.678, blue: 0.333),       // #D4A056
+        sage: Color(red: 0.310, green: 0.820, blue: 0.773),        // #7FA98B
         clay: Color(red: 0.851, green: 0.502, blue: 0.439)         // #D98070
     )
 
@@ -60,7 +60,7 @@ struct SleepMindPalette {
 @main
 struct SleepMindApp: App {
     @StateObject private var healthKit = HealthKitManager()
-    @AppStorage("sleepmind_theme_recipe") private var themeRecipe = "alabaster"
+    @AppStorage("sleepmind_theme_recipe") private var themeRecipe = "obsidian"
     @AppStorage("sleepmind_calm_mode") private var calmMode = true
     @AppStorage("sleepmind_shift_mode") private var shiftWorkerMode = false
     @AppStorage("sleepmind_partner_mode") private var partnerInBedMode = false
@@ -101,16 +101,16 @@ struct SleepMindRootView: View {
                 calmMode: $calmMode,
                 palette: palette
             )
-            .tabItem { Label("Briefing", systemImage: "moon.stars") }
+            .tabItem { Label("Today", systemImage: "moon.stars") }
 
             CircadianView(nights: nights, caffeineMg: $caffeineMg, hoursToBed: $hoursToBed, palette: palette)
-                .tabItem { Label("Circadian", systemImage: "clock") }
+                .tabItem { Label("Rhythm", systemImage: "clock") }
 
             AnalyticsView(nights: nights, sleepNeedHours: $sleepNeedHours, calmMode: calmMode, palette: palette)
-                .tabItem { Label("Analytics", systemImage: "chart.bar.xaxis") }
+                .tabItem { Label("Trends", systemImage: "chart.bar.xaxis") }
 
             RitualsView(palette: palette)
-                .tabItem { Label("Rituals", systemImage: "wind") }
+                .tabItem { Label("Sleep", systemImage: "music.note") }
 
             SystemView(
                 calmMode: $calmMode,
@@ -118,7 +118,7 @@ struct SleepMindRootView: View {
                 partnerInBedMode: $partnerInBedMode,
                 palette: palette
             )
-            .tabItem { Label("System", systemImage: "slider.horizontal.3") }
+            .tabItem { Label("Profile", systemImage: "person.crop.circle") }
         }
         .tint(palette.indigo)
     }
@@ -162,6 +162,31 @@ struct BriefingView: View {
                         }
                         .accessibilityLabel("Cycle Alabaster, Braun, and Obsidian theme recipes")
                     }
+
+                    ZStack {
+                        Circle()
+                            .stroke(palette.sunk, lineWidth: 12)
+                        Circle()
+                            .trim(from: 0, to: min(1.0, Double(latest.tstMin) / 510.0))
+                            .stroke(palette.indigo, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                            .rotationEffect(.degrees(-90))
+                        VStack(spacing: 4) {
+                            Text("TOTAL SLEEP")
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundStyle(palette.inkMuted)
+                            Text(SleepMindEngine.formatDuration(latest.tstMin))
+                                .font(.system(size: 36, weight: .bold))
+                                .monospacedDigit()
+                                .foregroundStyle(palette.inkPrimary)
+                            Text("\(SleepMindEngine.formatClockFromNoon(Double(latest.onsetMinFromNoon))) to \(SleepMindEngine.formatClockFromNoon(Double(latest.wakeMinFromNoon)))")
+                                .font(.system(size: 12))
+                                .monospacedDigit()
+                                .foregroundStyle(palette.inkSecondary)
+                        }
+                    }
+                    .frame(width: 196, height: 196)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
 
                     Text("Steady recovery, aligned with your rhythm.")
                         .font(.system(size: 28, weight: .regular, design: .serif))

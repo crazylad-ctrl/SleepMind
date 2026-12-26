@@ -49,22 +49,21 @@ fun SleepScoreGauge(
     modifier: Modifier = Modifier
 ) {
     val primary = MaterialTheme.colorScheme.primary
-    val tertiary = MaterialTheme.colorScheme.tertiary
     val track = MaterialTheme.colorScheme.surfaceVariant
-    Box(modifier = modifier.size(124.dp), contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.size(116.dp)) {
-            val stroke = 11.dp.toPx()
+    Box(modifier = modifier.size(164.dp), contentAlignment = Alignment.Center) {
+        Canvas(modifier = Modifier.size(152.dp)) {
+            val stroke = 12.dp.toPx()
             drawArc(
                 color = track,
-                startAngle = 135f,
-                sweepAngle = 270f,
+                startAngle = -90f,
+                sweepAngle = 360f,
                 useCenter = false,
                 style = Stroke(width = stroke, cap = StrokeCap.Round)
             )
             drawArc(
                 color = primary,
-                startAngle = 135f,
-                sweepAngle = 270f * (score.coerceIn(0, 100) / 100f),
+                startAngle = -90f,
+                sweepAngle = 360f * (score.coerceIn(0, 100) / 100f),
                 useCenter = false,
                 style = Stroke(width = stroke, cap = StrokeCap.Round)
             )
@@ -72,7 +71,7 @@ fun SleepScoreGauge(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = "$score",
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold
             )
             Text(

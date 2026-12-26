@@ -14,26 +14,39 @@ import androidx.compose.ui.unit.sp
 import com.sleepmind.core.model.AppThemeMode
 
 /**
- * SleepMind Editorial Alabaster, Braun, and Obsidian Design System.
- * Zero neon gradients, zero drop shadows; WCAG 2.2 AA/AAA contrast verified.
- * Legacy token names are retained as aliases for drop in compatibility across modules.
+ * SleepMind Native Nocturnal Obsidian & Apple Daylight Design System.
+ * Calibrated tokens matching the native mobile app shell (zero drop shadows, tabular numerals).
  */
 object SleepMindColors {
-    // Light Mode (Warm Alabaster / Ivory Paper)
-    val AlabasterCanvas = Color(0xFFF7F3EC)
-    val IvoryPaper = Color(0xFFFCFBF8)
-    val RecessedSandstone = Color(0xFFEFE9DF)
-    val InkPrimaryLight = Color(0xFF1B1917)
-    val InkSecondaryLight = Color(0xFF4E4942)
-    val InkMutedLight = Color(0xFF6B645B)
-    val HairlineLight = Color(0xFFDDD6CA)
-    val AccentIndigoLight = Color(0xFF2E4A6B)
-    val AccentAmberLight = Color(0xFF8F5E17)
-    val AccentSageLight = Color(0xFF3F5E48)
-    val AccentClayLight = Color(0xFF8A3F32)
+    // Nocturnal Obsidian Dark (Default)
+    val ObsidianCanvas = Color(0xFF0B0D12)
+    val CharcoalElevated = Color(0xFF141821)
+    val SunkObsidian = Color(0xFF1B202C)
+    val InkPrimaryDark = Color(0xFFF5F7FA)
+    val InkSecondaryDark = Color(0xFF9AA4B2)
+    val InkMutedDark = Color(0xFF687385)
+    val HairlineDark = Color(0xFF232938)
+    val AccentIndigoDark = Color(0xFF6E9EFF)
+    val AccentAmberDark = Color(0xFFF6AD55)
+    val AccentSageDark = Color(0xFF4FD1C5)
+    val AccentClayDark = Color(0xFFFC8181)
+    val AccentPlumDark = Color(0xFFB498BC)
+
+    // Apple Daylight Light
+    val AlabasterCanvas = Color(0xFFF2F4F8)
+    val IvoryPaper = Color(0xFFFFFFFF)
+    val RecessedSandstone = Color(0xFFEEF1F6)
+    val InkPrimaryLight = Color(0xFF0F172A)
+    val InkSecondaryLight = Color(0xFF475569)
+    val InkMutedLight = Color(0xFF64748B)
+    val HairlineLight = Color(0xFFE2E8F0)
+    val AccentIndigoLight = Color(0xFF2563EB)
+    val AccentAmberLight = Color(0xFFD97706)
+    val AccentSageLight = Color(0xFF0D9488)
+    val AccentClayLight = Color(0xFFDC2626)
     val AccentPlumLight = Color(0xFF5B4460)
 
-    // Braun Industrial Instrument Mode (Warm Limestone + Signal Orange)
+    // Braun Industrial Mode (Optional)
     val BraunGround = Color(0xFFEAE6DF)
     val BraunPaper = Color(0xFFF4F1EB)
     val BraunSunk = Color(0xFFDFDBD3)
@@ -42,24 +55,10 @@ object SleepMindColors {
     val BraunHairline = Color(0xFFCFCAC0)
     val BraunSignalOrange = Color(0xFFD9531E)
 
-    // Dark Mode (Deep Obsidian / Machined Charcoal)
-    val ObsidianCanvas = Color(0xFF0E0F10)
-    val CharcoalElevated = Color(0xFF161719)
-    val SunkObsidian = Color(0xFF090A0B)
-    val InkPrimaryDark = Color(0xFFEAE6DF)
-    val InkSecondaryDark = Color(0xFFB3ACA2)
-    val InkMutedDark = Color(0xFF8C857B)
-    val HairlineDark = Color(0xFF26272A)
-    val AccentIndigoDark = Color(0xFF82A6CC)
-    val AccentAmberDark = Color(0xFFD4A056)
-    val AccentSageDark = Color(0xFF7FA98B)
-    val AccentClayDark = Color(0xFFD98070)
-    val AccentPlumDark = Color(0xFFB498BC)
-
-    // Backwards compatible aliases mapped to calibrated editorial tokens
+    // Backwards compatible aliases
     val DeepMidnightNavy = ObsidianCanvas
     val DarkCharcoal = CharcoalElevated
-    val ElevatedNavy = Color(0xFF1D1E21)
+    val ElevatedNavy = SunkObsidian
     val SoftLavender = AccentIndigoDark
     val MutedBlue = AccentIndigoDark
     val SubtleCyan = AccentSageDark
@@ -73,12 +72,12 @@ object SleepMindColors {
 
 private val DarkScheme = darkColorScheme(
     primary = SleepMindColors.AccentIndigoDark,
-    onPrimary = SleepMindColors.ObsidianCanvas,
-    primaryContainer = Color(0xFF1F2A36),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFF1B263B),
     onPrimaryContainer = SleepMindColors.InkPrimaryDark,
     secondary = SleepMindColors.AccentAmberDark,
     onSecondary = SleepMindColors.ObsidianCanvas,
-    secondaryContainer = Color(0xFF2C2418),
+    secondaryContainer = Color(0xFF2A241A),
     onSecondaryContainer = SleepMindColors.InkPrimaryDark,
     tertiary = SleepMindColors.AccentSageDark,
     onTertiary = SleepMindColors.ObsidianCanvas,
@@ -94,15 +93,15 @@ private val DarkScheme = darkColorScheme(
 
 private val LightScheme = lightColorScheme(
     primary = SleepMindColors.AccentIndigoLight,
-    onPrimary = SleepMindColors.IvoryPaper,
-    primaryContainer = Color(0xFFE5ECF2),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFE0ECFF),
     onPrimaryContainer = SleepMindColors.InkPrimaryLight,
     secondary = SleepMindColors.AccentAmberLight,
-    onSecondary = SleepMindColors.IvoryPaper,
-    secondaryContainer = Color(0xFFF3E9D8),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFFEF3C7),
     onSecondaryContainer = SleepMindColors.InkPrimaryLight,
     tertiary = SleepMindColors.AccentSageLight,
-    onTertiary = SleepMindColors.IvoryPaper,
+    onTertiary = Color(0xFFFFFFFF),
     background = SleepMindColors.AlabasterCanvas,
     onBackground = SleepMindColors.InkPrimaryLight,
     surface = SleepMindColors.IvoryPaper,
@@ -136,31 +135,31 @@ private val BraunScheme = lightColorScheme(
 
 private val SleepMindTypography = Typography(
     headlineLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontSize = 30.sp,
-        fontWeight = FontWeight.Normal,
-        letterSpacing = (-0.5).sp,
-        lineHeight = 35.sp,
+        fontFamily = FontFamily.SansSerif,
+        fontSize = 32.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.6).sp,
+        lineHeight = 36.sp,
         fontFeatureSettings = "tnum"
     ),
     headlineMedium = TextStyle(
-        fontFamily = FontFamily.Serif,
+        fontFamily = FontFamily.SansSerif,
         fontSize = 24.sp,
-        fontWeight = FontWeight.Normal,
-        letterSpacing = (-0.3).sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = (-0.4).sp,
         lineHeight = 29.sp,
         fontFeatureSettings = "tnum"
     ),
     titleLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
+        fontFamily = FontFamily.SansSerif,
         fontSize = 20.sp,
-        fontWeight = FontWeight.Normal,
+        fontWeight = FontWeight.SemiBold,
         fontFeatureSettings = "tnum"
     ),
     titleMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontSize = 15.sp,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.SemiBold,
         fontFeatureSettings = "tnum"
     ),
     bodyLarge = TextStyle(
@@ -176,24 +175,24 @@ private val SleepMindTypography = Typography(
         lineHeight = 20.sp
     ),
     labelMedium = TextStyle(
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         fontSize = 12.sp,
-        fontWeight = FontWeight.Medium,
-        letterSpacing = 0.5.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 0.4.sp,
         fontFeatureSettings = "tnum"
     ),
     labelSmall = TextStyle(
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         fontSize = 11.sp,
-        fontWeight = FontWeight.Normal,
-        letterSpacing = 0.6.sp,
+        fontWeight = FontWeight.Medium,
+        letterSpacing = 0.5.sp,
         fontFeatureSettings = "tnum"
     )
 )
 
 @Composable
 fun SleepMindTheme(
-    themeMode: AppThemeMode = AppThemeMode.SYSTEM,
+    themeMode: AppThemeMode = AppThemeMode.DARK,
     content: @Composable () -> Unit
 ) {
     val scheme = when (themeMode) {
