@@ -1,696 +1,721 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SleepMind · Archival Sleep Monograph</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <title>SleepMind</title>
   <style>
-    :root, [data-theme="paper"] {
-      --bg: #F6F2EA;
-      --bg-sheet: #FBF9F4;
-      --bg-well: #EDE7DC;
-      --ink: #161513;
-      --ink-2: #524D45;
-      --ink-3: #7A7368;
-      --rule: #D6CEC0;
-      --rule-strong: #161513;
-      --accent: #233B54;
-      --sage: #2F523B;
-      --ochre: #8A5A19;
-      --rust: #8C3B2B;
+    :root, [data-theme="dark"] {
+      --bg: #0B0D12;
+      --surface: #141821;
+      --surface-2: #1B202C;
+      --surface-glass: rgba(11, 13, 18, 0.84);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ink: #F5F7FA;
+      --ink-2: #9AA4B2;
+      --ink-3: #687385;
+      --accent: #6E9EFF;
+      --accent-soft: rgba(110, 158, 255, 0.16);
+      --teal: #4FD1C5;
+      --teal-soft: rgba(79, 209, 197, 0.16);
+      --amber: #F6AD55;
+      --amber-soft: rgba(246, 173, 85, 0.16);
+      --coral: #FC8181;
+      --ring-track: rgba(255, 255, 255, 0.08);
     }
-    [data-theme="atelier"] {
-      --bg: #EAE5DC;
-      --bg-sheet: #F2EEE6;
-      --bg-well: #DFD9CE;
-      --ink: #171614;
-      --ink-2: #4A453E;
-      --ink-3: #6D665C;
-      --rule: #C8C1B4;
-      --rule-strong: #171614;
-      --accent: #C84B1A;
-      --sage: #31523C;
-      --ochre: #865718;
-      --rust: #8C3B2B;
-    }
-    [data-theme="nocturne"] {
-      --bg: #0F0F0E;
-      --bg-sheet: #151513;
-      --bg-well: #1C1B19;
-      --ink: #EAE4D9;
-      --ink-2: #A69F93;
-      --ink-3: #787268;
-      --rule: #2A2825;
-      --rule-strong: #EAE4D9;
-      --accent: #8AA9C7;
-      --sage: #7DA88A;
-      --ochre: #D1A054;
-      --rust: #D47E6E;
+    [data-theme="light"] {
+      --bg: #F2F4F8;
+      --surface: #FFFFFF;
+      --surface-2: #EEF1F6;
+      --surface-glass: rgba(242, 244, 248, 0.86);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --teal: #0D9488;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --coral: #DC2626;
+      --ring-track: rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100dvh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; text-wrap: balance; }
-    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
     .num { font-variant-numeric: tabular-nums; }
-
-    /* Shell: Single continuous archival sheet, zero boxed cards */
-    .shell {
-      max-width: 480px;
+    .app-frame {
+      max-width: 430px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding: 0 22px 92px;
+      padding: 0 16px 96px;
       position: relative;
     }
 
-    /* Editorial Masthead */
-    .masthead {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 0 14px;
-      border-bottom: 1px solid var(--rule-strong);
+    /* Native App Top Bar */
+    .topbar {
       position: sticky;
       top: 0;
-      background: var(--bg);
       z-index: 20;
+      background: var(--surface-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 12px;
+      margin: 0 -2px 8px;
     }
-    .brand {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 22px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      line-height: 1;
-    }
-    .masthead-actions { display: flex; align-items: center; gap: 4px; }
-    .text-btn {
-      background: transparent;
-      border: none;
-      color: var(--ink-2);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .topbar-left { display: flex; flex-direction: column; }
+    .topbar-date { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+    .topbar-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-pill {
       min-height: 44px;
-      padding: 0 10px;
-      cursor: pointer;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      cursor: pointer;
     }
-    .text-btn:hover, .text-btn[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .icon-pill.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
     /* Views */
-    .view { display: none; padding-top: 22px; }
-    .view.active { display: block; animation: fadeUp 220ms ease-out; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-view { display: none; flex-direction: column; gap: 14px; }
+    .tab-view.active { display: flex; animation: fadeIn 180ms ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Editorial Typography & Rules */
-    .kicker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-3);
+    /* Native Physical Surface Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
     }
-    .hero-block { padding: 8px 0 24px; }
-    .hero-figure {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 68px;
-      line-height: 0.96;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      margin: 10px 0 12px;
-    }
-    .hero-caption {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 21px;
-      line-height: 1.28;
-      color: var(--ink-2);
-      max-width: 34ch;
-    }
-
-    /* Hairline Section Divider */
-    .chapter {
-      border-top: 1px solid var(--rule);
-      padding: 20px 0;
-    }
-    .chapter-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 14px;
-    }
-    .chapter-title {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 22px;
-      line-height: 1.15;
-    }
-
-    /* Swiss Ledger Grid (no boxes, pure hairlines) */
-    .ledger {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
-    .ledger.two { grid-template-columns: repeat(2, 1fr); }
-    .ledger-cell {
-      padding: 14px 10px 14px 0;
-      border-right: 1px solid var(--rule);
-    }
-    .ledger-cell:last-child { border-right: none; padding-right: 0; }
-    .ledger-cell:not(:first-child) { padding-left: 12px; }
-    .ledger-val {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 28px;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      margin-top: 4px;
-    }
-    .ledger-sub {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      color: var(--ink-3);
-      margin-top: 2px;
-    }
-
-    /* Index Rows (Table of Contents links opening slide-over drawers) */
-    .toc-row {
-      width: 100%;
-      min-height: 56px;
-      background: transparent;
-      border: none;
-      border-top: 1px solid var(--rule);
-      padding: 14px 0;
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      color: var(--ink);
-      cursor: pointer;
+      margin-bottom: 12px;
+      gap: 8px;
     }
-    .toc-row:last-child { border-bottom: 1px solid var(--rule); }
-    .toc-left { display: flex; align-items: baseline; gap: 12px; }
-    .toc-num {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      color: var(--ink-3);
-      min-width: 20px;
-    }
-    .toc-title {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 21px;
-      line-height: 1.15;
-    }
-    .toc-meta {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      color: var(--ink-2);
+    .card-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .card-sub { font-size: 12px; color: var(--ink-2); }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
       white-space: nowrap;
     }
+    .badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
 
-    /* Razor Timeline Track directly on paper */
-    .timeline-rail {
-      position: relative;
-      height: 14px;
-      background: var(--bg-well);
-      margin: 12px 0 8px;
-    }
-    .timeline-fill {
-      position: absolute;
-      top: 0; bottom: 0;
-      background: var(--accent);
-    }
-    .timeline-tick {
-      position: absolute;
-      top: -3px; bottom: -3px;
-      width: 2px;
-      background: var(--rust);
-    }
-    .timeline-labels {
+    /* Hero Recovery Ring */
+    .hero-ring-wrap {
       display: flex;
-      justify-content: space-between;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      color: var(--ink-3);
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 4px;
     }
+    .ring-box { position: relative; width: 196px; height: 196px; display: flex; align-items: center; justify-content: center; }
+    .ring-center { position: absolute; text-align: center; }
+    .ring-kicker { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+    .ring-value { font-size: 38px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin: 2px 0; }
+    .ring-window { font-size: 12px; color: var(--ink-2); font-weight: 500; }
 
-    /* Flat Archival Buttons (zero pill bloat) */
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .e-btn {
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .mini-stat {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .mini-lbl { font-size: 10.5px; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .mini-val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+
+    /* Sleep Timeline Bar */
+    .tl-bar {
+      position: relative;
+      height: 18px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .tl-seg { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 9px; }
+    .tl-wake { position: absolute; top: 0; bottom: 0; width: 4px; background: var(--amber); }
+    .tl-foot { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-2); }
+
+    /* Controls & Inputs */
+    .btn {
       min-height: 44px;
       padding: 0 14px;
-      border: 1px solid var(--rule-strong);
-      background: transparent;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--ink);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
     }
-    .e-btn.solid {
-      background: var(--ink);
-      color: var(--bg);
-    }
-    .e-btn.subtle {
-      border-color: var(--rule);
-      color: var(--ink-2);
-    }
-    .e-btn.subtle.active {
-      border-color: var(--ink);
-      color: var(--ink);
-      background: var(--bg-well);
-    }
-
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .btn.full { width: 100%; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .field {
       width: 100%;
       min-height: 44px;
       padding: 0 12px;
-      border: 1px solid var(--rule);
-      background: var(--bg-sheet);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--ink);
-      font-family: 'Inter', sans-serif;
       font-size: 13.5px;
     }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      min-height: 44px;
-      cursor: pointer;
-    }
+    input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); cursor: pointer; }
 
-    /* Archival Heatmap Matrix */
-    .matrix-grid {
+    /* 14-Day Bar Chart & Heatmap */
+    .bars-wrap {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      margin: 12px 0;
+      gap: 6px;
+      align-items: end;
+      height: 112px;
+      padding-top: 8px;
     }
-    .matrix-tile {
-      min-height: 44px;
-      border: 1px solid var(--rule);
-      background: var(--bg-sheet);
-      color: var(--ink);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+    .bar-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 2px;
+      gap: 4px;
+      min-height: 44px;
+      background: transparent;
+      border: none;
+      color: var(--ink-2);
       cursor: pointer;
     }
-    .matrix-tile.hit { background: var(--sage); color: #FAF7F2; border-color: var(--sage); }
-    .matrix-tile.mid { background: var(--accent); color: #FAF7F2; border-color: var(--accent); }
-    .matrix-tile.low { background: var(--rust); color: #FAF7F2; border-color: var(--rust); }
+    .bar-pill {
+      width: 100%;
+      max-width: 24px;
+      border-radius: 8px;
+      background: var(--accent);
+      transition: height 180ms ease;
+    }
+    .bar-lbl { font-size: 10.5px; font-weight: 600; }
 
-    /* Bottom Swiss Navigation Bar */
-    .bottom-nav {
+    /* Soundscape Pads */
+    .pad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pad-btn {
+      min-height: 64px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .pad-btn.playing { border-color: var(--teal); background: var(--teal-soft); }
+    .pad-name { font-size: 13.5px; font-weight: 600; }
+    .pad-meta { font-size: 11px; color: var(--ink-2); }
+
+    /* Native Bottom Tab Bar with SVG Icons */
+    .tabbar {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 480px;
-      background: var(--bg);
-      border-top: 1px solid var(--rule-strong);
+      max-width: 430px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
       z-index: 30;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    .nav-item {
-      min-height: 54px;
+    .tab-btn {
+      min-height: 48px;
       border: none;
       background: transparent;
       color: var(--ink-3);
-      font-family: 'IBM Plex Mono', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
       font-size: 10.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-weight: 600;
       cursor: pointer;
-      position: relative;
     }
-    .nav-item.active { color: var(--ink); font-weight: 500; }
-    .nav-item.active::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 18%; right: 18%;
-      height: 2px;
-      background: var(--accent);
-    }
+    .tab-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .tab-btn.active { color: var(--accent); }
 
-    /* Slide-Over Editorial Drawer */
-    .drawer-backdrop {
+    /* Native Bottom Sheet Modal */
+    .sheet-bg {
       position: fixed;
       inset: 0;
-      background: rgba(16, 15, 13, 0.42);
+      background: rgba(0, 0, 0, 0.55);
       z-index: 40;
       display: none;
-      justify-content: center;
       align-items: flex-end;
+      justify-content: center;
     }
-    .drawer-backdrop.open { display: flex; }
-    .drawer-sheet {
+    .sheet-bg.open { display: flex; }
+    .sheet {
       width: 100%;
-      max-width: 480px;
-      max-height: 88dvh;
-      overflow-y: auto;
-      background: var(--bg-sheet);
-      border-top: 1px solid var(--rule-strong);
-      padding: 18px 22px 32px;
-      animation: slideUp 220ms ease-out;
-    }
-    @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .drawer-top {
+      max-width: 430px;
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 24px 24px 0 0;
+      padding: 12px 18px 28px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 18px;
-      position: sticky;
-      top: 0;
-      background: var(--bg-sheet);
+      flex-direction: column;
+      gap: 14px;
     }
-    .drawer-section { padding: 14px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; }
-    .drawer-section:last-child { border-bottom: none; }
-    .row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .note-text { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
-
-    /* Calm Mode hides composite numbers */
-    body.calm-mode .score-only { display: none; }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 0 auto 4px; }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <!-- Editorial Masthead -->
-    <header class="masthead">
-      <div class="brand">SleepMind</div>
-      <div class="masthead-actions">
-        <button id="calmToggleBtn" type="button" class="text-btn" aria-pressed="false">Calm</button>
-        <button id="themeCycleBtn" type="button" class="text-btn">Paper</button>
+  <div class="app-frame">
+    <!-- Native Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-date" id="topDateLabel">WED · 23 DEC</span>
+        <h1 class="topbar-title" id="topScreenTitle">Today</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="calmBtn" type="button" class="icon-pill">Calm</button>
+        <button id="themeBtn" type="button" class="icon-pill">Light</button>
       </div>
     </header>
 
-    <!-- VIEW 1: JOURNAL (Calm Morning Monograph) -->
-    <main id="view-journal" class="view active">
-      <section class="hero-block">
-        <div class="row-between">
-          <span class="kicker" id="journalDateKicker">NO. 14 · WED 23 DEC · PASSIVE SIGNAL</span>
-          <span class="kicker" id="journalSourceTag">OFFLINE</span>
+    <!-- TAB 1: TODAY -->
+    <section id="tab-today" class="tab-view active">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Last Night Sleep</span>
+          <span class="badge teal" id="sourcePill">Passive Signal</span>
         </div>
-        <div class="hero-figure" id="heroDuration">7h 17m</div>
-        <p class="hero-caption" id="heroEditorialNote">Steady recovery aligned with your habitual wake anchor. Screen inactivity never fabricates REM or deep stages.</p>
-
-        <div class="timeline-rail" aria-label="Last night passive sleep window">
-          <div id="timelineFill" class="timeline-fill" style="left: 12%; width: 76%;"></div>
-          <div class="timeline-tick" style="left: 48%;" title="Brief wake event"></div>
-        </div>
-        <div class="timeline-labels">
-          <span id="tlBed">23:58 ONSET</span>
-          <span id="tlMid">7m AWAKE</span>
-          <span id="tlWake">07:15 WAKE</span>
-        </div>
-      </section>
-
-      <section class="ledger">
-        <div class="ledger-cell">
-          <div class="kicker">REGULARITY</div>
-          <div class="ledger-val" id="ledgerSri">86.4</div>
-          <div class="ledger-sub" id="ledgerSriSub">PHILLIPS SRI</div>
-        </div>
-        <div class="ledger-cell">
-          <div class="kicker">TONIGHT NEED</div>
-          <div class="ledger-val" id="ledgerNeed">8h 04m</div>
-          <div class="ledger-sub" id="ledgerBedRec">BED 23:11</div>
-        </div>
-        <div class="ledger-cell">
-          <div class="kicker">SOCIAL JETLAG</div>
-          <div class="ledger-val" id="ledgerSjl">+38m</div>
-          <div class="ledger-sub" id="ledgerChrono">INTERMEDIATE</div>
-        </div>
-      </section>
-
-      <section class="chapter" style="border-top:none; padding-top:24px;">
-        <div class="kicker" style="margin-bottom:8px;">MORNING ACTIONS</div>
-        <button type="button" class="toc-row" data-drawer="trim">
-          <span class="toc-left"><span class="toc-num">01</span><span class="toc-title">Trim Boundaries &amp; Check In</span></span>
-          <span class="toc-meta" id="tocRestedMeta">RESTED 4/5 →</span>
-        </button>
-        <button type="button" class="toc-row" data-drawer="coach">
-          <span class="toc-left"><span class="toc-num">02</span><span class="toc-title">Tonight Need &amp; Offline Coach</span></span>
-          <span class="toc-meta">ASK LOCAL →</span>
-        </button>
-      </section>
-    </main>
-
-    <!-- VIEW 2: RHYTHM (24h Swiss Polar Chronometer & Forger99 Phase) -->
-    <main id="view-rhythm" class="view">
-      <div class="chapter-head">
-        <h2 class="chapter-title">24 Hour Polar Chronometer</h2>
-        <span class="kicker">LAST 7 NIGHTS</span>
-      </div>
-      <div style="display:flex; justify-content:center; padding: 6px 0 18px;">
-        <svg id="polarSvg" viewBox="0 0 300 300" width="286" height="286" role="img" aria-label="24 hour circular sleep dial"></svg>
-      </div>
-
-      <section class="ledger two">
-        <div class="ledger-cell">
-          <div class="kicker">DLMO · FORGER99 RK4</div>
-          <div class="ledger-val" id="rhyDlmo">21:38</div>
-          <div class="ledger-sub" id="rhyCbt">CBTmin 04:38</div>
-        </div>
-        <div class="ledger-cell">
-          <div class="kicker">PRC LIGHT SEEK</div>
-          <div class="ledger-val" id="rhyPrcSeek">04:38</div>
-          <div class="ledger-sub" id="rhyPrcAvoid">AVOID 01:38 TO 04:38</div>
-        </div>
-      </section>
-      <section class="ledger two" style="border-top:none;">
-        <div class="ledger-cell">
-          <div class="kicker">CIRCULAR ONSET SD</div>
-          <div class="ledger-val" id="rhyCircSd">0.48h</div>
-          <div class="ledger-sub" id="rhyRayleigh">RAYLEIGH R = 0.99</div>
-        </div>
-        <div class="ledger-cell">
-          <div class="kicker">COSINOR REL. AMP</div>
-          <div class="ledger-val" id="rhyRa">0.89</div>
-          <div class="ledger-sub" id="rhySloss">SLOSS 1h 12m</div>
-        </div>
-      </section>
-
-      <div style="margin-top:20px;">
-        <button type="button" class="toc-row" data-drawer="circadian">
-          <span class="toc-left"><span class="toc-num">01</span><span class="toc-title">Caffeine Decay &amp; Jet Lag Planner</span></span>
-          <span class="toc-meta">OPEN LAB →</span>
-        </button>
-      </div>
-    </main>
-
-    <!-- VIEW 3: ARCHIVE (Hypnogram, 48h Actogram & Consistency Matrix) -->
-    <main id="view-archive" class="view">
-      <section class="chapter" style="border-top:none; padding-top:0;">
-        <div class="chapter-head">
-          <h2 class="chapter-title">Sleep Architecture</h2>
-          <div class="btn-row">
-            <button type="button" class="e-btn subtle active hypno-btn" data-hmode="passive" style="padding:0 10px;">Passive</button>
-            <button type="button" class="e-btn subtle hypno-btn" data-hmode="wearable" style="padding:0 10px;">Wearable</button>
+        <div class="hero-ring-wrap">
+          <div class="ring-box">
+            <svg viewBox="0 0 180 180" width="196" height="196" aria-label="Sleep duration ring">
+              <circle cx="90" cy="90" r="76" fill="none" stroke="var(--ring-track)" stroke-width="12" />
+              <circle id="heroRingArc" cx="90" cy="90" r="76" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"
+                stroke-dasharray="477.5" stroke-dashoffset="62" transform="rotate(-90 90 90)" />
+            </svg>
+            <div class="ring-center">
+              <div class="ring-kicker">TOTAL SLEEP</div>
+              <div class="ring-value num" id="heroTst">7h 17m</div>
+              <div class="ring-window num" id="heroWin">23:58 to 07:15</div>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <div class="mini-lbl">Regularity</div>
+              <div class="mini-val num" id="miniSri">86.4</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-lbl">Efficiency</div>
+              <div class="mini-val num" id="miniEff" style="color:var(--teal);">92%</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-lbl">Tonight Need</div>
+              <div class="mini-val num" id="miniNeed">8h 04m</div>
+            </div>
           </div>
         </div>
-        <svg id="hypnoSvg" viewBox="0 0 320 98" width="100%" height="98" role="img" aria-label="Sleep stage hypnogram"></svg>
-        <p class="note-text" id="hypnoNote" style="margin-top:8px;">Passive mode displays honest sleep and wake boundaries only (Cole Kripke D &lt; 1.0). Switch to Wearable to inspect imported stages.</p>
-      </section>
-
-      <section class="chapter">
-        <div class="chapter-head">
-          <h2 class="chapter-title">Consistency Matrix</h2>
-          <div class="btn-row">
-            <button type="button" class="e-btn subtle hm-btn" data-hm="7" style="padding:0 10px;">7d</button>
-            <button type="button" class="e-btn subtle active hm-btn" data-hm="14" style="padding:0 10px;">14d</button>
-          </div>
-        </div>
-        <div id="matrixGrid" class="matrix-grid"></div>
-        <div class="row-between">
-          <span class="note-text" id="matrixTip">Tap any date tile to inspect duration and goal delta.</span>
-          <span class="mono" style="font-size:11px; color:var(--accent);" id="kraLabel">k_RA 0.041</span>
-        </div>
-      </section>
-
-      <section class="chapter">
-        <div class="chapter-head">
-          <h2 class="chapter-title">48 Hour Actogram</h2>
-          <span class="kicker">DOUBLE PLOTTED</span>
-        </div>
-        <svg id="actoSvg" viewBox="0 0 320 124" width="100%" height="124" role="img" aria-label="48 hour double plotted sleep actogram"></svg>
-      </section>
-    </main>
-
-    <!-- VIEW 4: TOOLS (Clean Monograph Table of Contents) -->
-    <main id="view-tools" class="view">
-      <div class="hero-block" style="padding-bottom:16px;">
-        <span class="kicker">OFFLINE INSTRUMENTS · ZERO CLOUD</span>
-        <h2 class="serif" style="font-size:38px; line-height:1.05; margin-top:6px;">Bedside Atelier &amp; Local Data</h2>
       </div>
 
-      <button type="button" class="toc-row" data-drawer="sound">
-        <span class="toc-left"><span class="toc-num">01</span><span class="toc-title">Soundscapes &amp; 100 to 500 Hz FFT</span></span>
-        <span class="toc-meta" id="tocSoundMeta">IDLE →</span>
-      </button>
-      <button type="button" class="toc-row" data-drawer="alarm">
-        <span class="toc-left"><span class="toc-num">02</span><span class="toc-title">Smart Alarm, Shifts &amp; Vacation</span></span>
-        <span class="toc-meta" id="tocAlarmMeta">07:15 →</span>
-      </button>
-      <button type="button" class="toc-row" data-drawer="rituals">
-        <span class="toc-left"><span class="toc-num">03</span><span class="toc-title">Breathing, Streak &amp; Dream Notes</span></span>
-        <span class="toc-meta" id="tocStreakMeta">6D STREAK →</span>
-      </button>
-      <button type="button" class="toc-row" data-drawer="data">
-        <span class="toc-left"><span class="toc-num">04</span><span class="toc-title">Open mHealth, .ICS &amp; Clinician PDF</span></span>
-        <span class="toc-meta">PORTABLE →</span>
-      </button>
-    </main>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Sleep Window</span>
+          <button id="openTrimSheetBtn" type="button" class="btn" style="padding:0 12px;">Trim</button>
+        </div>
+        <div class="tl-bar">
+          <div class="tl-seg" style="left:10%; width:78%;"></div>
+          <div class="tl-wake" style="left:52%;" title="Brief wake"></div>
+        </div>
+        <div class="tl-foot num">
+          <span id="tlStart">23:58 Onset</span>
+          <span id="tlAwake">7m awake</span>
+          <span id="tlEnd">07:15 Wake</span>
+        </div>
+        <p class="card-sub" style="margin-top:10px;">Phone inactivity never fabricates REM or deep stages. Trim boundaries if you were reading before bed.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Morning Check In</span>
+          <button id="quickNapBtn" type="button" class="btn" style="padding:0 12px;">+20m Nap</button>
+        </div>
+        <div class="grid-5" id="restedRow">
+          <button type="button" class="btn rested-opt" data-v="1">1</button>
+          <button type="button" class="btn rested-opt" data-v="2">2</button>
+          <button type="button" class="btn rested-opt" data-v="3">3</button>
+          <button type="button" class="btn rested-opt active" data-v="4">4</button>
+          <button type="button" class="btn rested-opt" data-v="5">5</button>
+        </div>
+        <p class="card-sub" id="checkInNote" style="margin-top:8px;">Feeling rested (4/5). Daily strain adjusts tonight's recommended bedtime automatically.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Offline Sleep Coach</span>
+          <span class="badge">Local</span>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <button type="button" class="btn coach-chip" data-q="bedtime" style="flex:1;">Bedtime?</button>
+          <button type="button" class="btn coach-chip" data-q="jetlag" style="flex:1;">Jetlag?</button>
+          <button type="button" class="btn coach-chip" data-q="caffeine" style="flex:1;">Caffeine?</button>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <input id="coachInput" class="field" placeholder="Ask about your local sleep..." style="flex:1;" />
+          <button id="coachSendBtn" type="button" class="btn primary">Ask</button>
+        </div>
+        <p class="card-sub" id="coachReply">Tap a prompt to inspect your local sleep debt, Forger99 DLMO, and social jetlag with zero network calls.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: RHYTHM -->
+    <section id="tab-rhythm" class="tab-view">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">24 Hour Polar Dial</span>
+          <span class="badge" id="chronoBadge">Intermediate</span>
+        </div>
+        <div style="display:flex; justify-content:center; padding:4px 0 8px;">
+          <svg id="polarSvg" viewBox="0 0 280 280" width="252" height="252"></svg>
+        </div>
+        <div class="grid-2">
+          <div class="mini-stat">
+            <div class="mini-lbl">DLMO (Forger99 RK4)</div>
+            <div class="mini-val num" id="dlmoOut">21:38</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-lbl">CBTmin</div>
+            <div class="mini-val num" id="cbtOut">04:38</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-lbl">PRC Light Seek</div>
+            <div class="mini-val num" id="prcSeekOut" style="color:var(--teal); font-size:14px;">04:38 to 07:38</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-lbl">Signed SJL / SLoss</div>
+            <div class="mini-val num" id="sjlOut" style="color:var(--amber); font-size:14px;">+38m · 1h 12m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Caffeine Half Life (5h)</span>
+          <span class="badge amber num" id="cafRemBadge">29 mg at bed</span>
+        </div>
+        <input id="cafRange" type="range" min="0" max="300" step="15" value="95" aria-label="Caffeine intake mg" />
+        <p class="card-sub num" id="cafDetail">Intake 95 mg · 8.5h before bed leaves 29 mg active at sleep onset.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Jet Lag &amp; Strain Planner</span>
+          <span class="badge num" id="jlBadge">0h shift</span>
+        </div>
+        <input id="jlRange" type="range" min="-9" max="9" step="1" value="0" aria-label="Timezone shift hours" />
+        <p class="card-sub" id="jlDetail">No timezone shift active. Get bright morning outdoor light within 30 minutes of waking.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRENDS -->
+    <section id="tab-trends" class="tab-view">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Sleep Stages &amp; Hypnogram</span>
+          <div class="row">
+            <button type="button" class="btn active hyp-btn" data-m="passive" style="padding:0 10px;">Passive</button>
+            <button type="button" class="btn hyp-btn" data-m="wearable" style="padding:0 10px;">Wearable</button>
+          </div>
+        </div>
+        <svg id="hypnoSvg" viewBox="0 0 320 96" width="100%" height="96"></svg>
+        <p class="card-sub" id="hypnoText" style="margin-top:8px;">Passive mode shows honest sleep and wake intervals (Cole Kripke D &lt; 1.0).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">7 Night Sleep Bars</span>
+          <span class="badge num" id="kraBadge">k_RA 0.041</span>
+        </div>
+        <div id="barsWrap" class="bars-wrap"></div>
+        <p class="card-sub num" id="barTip" style="margin-top:10px;">Tap any bar to inspect duration and target delta.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Circular Regularity &amp; Cosinor</span>
+          <span class="badge teal num" id="raBadge">RA 0.89</span>
+        </div>
+        <div class="grid-2">
+          <div class="mini-stat">
+            <div class="mini-lbl">Onset Circular SD</div>
+            <div class="mini-val num" id="circSdOut">0.48h</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-lbl">Rayleigh Vector R</div>
+            <div class="mini-val num" id="rayleighOut">0.99</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SLEEP (Bedside Tools) -->
+    <section id="tab-sleep" class="tab-view">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Smart Alarm &amp; Shifts</span>
+          <span class="badge teal" id="alarmBadge">Armed</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input id="alarmTimeIn" type="time" class="field num" value="07:15" aria-label="Alarm time" />
+          <select id="shiftSel" class="field" aria-label="Shift rotation">
+            <option>Standard Mon to Fri</option>
+            <option>4 On 4 Off</option>
+            <option>DDNNO Rotation</option>
+            <option>Pitman 2 2 3</option>
+          </select>
+        </div>
+        <input id="vacDateIn" type="date" class="field" aria-label="Pause repeating alarm until date" />
+        <p class="card-sub" id="alarmNote" style="margin-top:8px;">Wake readiness verified. Set a vacation date to pause repeating alarms without deleting them.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Offline Soundscapes</span>
+          <span class="badge" id="sndBadge">Idle</span>
+        </div>
+        <div class="pad-grid">
+          <button type="button" class="pad-btn snd-pad" data-s="brown"><span class="pad-name">Brown Noise</span><span class="pad-meta">Deep low frequency</span></button>
+          <button type="button" class="pad-btn snd-pad" data-s="pink"><span class="pad-name">Pink Rain</span><span class="pad-meta">Soft rainfall wash</span></button>
+          <button type="button" class="pad-btn snd-pad" data-s="drone"><span class="pad-name">136Hz Drone</span><span class="pad-meta">Warm steady tone</span></button>
+          <button type="button" class="pad-btn" id="sndStopPad"><span class="pad-name">Stop Audio</span><span class="pad-meta">Silence mixer</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">100 to 500 Hz FFT Snore Scan</span>
+          <span class="badge amber num" id="fftBadge">0 events</span>
+        </div>
+        <button id="fftToggleBtn" type="button" class="btn primary full">Start Local 400ms FFT Scan</button>
+        <p class="card-sub" id="fftNote" style="margin-top:8px;">Runs locally in RAM with 3 window confirmation and 15s cooldown. Zero audio saved.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Wind Down Streak &amp; Dreams</span>
+          <span class="badge teal num" id="streakBadge">6d · Best 11d</span>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <button id="breathBtn" type="button" class="btn" style="flex:1;">4·7·8: Inhale 4s</button>
+          <button id="skipBtn" type="button" class="btn" style="flex:1;">Skip Today</button>
+        </div>
+        <div class="row">
+          <input id="dreamIn" class="field" placeholder="Add a dream or wind down note..." style="flex:1;" />
+          <button id="dreamBtn" type="button" class="btn primary">Save</button>
+        </div>
+        <div id="dreamOut" class="card-sub" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PROFILE (Local Data & Portability) -->
+    <section id="tab-profile" class="tab-view">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Portable Local Data</span>
+          <span class="badge teal">0 Cloud</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button id="expOmhBtn" type="button" class="btn">Open mHealth JSON</button>
+          <button id="expIcsBtn" type="button" class="btn">.ICS Bedtime</button>
+        </div>
+        <button id="expRepBtn" type="button" class="btn primary full" style="margin-bottom:8px;">Download Clinician Report (.HTML)</button>
+        <label class="btn full" style="margin-bottom:8px;">
+          Restore Local JSON Backup
+          <input id="impFileIn" type="file" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button id="demoBtn" type="button" class="btn full">Demo Dataset: Active (Switch to Clean Start)</button>
+        <p class="card-sub" id="dataMsg" style="margin-top:8px;">All analytics, circadian ODE simulations, and audio DSP run 100% locally on your device.</p>
+      </div>
+    </section>
   </div>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Primary chapters">
-    <button type="button" class="nav-item active" data-view="journal">Journal</button>
-    <button type="button" class="nav-item" data-view="rhythm">Rhythm</button>
-    <button type="button" class="nav-item" data-view="archive">Archive</button>
-    <button type="button" class="nav-item" data-view="tools">Tools</button>
+  <!-- Native Bottom Tab Bar -->
+  <nav class="tabbar" aria-label="Main navigation">
+    <button type="button" class="tab-btn active" data-tab="today">
+      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span>Today</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="rhythm">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      <span>Rhythm</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="trends">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Trends</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="sleep">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Sleep</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="profile">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      <span>Profile</span>
+    </button>
   </nav>
 
-  <!-- Slide-Over Editorial Drawer Host -->
-  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Tool drawer">
-    <div class="drawer-sheet">
-      <div class="drawer-top">
-        <span id="drawerTitle" class="serif" style="font-size:24px;">Instrument</span>
-        <button id="drawerCloseBtn" type="button" class="text-btn">Close</button>
+  <!-- Native Bottom Sheet for Trimming Last Night -->
+  <div id="trimSheetBg" class="sheet-bg" role="dialog" aria-modal="true" aria-label="Trim sleep window">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-head" style="margin-bottom:0;">
+        <span class="card-title">Trim Last Night Window</span>
+        <button id="closeTrimBtn" type="button" class="btn" style="padding:0 12px;">Done</button>
       </div>
-      <div id="drawerBody"></div>
+      <div class="mini-stat num" id="sheetWinReadout" style="font-size:16px; font-weight:700;">23:58 to 07:15</div>
+      <div class="grid-2">
+        <button id="shOnPlus" type="button" class="btn">Onset +15m</button>
+        <button id="shOnMinus" type="button" class="btn">Onset 15m Earlier</button>
+        <button id="shWkMinus" type="button" class="btn">Wake 15m Earlier</button>
+        <button id="shWkPlus" type="button" class="btn">Wake +15m</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const DEFAULT_NIGHTS = [
-      { date: '2026-12-10', day: 'TH', free: false, onset: 708, wake: 1152, awake: 8,  tags: ['Cool Room', 'Walk'] },
-      { date: '2026-12-11', day: 'FR', free: false, onset: 760, wake: 1170, awake: 14, tags: ['Late Screen'] },
-      { date: '2026-12-12', day: 'SA', free: true,  onset: 798, wake: 1265, awake: 10, tags: ['Late Screen'] },
-      { date: '2026-12-13', day: 'SU', free: true,  onset: 768, wake: 1232, awake: 6,  tags: ['Cool Room', 'Walk'] },
-      { date: '2026-12-14', day: 'MO', free: false, onset: 720, wake: 1148, awake: 12, tags: ['Late Caffeine'] },
-      { date: '2026-12-15', day: 'TU', free: false, onset: 702, wake: 1155, awake: 5,  tags: ['Cool Room', 'Walk'] },
-      { date: '2026-12-16', day: 'WE', free: false, onset: 735, wake: 1158, awake: 9,  tags: ['Heavy Study'] },
-      { date: '2026-12-17', day: 'TH', free: false, onset: 830, wake: 1130, awake: 22, tags: ['Late Screen', 'Late Caffeine'] },
-      { date: '2026-12-18', day: 'FR', free: false, onset: 690, wake: 1175, awake: 4,  tags: ['Cool Room', 'Walk'] },
-      { date: '2026-12-19', day: 'SA', free: true,  onset: 780, wake: 1254, awake: 8,  tags: ['Late Screen'] },
-      { date: '2026-12-20', day: 'SU', free: true,  onset: 740, wake: 1210, awake: 6,  tags: ['Cool Room', 'Walk'] },
-      { date: '2026-12-21', day: 'MO', free: false, onset: 715, wake: 1150, awake: 10, tags: ['Late Caffeine'] },
-      { date: '2026-12-22', day: 'TU', free: false, onset: 726, wake: 1154, awake: 7,  tags: ['Cool Room', 'Walk'] },
-      { date: '2026-12-23', day: 'WE', free: false, onset: 718, wake: 1155, awake: 7,  tags: ['Cool Room', 'Walk'] }
+    const SEED_NIGHTS = [
+      { date: '2026-12-10', day: 'Thu', free: false, onset: 708, wake: 1152, awake: 8 },
+      { date: '2026-12-11', day: 'Fri', free: false, onset: 760, wake: 1170, awake: 14 },
+      { date: '2026-12-12', day: 'Sat', free: true,  onset: 798, wake: 1265, awake: 10 },
+      { date: '2026-12-13', day: 'Sun', free: true,  onset: 768, wake: 1232, awake: 6 },
+      { date: '2026-12-14', day: 'Mon', free: false, onset: 720, wake: 1148, awake: 12 },
+      { date: '2026-12-15', day: 'Tue', free: false, onset: 702, wake: 1155, awake: 5 },
+      { date: '2026-12-16', day: 'Wed', free: false, onset: 735, wake: 1158, awake: 9 },
+      { date: '2026-12-17', day: 'Thu', free: false, onset: 830, wake: 1130, awake: 22 },
+      { date: '2026-12-18', day: 'Fri', free: false, onset: 690, wake: 1175, awake: 4 },
+      { date: '2026-12-19', day: 'Sat', free: true,  onset: 780, wake: 1254, awake: 8 },
+      { date: '2026-12-20', day: 'Sun', free: true,  onset: 740, wake: 1210, awake: 6 },
+      { date: '2026-12-21', day: 'Mon', free: false, onset: 715, wake: 1150, awake: 10 },
+      { date: '2026-12-22', day: 'Tue', free: false, onset: 726, wake: 1154, awake: 7 },
+      { date: '2026-12-23', day: 'Wed', free: false, onset: 718, wake: 1155, awake: 7 }
     ];
 
-    const state = {
-      theme: localStorage.getItem('sm_ed_theme') || 'paper',
+    const st = {
+      theme: localStorage.getItem('sm_app_theme') || 'dark',
       calm: false,
       need: 7.8,
-      strain: 11.0,
       rested: 4,
-      caffeineMg: 95,
-      hoursToBed: 8.5,
-      jetLagShift: 0,
-      hypnoMode: 'passive',
-      hmRange: 14,
+      hypMode: 'passive',
+      demo: true,
       streak: 6,
-      bestStreak: 11,
-      skippedToday: false,
-      shiftPreset: 'Standard Mon to Fri',
-      vacationUntil: '',
-      alarmTime: '07:15',
-      dreams: JSON.parse(localStorage.getItem('sm_ed_dreams') || '["Quiet library overlooking a lake at dawn."]'),
-      nights: JSON.parse(localStorage.getItem('sm_ed_nights') || 'null') || JSON.parse(JSON.stringify(DEFAULT_NIGHTS))
+      best: 11,
+      skipped: false,
+      dreams: JSON.parse(localStorage.getItem('sm_app_dreams') || '["Calm morning walk by the lake."]'),
+      nights: JSON.parse(localStorage.getItem('sm_app_nights') || 'null') || JSON.parse(JSON.stringify(SEED_NIGHTS))
     };
 
-    function persist() {
-      localStorage.setItem('sm_ed_theme', state.theme);
-      localStorage.setItem('sm_ed_nights', JSON.stringify(state.nights));
-      localStorage.setItem('sm_ed_dreams', JSON.stringify(state.dreams));
-    }
-
+    const save = () => {
+      localStorage.setItem('sm_app_theme', st.theme);
+      localStorage.setItem('sm_app_nights', JSON.stringify(st.nights));
+      localStorage.setItem('sm_app_dreams', JSON.stringify(st.dreams));
+    };
     const fmtDur = m => `${Math.floor(Math.max(0, m) / 60)}h ${String(Math.max(0, Math.round(m)) % 60).padStart(2, '0')}m`;
-    const fmtClockNoon = n => {
+    const fmtClock = n => {
       const m = (((Math.round(n) + 720) % 1440) + 1440) % 1440;
       return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
     };
-    const fmtHour24 = h => {
+    const fmtH24 = h => {
       const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440;
       return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
     };
 
-    // === Scientific Local Engines (Phillips SRI, MCTQ, 3-state RK4 Forger99, zeitR Circular SD, Cosinor RA) ===
-    function computeMetrics() {
-      const nights = state.nights;
+    function computeAll() {
+      const ns = st.nights;
       const epochs = 288;
-      const grid = nights.map(n => {
+      const grid = ns.map(n => {
         const a = new Uint8Array(epochs);
         const s = Math.max(0, Math.min(epochs - 1, Math.floor(n.onset / 5)));
         const e = Math.max(0, Math.min(epochs - 1, Math.floor(n.wake / 5)));
         for (let i = s; i <= e; i++) a[i] = 1;
         return a;
       });
-      let matches = 0, total = 0;
-      for (let d = 0; d < grid.length - 1; d++) {
-        for (let i = 0; i < epochs; i++) { if (grid[d][i] === grid[d + 1][i]) matches++; total++; }
-      }
-      const sri = total ? 200 * (matches / total - 0.5) : 0;
+      let mCnt = 0, tCnt = 0;
+      for (let d = 0; d < grid.length - 1; d++) for (let i = 0; i < epochs; i++) { if (grid[d][i] === grid[d + 1][i]) mCnt++; tCnt++; }
+      const sri = tCnt ? 200 * (mCnt / tCnt - 0.5) : 0;
 
-      const work = nights.filter(n => !n.free), free = nights.filter(n => n.free);
+      const work = ns.filter(n => !n.free), free = ns.filter(n => n.free);
       const msw = work.length ? work.reduce((a, n) => a + (n.onset + n.wake) / 2, 0) / work.length : 930;
       const msf = free.length ? free.reduce((a, n) => a + (n.onset + n.wake) / 2, 0) / free.length : msw;
       const dRaw = (((msf - msw) % 1440) + 1440) % 1440;
       const sjlRel = Math.round(dRaw <= 720 ? dRaw : dRaw - 1440);
       const sdW = work.length ? work.reduce((a, n) => a + (n.wake - n.onset - n.awake), 0) / work.length : 450;
       const sdF = free.length ? free.reduce((a, n) => a + (n.wake - n.onset - n.awake), 0) / free.length : sdW;
-      const sdWeek = (sdW * 5 + sdF * 2) / 7;
-      const msfSc = sdF > sdW ? msf - 0.5 * (sdF - sdWeek) : msf;
-      const sLoss = Math.max(0, Math.round(sdWeek > sdW ? (sdWeek - sdW) * 5 : (sdWeek - sdF) * 2));
-      const clockH = (((msfSc + 720) % 1440) + 1440) % 1440 / 60;
-      const chrono = clockH < 3 ? 'EARLY LARK' : (clockH >= 4.5 ? 'LATE OWL' : 'INTERMEDIATE');
+      const sdWk = (sdW * 5 + sdF * 2) / 7;
+      const msfSc = sdF > sdW ? msf - 0.5 * (sdF - sdWk) : msf;
+      const sLoss = Math.max(0, Math.round(sdWk > sdW ? (sdWk - sdW) * 5 : (sdWk - sdF) * 2));
+      const cH = (((msfSc + 720) % 1440) + 1440) % 1440 / 60;
+      const chrono = cH < 3 ? 'Early Lark' : (cH >= 4.5 ? 'Late Owl' : 'Intermediate');
 
-      // 3-state RK4 Forger99
-      const avgOn = nights.reduce((a, n) => a + n.onset, 0) / nights.length;
-      const avgWk = nights.reduce((a, n) => a + n.wake, 0) / nights.length;
+      const avgOn = ns.reduce((a, n) => a + n.onset, 0) / ns.length;
+      const avgWk = ns.reduce((a, n) => a + n.wake, 0) / ns.length;
       const onsetH = (((avgOn + 720) % 1440) + 1440) % 1440 / 60;
       const wakeH = (((avgWk + 720) % 1440) + 1440) % 1440 / 60;
-      const tau = 24.2, mu = 0.23, G = 33.75, a0 = 0.05, beta = 0.0075, pExp = 0.5, I0 = 9500, kD = 0.55, dt = 0.1;
+      const tau = 24.2, mu = 0.23, G = 33.75, a0 = 0.05, beta = 0.0075, pE = 0.5, I0 = 9500, kD = 0.55, dt = 0.1;
       let x = -0.0843259, xc = -1.09607546, nS = 0.45584306, minX = Infinity, cbtH = (wakeH - 2 + 24) % 24;
       const deriv = (sx, sxc, sn, lux) => {
-        const al = lux > 0 ? a0 * Math.pow(lux / I0, pExp) : 0;
+        const al = lux > 0 ? a0 * Math.pow(lux / I0, pE) : 0;
         const B = G * (1 - sn) * al * (1 - 0.4 * sx) * (1 - 0.4 * sxc);
         const fSq = Math.pow(24 / (0.99669 * tau), 2);
-        return [
-          (Math.PI / 12) * (sxc + B),
-          (Math.PI / 12) * (mu * (sxc - (4 / 3) * sxc * sxc * sxc) - sx * (fSq + kD * B)),
-          60 * (al * (1 - sn) - beta * sn)
-        ];
+        return [(Math.PI / 12) * (sxc + B), (Math.PI / 12) * (mu * (sxc - (4 / 3) * sxc * sxc * sxc) - sx * (fSq + kD * B)), 60 * (al * (1 - sn) - beta * sn)];
       };
       for (let i = 0; i < Math.floor(10 * 24 / dt); i++) {
         const t = i * dt, h = t % 24;
@@ -707,514 +732,308 @@
       }
       const dlmoH = (cbtH - 7 + 24) % 24;
 
-      // zeitR circular onset SD & Cosinor RA
       let cSum = 0, sSum = 0;
       const hourly = new Array(24).fill(0);
-      nights.forEach(n => {
+      ns.forEach(n => {
         const th = ((((n.onset + 720) % 1440) + 1440) % 1440 / 60) * 2 * Math.PI / 24;
         cSum += Math.cos(th); sSum += Math.sin(th);
         for (let h = 0; h < 24; h++) {
           const nm = ((h - 12 + 24) % 24) * 60 + 30;
-          if (!(nm >= n.onset && nm <= n.wake)) hourly[h] += 1 / nights.length;
+          if (!(nm >= n.onset && nm <= n.wake)) hourly[h] += 1 / ns.length;
         }
       });
-      const rBar = Math.max(1e-9, Math.min(1, Math.hypot(cSum / nights.length, sSum / nights.length)));
-      const circSd = nights.length < 2 ? 0 : Math.sqrt(-2 * Math.log(rBar)) * (24 / (2 * Math.PI));
+      const rBar = Math.max(1e-9, Math.min(1, Math.hypot(cSum / ns.length, sSum / ns.length)));
+      const circSd = ns.length < 2 ? 0 : Math.sqrt(-2 * Math.log(rBar)) * (24 / (2 * Math.PI));
       let max10 = 0, min5 = Infinity;
-      for (let st = 0; st < 24; st++) {
+      for (let s0 = 0; s0 < 24; s0++) {
         let s10 = 0, s5 = 0;
-        for (let k = 0; k < 10; k++) s10 += hourly[(st + k) % 24];
-        for (let k = 0; k < 5; k++) s5 += hourly[(st + k) % 24];
+        for (let k = 0; k < 10; k++) s10 += hourly[(s0 + k) % 24];
+        for (let k = 0; k < 5; k++) s5 += hourly[(s0 + k) % 24];
         if (s10 / 10 > max10) max10 = s10 / 10;
         if (s5 / 5 < min5) min5 = s5 / 5;
       }
       const ra = (max10 + min5) > 0 ? Math.max(0, Math.min(1, (max10 - min5) / (max10 + min5))) : 0;
 
-      const baseMin = Math.round(state.need * 60);
-      const debt = nights.slice(-7).reduce((a, n) => a + Math.max(0, baseMin - Math.max(0, n.wake - n.onset - n.awake)), 0);
-      const tonightNeed = Math.max(390, Math.min(630, baseMin + Math.round(state.strain * 2.4) + Math.min(60, Math.round(debt * 0.25))));
-      const recBedNoon = 1155 - tonightNeed;
-
-      return { sri, sjlRel, sLoss, chrono, dlmoH, cbtH, rBar, circSd, ra, debt, tonightNeed, recBedNoon };
+      const baseMin = Math.round(st.need * 60);
+      const debt = ns.slice(-7).reduce((a, n) => a + Math.max(0, baseMin - Math.max(0, n.wake - n.onset - n.awake)), 0);
+      const tonightNeed = Math.max(390, Math.min(630, baseMin + Math.min(60, Math.round(debt * 0.25)) + 20));
+      return { sri, sjlRel, sLoss, chrono, dlmoH, cbtH, rBar, circSd, ra, debt, tonightNeed };
     }
 
-    function renderAll() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('themeCycleBtn').textContent = state.theme.toUpperCase();
-      document.body.classList.toggle('calm-mode', state.calm);
-      const m = computeMetrics();
-      const latest = state.nights[state.nights.length - 1];
-      const tst = Math.max(0, latest.wake - latest.onset - latest.awake);
+    function render() {
+      document.documentElement.setAttribute('data-theme', st.theme);
+      document.getElementById('themeBtn').textContent = st.theme === 'dark' ? 'Light' : 'Dark';
+      document.getElementById('calmBtn').classList.toggle('active', st.calm);
+      const m = computeAll();
+      const last = st.nights[st.nights.length - 1];
+      const tst = Math.max(0, last.wake - last.onset - last.awake);
+      const eff = Math.min(100, Math.round((tst / Math.max(1, last.wake - last.onset)) * 100));
 
-      document.getElementById('journalDateKicker').textContent = `NO. ${state.nights.length} · ${latest.date} · PASSIVE SIGNAL`;
-      document.getElementById('heroDuration').textContent = fmtDur(tst);
-      document.getElementById('tlBed').textContent = `${fmtClockNoon(latest.onset)} ONSET`;
-      document.getElementById('tlMid').textContent = `${latest.awake}m AWAKE`;
-      document.getElementById('tlWake').textContent = `${fmtClockNoon(latest.wake)} WAKE`;
-      document.getElementById('ledgerSri').textContent = state.calm ? 'Steady' : m.sri.toFixed(1);
-      document.getElementById('ledgerNeed').textContent = fmtDur(m.tonightNeed);
-      document.getElementById('ledgerBedRec').textContent = `BED ${fmtClockNoon(m.recBedNoon)}`;
-      document.getElementById('ledgerSjl').textContent = `${m.sjlRel >= 0 ? '+' : ''}${m.sjlRel}m`;
-      document.getElementById('ledgerChrono').textContent = m.chrono;
-      document.getElementById('tocRestedMeta').textContent = `RESTED ${state.rested}/5 →`;
-      document.getElementById('tocStreakMeta').textContent = `${state.streak}D STREAK →`;
-      document.getElementById('tocAlarmMeta').textContent = state.vacationUntil ? `PAUSED →` : `${state.alarmTime} →`;
+      document.getElementById('heroTst').textContent = fmtDur(tst);
+      document.getElementById('heroWin').textContent = `${fmtClock(last.onset)} to ${fmtClock(last.wake)}`;
+      document.getElementById('heroRingArc').setAttribute('stroke-dashoffset', String(477.5 * (1 - Math.min(1, tst / 510))));
+      document.getElementById('miniSri').textContent = st.calm ? 'Steady' : m.sri.toFixed(1);
+      document.getElementById('miniEff').textContent = `${eff}%`;
+      document.getElementById('miniNeed').textContent = fmtDur(m.tonightNeed);
+      document.getElementById('tlStart').textContent = `${fmtClock(last.onset)} Onset`;
+      document.getElementById('tlAwake').textContent = `${last.awake}m awake`;
+      document.getElementById('tlEnd').textContent = `${fmtClock(last.wake)} Wake`;
+      document.getElementById('sheetWinReadout').textContent = `${fmtClock(last.onset)} to ${fmtClock(last.wake)} (${fmtDur(tst)})`;
 
-      document.getElementById('rhyDlmo').textContent = fmtHour24(m.dlmoH);
-      document.getElementById('rhyCbt').textContent = `CBTmin ${fmtHour24(m.cbtH)}`;
-      document.getElementById('rhyPrcSeek').textContent = `${fmtHour24(m.cbtH)}`;
-      document.getElementById('rhyPrcAvoid').textContent = `AVOID ${fmtHour24((m.cbtH - 3 + 24) % 24)} TO ${fmtHour24(m.cbtH)}`;
-      document.getElementById('rhyCircSd').textContent = `${m.circSd.toFixed(2)}h`;
-      document.getElementById('rhyRayleigh').textContent = `RAYLEIGH R = ${m.rBar.toFixed(2)}`;
-      document.getElementById('rhyRa').textContent = m.ra.toFixed(2);
-      document.getElementById('rhySloss').textContent = `SLOSS ${fmtDur(m.sLoss)}`;
+      document.getElementById('chronoBadge').textContent = m.chrono;
+      document.getElementById('dlmoOut').textContent = fmtH24(m.dlmoH);
+      document.getElementById('cbtOut').textContent = fmtH24(m.cbtH);
+      document.getElementById('prcSeekOut').textContent = `${fmtH24(m.cbtH)} to ${fmtH24((m.cbtH + 3) % 24)}`;
+      document.getElementById('sjlOut').textContent = `${m.sjlRel >= 0 ? '+' : ''}${m.sjlRel}m · ${fmtDur(m.sLoss)}`;
+      document.getElementById('raBadge').textContent = `RA ${m.ra.toFixed(2)}`;
+      document.getElementById('circSdOut').textContent = `${m.circSd.toFixed(2)}h`;
+      document.getElementById('rayleighOut').textContent = m.rBar.toFixed(2);
+      document.getElementById('dreamOut').innerHTML = st.dreams.slice(0, 3).map(d => `<div style="padding:6px 0; border-top:1px solid var(--border);">${d}</div>`).join('');
 
-      renderPolarDial();
-      renderHypnogram();
-      renderMatrix();
-      renderActogram();
+      drawPolar();
+      drawHypno();
+      drawBars();
     }
 
-    function renderPolarDial() {
+    function drawPolar() {
       const svg = document.getElementById('polarSvg');
       const ns = 'http://www.w3.org/2000/svg';
       svg.innerHTML = '';
-      const cx = 150, cy = 150, R = 122;
-      const mk = (tag, attrs) => { const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
-      svg.appendChild(mk('circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--rule)', 'stroke-width': 1 }));
-      svg.appendChild(mk('circle', { cx, cy, r: 42, fill: 'none', stroke: 'var(--rule)', 'stroke-width': 1 }));
-      [[0, '00'], [6, '06'], [12, '12'], [18, '18']].forEach(([h, lbl]) => {
+      const mk = (t, a) => { const e = document.createElementNS(ns, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+      const cx = 140, cy = 140, R = 112;
+      svg.appendChild(mk('circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--border-strong)', 'stroke-width': 1 }));
+      [[0,'00'],[6,'06'],[12,'12'],[18,'18']].forEach(([h, l]) => {
         const ang = (h / 24) * 2 * Math.PI - Math.PI / 2;
-        const tx = cx + (R + 16) * Math.cos(ang), ty = cy + (R + 16) * Math.sin(ang) + 3;
-        const t = mk('text', { x: tx, y: ty, 'text-anchor': 'middle', fill: 'var(--ink-3)', 'font-size': 10, 'font-family': 'IBM Plex Mono, monospace' });
-        t.textContent = lbl; svg.appendChild(t);
+        const t = mk('text', { x: cx + (R + 15) * Math.cos(ang), y: cy + (R + 15) * Math.sin(ang) + 4, 'text-anchor': 'middle', fill: 'var(--ink-3)', 'font-size': 11, 'font-weight': 600 });
+        t.textContent = l; svg.appendChild(t);
       });
-      const last7 = state.nights.slice(-7);
+      const last7 = st.nights.slice(-7);
       last7.forEach((n, i) => {
-        const r = 52 + i * 10;
+        const r = 44 + i * 10;
         const a1 = (((n.onset + 720) % 1440) / 1440) * 2 * Math.PI - Math.PI / 2;
         const a2 = (((n.wake + 720) % 1440) / 1440) * 2 * Math.PI - Math.PI / 2;
         const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
         const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
-        const large = ((n.wake - n.onset) > 720) ? 1 : 0;
         svg.appendChild(mk('path', {
-          d: `M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2}`,
-          fill: 'none',
-          stroke: n.free ? 'var(--ochre)' : 'var(--accent)',
-          'stroke-width': i === last7.length - 1 ? 4.5 : 2.5,
-          opacity: i === last7.length - 1 ? 1 : 0.45
+          d: `M ${x1} ${y1} A ${r} ${r} 0 ${(n.wake - n.onset) > 720 ? 1 : 0} 1 ${x2} ${y2}`,
+          fill: 'none', stroke: n.free ? 'var(--amber)' : 'var(--accent)', 'stroke-width': i === last7.length - 1 ? 6 : 3.5,
+          'stroke-linecap': 'round', opacity: i === last7.length - 1 ? 1 : 0.45
         }));
       });
     }
 
-    function renderHypnogram() {
+    function drawHypno() {
       const svg = document.getElementById('hypnoSvg');
-      const note = document.getElementById('hypnoNote');
       const ns = 'http://www.w3.org/2000/svg';
       svg.innerHTML = '';
-      const mk = (tag, attrs) => { const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
-      if (state.hypnoMode === 'passive') {
-        [['AWAKE', 24], ['SLEEP', 70]].forEach(([l, y]) => {
-          const t = mk('text', { x: 0, y: y + 4, fill: 'var(--ink-3)', 'font-size': 9, 'font-family': 'IBM Plex Mono, monospace' });
+      const mk = (t, a) => { const e = document.createElementNS(ns, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+      if (st.hypMode === 'passive') {
+        [['Awake', 26], ['Sleep', 70]].forEach(([l, y]) => {
+          const t = mk('text', { x: 2, y: y + 4, fill: 'var(--ink-3)', 'font-size': 10, 'font-weight': 600 });
           t.textContent = l; svg.appendChild(t);
-          svg.appendChild(mk('line', { x1: 42, y1: y, x2: 320, y2: y, stroke: 'var(--rule)', 'stroke-width': 0.75 }));
         });
-        [[46, 24, 18, 12, 'var(--ochre)'], [70, 114, 62, 16, 'var(--accent)'], [184, 10, 18, 12, 'var(--ochre)'], [194, 104, 62, 16, 'var(--accent)'], [298, 18, 18, 12, 'var(--ochre)']].forEach(([x, w, y, h, c]) => {
-          svg.appendChild(mk('rect', { x, y, width: w, height: h, fill: c }));
+        [[48,22,18,14,'var(--amber)'],[70,118,62,16,'var(--accent)'],[188,12,18,14,'var(--amber)'],[200,98,62,16,'var(--accent)'],[298,18,18,14,'var(--amber)']].forEach(([x,w,y,h,c]) => {
+          svg.appendChild(mk('rect', { x, y, width: w, height: h, rx: 5, fill: c }));
         });
-        note.textContent = 'Passive mode displays honest sleep and wake boundaries only (Cole Kripke D < 1.0). Switch to Wearable to inspect imported stages.';
+        document.getElementById('hypnoText').textContent = 'Passive mode shows honest sleep and wake intervals (Cole Kripke D < 1.0).';
       } else {
-        const lv = [['AWAKE', 14, 'var(--ochre)'], ['REM', 38, 'var(--sage)'], ['CORE', 62, 'var(--accent)'], ['DEEP', 86, 'var(--ink)']];
-        lv.forEach(([l, y]) => {
-          const t = mk('text', { x: 0, y: y + 4, fill: 'var(--ink-3)', 'font-size': 9, 'font-family': 'IBM Plex Mono, monospace' });
-          t.textContent = l; svg.appendChild(t);
-          svg.appendChild(mk('line', { x1: 42, y1: y, x2: 320, y2: y, stroke: 'var(--rule)', 'stroke-width': 0.75 }));
+        const lv = [['Awake',14,'var(--amber)'],['REM',38,'var(--teal)'],['Core',62,'var(--accent)'],['Deep',86,'var(--ink)']];
+        lv.forEach(([l,y]) => { const t = mk('text', { x: 2, y: y + 4, fill: 'var(--ink-3)', 'font-size': 10, 'font-weight': 600 }); t.textContent = l; svg.appendChild(t); });
+        [[0,14,0],[14,44,2],[44,88,3],[88,124,2],[124,158,1],[158,198,2],[198,224,3],[224,256,1],[256,272,0]].forEach(([a,b,i]) => {
+          svg.appendChild(mk('rect', { x: 46 + a, y: lv[i][1] - 6, width: b - a, height: 12, rx: 4, fill: lv[i][2] }));
         });
-        [[0,14,0],[14,42,2],[42,88,3],[88,124,2],[124,158,1],[158,198,2],[198,224,3],[224,256,1],[256,274,0]].forEach(([a, b, i]) => {
-          svg.appendChild(mk('rect', { x: 44 + a, y: lv[i][1] - 5, width: b - a, height: 10, fill: lv[i][2] }));
-        });
-        note.textContent = 'Wearable preview renders imported Health Connect or Apple Health stages (Awake 6%, REM 22%, Core 54%, Deep 18%).';
+        document.getElementById('hypnoText').textContent = 'Wearable preview displays imported Health Connect or Apple Health stages (Awake 6%, REM 22%, Core 54%, Deep 18%).';
       }
     }
 
-    function renderMatrix() {
-      const grid = document.getElementById('matrixGrid');
-      const tip = document.getElementById('matrixTip');
-      grid.innerHTML = '';
-      const slice = state.nights.slice(-state.hmRange);
-      const target = Math.round(state.need * 60);
-      let restEp = 0, wakeTr = 0;
-      slice.forEach(n => {
+    function drawBars() {
+      const wrap = document.getElementById('barsWrap');
+      wrap.innerHTML = '';
+      const last7 = st.nights.slice(-7);
+      const goal = Math.round(st.need * 60);
+      let restE = 0, wakeT = 0;
+      last7.forEach(n => {
         const tst = Math.max(0, n.wake - n.onset - n.awake);
-        restEp += Math.max(1, Math.round(tst / 5));
-        wakeTr += Math.max(1, Math.round((n.awake || 6) / 6));
-        const r = tst / target;
+        restE += Math.max(1, Math.round(tst / 5)); wakeT += Math.max(1, Math.round((n.awake || 6) / 6));
+        const h = Math.max(16, Math.min(84, Math.round((tst / 560) * 84)));
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `matrix-tile ${r >= 0.95 ? 'hit' : (r >= 0.85 ? 'mid' : 'low')}`;
-        btn.innerHTML = `<span>${n.day}</span><span>${(tst / 60).toFixed(1)}h</span>`;
-        btn.addEventListener('click', () => {
-          const diff = tst - target;
-          tip.textContent = `${n.date}: ${fmtDur(tst)} (${diff >= 0 ? '+' : ''}${diff}m vs goal)`;
-        });
-        grid.appendChild(btn);
+        btn.type = 'button'; btn.className = 'bar-col';
+        btn.innerHTML = `<div class="bar-pill" style="height:${h}px; background:${tst >= goal * 0.95 ? 'var(--teal)' : (tst >= goal * 0.85 ? 'var(--accent)' : 'var(--amber)')};"></div><span class="bar-lbl">${n.day}</span>`;
+        btn.onclick = () => {
+          const d = tst - goal;
+          document.getElementById('barTip').textContent = `${n.date}: ${fmtDur(tst)} (${d >= 0 ? '+' : ''}${d}m vs goal)`;
+        };
+        wrap.appendChild(btn);
       });
-      document.getElementById('kraLabel').textContent = `k_RA ${(wakeTr / Math.max(1, restEp)).toFixed(3)}`;
+      document.getElementById('kraBadge').textContent = `k_RA ${(wakeT / Math.max(1, restE)).toFixed(3)}`;
     }
 
-    function renderActogram() {
-      const svg = document.getElementById('actoSvg');
-      const ns = 'http://www.w3.org/2000/svg';
-      svg.innerHTML = '';
-      const mk = (tag, attrs) => { const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; };
-      const rows = state.nights.slice(-7);
-      rows.forEach((n, i) => {
-        const y = 8 + i * 16;
-        svg.appendChild(mk('line', { x1: 28, y1: y + 5, x2: 316, y2: y + 5, stroke: 'var(--rule)', 'stroke-width': 0.75 }));
-        const t = mk('text', { x: 0, y: y + 8, fill: 'var(--ink-3)', 'font-size': 9, 'font-family': 'IBM Plex Mono, monospace' });
-        t.textContent = n.day; svg.appendChild(t);
-        const drawBar = (offsetX, night) => {
-          const x = 28 + offsetX + (night.onset / 1440) * 144;
-          const w = Math.max(6, ((night.wake - night.onset) / 1440) * 144);
-          svg.appendChild(mk('rect', { x, y, width: w, height: 10, fill: night.free ? 'var(--ochre)' : 'var(--accent)' }));
-        };
-        drawBar(0, n);
-        if (rows[i + 1]) drawBar(144, rows[i + 1]);
-      });
-    }
+    // Navigation & Interactions
+    const titles = { today: 'Today', rhythm: 'Rhythm', trends: 'Trends', sleep: 'Sleep', profile: 'Profile' };
+    document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x === b));
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === `tab-${b.dataset.tab}`));
+      document.getElementById('topScreenTitle').textContent = titles[b.dataset.tab];
+    });
+    document.getElementById('themeBtn').onclick = () => { st.theme = st.theme === 'dark' ? 'light' : 'dark'; save(); render(); };
+    document.getElementById('calmBtn').onclick = () => { st.calm = !st.calm; render(); };
 
-    // === Slide-Over Editorial Drawers ===
-    const backdrop = document.getElementById('drawerBackdrop');
-    const drawerTitle = document.getElementById('drawerTitle');
-    const drawerBody = document.getElementById('drawerBody');
-    let mixCtx = null, mixNode = null, mixGain = null, snoreTimer = null, snoreStream = null, snoreEvents = 0;
+    // Trim Sheet
+    const sheetBg = document.getElementById('trimSheetBg');
+    document.getElementById('openTrimSheetBtn').onclick = () => sheetBg.classList.add('open');
+    document.getElementById('closeTrimBtn').onclick = () => sheetBg.classList.remove('open');
+    sheetBg.onclick = e => { if (e.target === sheetBg) sheetBg.classList.remove('open'); };
+    const adjLast = (dOn, dWk) => { const n = st.nights[st.nights.length - 1]; n.onset += dOn; n.wake = Math.max(n.onset + 60, n.wake + dWk); save(); render(); };
+    document.getElementById('shOnPlus').onclick = () => adjLast(15, 0);
+    document.getElementById('shOnMinus').onclick = () => adjLast(-15, 0);
+    document.getElementById('shWkMinus').onclick = () => adjLast(0, -15);
+    document.getElementById('shWkPlus').onclick = () => adjLast(0, 15);
 
-    function openDrawer(kind) {
-      drawerBody.innerHTML = '';
-      if (kind === 'trim') {
-        drawerTitle.textContent = 'Trim & Morning Check In';
-        const latest = state.nights[state.nights.length - 1];
-        drawerBody.innerHTML = `
-          <div class="drawer-section">
-            <div class="row-between"><span class="kicker">LAST NIGHT WINDOW</span><span id="drWinOut" class="mono">${fmtClockNoon(latest.onset)} to ${fmtClockNoon(latest.wake)}</span></div>
-            <div class="btn-row">
-              <button type="button" class="e-btn" id="drOnPlus">Onset +15m</button>
-              <button type="button" class="e-btn" id="drOnMinus">Onset 15m Earlier</button>
-              <button type="button" class="e-btn" id="drWkMinus">Wake 15m Earlier</button>
-            </div>
-          </div>
-          <div class="drawer-section">
-            <span class="kicker">MORNING RESTED RATING (1 TO 5)</span>
-            <div class="btn-row">${[1,2,3,4,5].map(v => `<button type="button" class="e-btn subtle ${state.rested===v?'active':''} dr-rest" data-v="${v}">${v}</button>`).join('')}</div>
-          </div>
-          <div class="drawer-section">
-            <span class="kicker">LOG DAYTIME NAP</span>
-            <div class="btn-row">
-              <button type="button" class="e-btn subtle dr-nap" data-m="20">+20m Power Nap</button>
-              <button type="button" class="e-btn subtle dr-nap" data-m="45">+45m Recovery Nap</button>
-            </div>
-            <p id="drNapOut" class="note-text">Logged naps subtract cleanly from homeostatic sleep debt.</p>
-          </div>`;
-        const upd = () => { persist(); renderAll(); document.getElementById('drWinOut').textContent = `${fmtClockNoon(latest.onset)} to ${fmtClockNoon(latest.wake)}`; };
-        document.getElementById('drOnPlus').onclick = () => { latest.onset += 15; upd(); };
-        document.getElementById('drOnMinus').onclick = () => { latest.onset -= 15; upd(); };
-        document.getElementById('drWkMinus').onclick = () => { latest.wake = Math.max(latest.onset + 60, latest.wake - 15); upd(); };
-        drawerBody.querySelectorAll('.dr-rest').forEach(b => b.onclick = () => {
-          state.rested = Number(b.dataset.v);
-          drawerBody.querySelectorAll('.dr-rest').forEach(x => x.classList.toggle('active', x === b));
-          renderAll();
-        });
-        drawerBody.querySelectorAll('.dr-nap').forEach(b => b.onclick = () => {
-          latest.wake += Number(b.dataset.m); upd();
-          document.getElementById('drNapOut').textContent = `Added ${b.dataset.m}m daytime nap to today's recovery balance.`;
-        });
-      } else if (kind === 'coach') {
-        drawerTitle.textContent = 'Offline Sleep Coach';
-        const m = computeMetrics();
-        drawerBody.innerHTML = `
-          <div class="drawer-section">
-            <div class="row-between"><span class="kicker">DAILY STRAIN LOAD</span><span id="drStrainOut" class="mono">${state.strain.toFixed(1)} / 21</span></div>
-            <input id="drStrain" type="range" min="0" max="21" step="0.5" value="${state.strain}" />
-            <div id="drNeedLine" class="mono" style="font-size:13px;">Tonight target: ${fmtDur(m.tonightNeed)} · Bedtime ${fmtClockNoon(m.recBedNoon)}</div>
-          </div>
-          <div class="drawer-section">
-            <span class="kicker">ASK LOCAL DATA (ZERO NETWORK)</span>
-            <div class="btn-row">
-              <button type="button" class="e-btn subtle dr-q" data-q="bedtime">Best bedtime?</button>
-              <button type="button" class="e-btn subtle dr-q" data-q="jetlag">Social jetlag?</button>
-              <button type="button" class="e-btn subtle dr-q" data-q="caffeine">Caffeine cutoff?</button>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <input id="drCoachIn" class="field" placeholder="Ask about your local sleep..." />
-              <button id="drCoachGo" type="button" class="e-btn solid">Ask</button>
-            </div>
-            <p id="drCoachOut" class="note-text">All answers are computed locally from your 14 night dataset.</p>
-          </div>`;
-        document.getElementById('drStrain').oninput = e => {
-          state.strain = Number(e.target.value);
-          renderAll();
-          const mm = computeMetrics();
-          document.getElementById('drStrainOut').textContent = `${state.strain.toFixed(1)} / 21`;
-          document.getElementById('drNeedLine').textContent = `Tonight target: ${fmtDur(mm.tonightNeed)} · Bedtime ${fmtClockNoon(mm.recBedNoon)}`;
-        };
-        const ask = q => {
-          const mm = computeMetrics();
-          const ql = (q || '').toLowerCase();
-          let ans = `Your Phillips SRI is ${mm.sri.toFixed(1)}/100 with ${mm.debt}m recent sleep debt. Keep your wake time steady and get outdoor morning light.`;
-          if (ql.includes('bedtime')) ans = `Target ${fmtDur(mm.tonightNeed)} tonight with bedtime around ${fmtClockNoon(mm.recBedNoon)} to align with your Forger99 DLMO (${fmtHour24(mm.dlmoH)}).`;
-          else if (ql.includes('jetlag')) ans = `Signed social jetlag is ${mm.sjlRel >= 0 ? '+' : ''}${mm.sjlRel}m and weekly sleep loss is ${fmtDur(mm.sLoss)}. Keep weekend wake within 45m of weekdays.`;
-          else if (ql.includes('caffeine')) ans = `At a 5h average half life, stop caffeine 8 to 10 hours before ${fmtClockNoon(mm.recBedNoon)} to keep active caffeine under 40 mg.`;
-          document.getElementById('drCoachOut').textContent = ans;
-        };
-        drawerBody.querySelectorAll('.dr-q').forEach(b => b.onclick = () => ask(b.dataset.q));
-        document.getElementById('drCoachGo').onclick = () => ask(document.getElementById('drCoachIn').value);
-      } else if (kind === 'circadian') {
-        drawerTitle.textContent = 'Circadian Lab';
-        drawerBody.innerHTML = `
-          <div class="drawer-section">
-            <div class="row-between"><span class="kicker">CAFFEINE HALF LIFE (t1/2 = 5H)</span><span id="drCafOut" class="mono">${state.caffeineMg} mg</span></div>
-            <input id="drCafRange" type="range" min="0" max="300" step="15" value="${state.caffeineMg}" />
-            <p id="drCafNote" class="note-text"></p>
-          </div>
-          <div class="drawer-section">
-            <div class="row-between"><span class="kicker">JET LAG TIMEZONE SHIFT</span><span id="drJlOut" class="mono">${state.jetLagShift}h</span></div>
-            <input id="drJlRange" type="range" min="-9" max="9" step="1" value="${state.jetLagShift}" />
-            <p id="drJlNote" class="note-text"></p>
-          </div>`;
-        const updLab = () => {
-          const rem = Math.round(state.caffeineMg * Math.pow(0.5, state.hoursToBed / 5));
-          document.getElementById('drCafOut').textContent = `${state.caffeineMg} mg`;
-          document.getElementById('drCafNote').textContent = `Estimated ${rem} mg active at bedtime (${state.hoursToBed}h elapsed).`;
-          document.getElementById('drJlOut').textContent = `${state.jetLagShift >= 0 ? '+' : ''}${state.jetLagShift}h`;
-          document.getElementById('drJlNote').textContent = state.jetLagShift === 0
-            ? 'No timezone shift active. Seek bright morning outdoor light within 30m of wake.'
-            : (state.jetLagShift > 0
-              ? `Eastward advance (+${state.jetLagShift}h): shift bed 60m earlier per day with bright early morning sun.`
-              : `Westward delay (${state.jetLagShift}h): shift bed 90m later per day with late afternoon outdoor light.`);
-        };
-        document.getElementById('drCafRange').oninput = e => { state.caffeineMg = Number(e.target.value); updLab(); };
-        document.getElementById('drJlRange').oninput = e => { state.jetLagShift = Number(e.target.value); updLab(); };
-        updLab();
-      } else if (kind === 'sound') {
-        drawerTitle.textContent = 'Soundscapes & FFT Monitor';
-        drawerBody.innerHTML = `
-          <div class="drawer-section">
-            <span class="kicker">100% OFFLINE WEB AUDIO SYNTHESIS</span>
-            <div class="btn-row">
-              <button type="button" class="e-btn subtle dr-snd" data-s="brown">Brown Noise</button>
-              <button type="button" class="e-btn subtle dr-snd" data-s="pink">Pink Rain</button>
-              <button type="button" class="e-btn subtle dr-snd" data-s="drone">136Hz Drone</button>
-              <button type="button" class="e-btn" id="drSndStop">Stop</button>
-            </div>
-          </div>
-          <div class="drawer-section">
-            <div class="row-between"><span class="kicker">100 TO 500 HZ FFT SNORE SCAN</span><span id="drFftOut" class="mono">${snoreEvents} events</span></div>
-            <button type="button" class="e-btn solid" id="drFftBtn">${snoreTimer ? 'Stop Local FFT Scan' : 'Start Local FFT Scan'}</button>
-            <p id="drFftNote" class="note-text">400ms ring buffer spectral band ratio in RAM. Zero audio recorded or uploaded.</p>
-          </div>`;
-        const stopAudio = () => {
-          if (mixNode) { try { mixNode.stop(); mixNode.disconnect(); } catch (e) {} mixNode = null; }
-          document.getElementById('tocSoundMeta').textContent = 'IDLE →';
-        };
-        document.getElementById('drSndStop').onclick = stopAudio;
-        drawerBody.querySelectorAll('.dr-snd').forEach(b => b.onclick = () => {
-          stopAudio();
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!mixCtx) mixCtx = new AC();
-          if (mixCtx.state === 'suspended') mixCtx.resume();
-          mixGain = mixCtx.createGain(); mixGain.gain.value = 0.12; mixGain.connect(mixCtx.destination);
-          const k = b.dataset.s;
-          if (k === 'drone') {
-            const osc = mixCtx.createOscillator(); osc.frequency.value = 136.1; osc.connect(mixGain); osc.start(); mixNode = osc;
-          } else {
-            const buf = mixCtx.createBuffer(1, mixCtx.sampleRate * 3, mixCtx.sampleRate);
-            const d = buf.getChannelData(0); let last = 0, b0 = 0, b1 = 0, b2 = 0;
-            for (let i = 0; i < d.length; i++) {
-              const w = Math.random() * 2 - 1;
-              if (k === 'brown') { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
-              else { b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.95 * b2 + w * 0.048; d[i] = (b0 + b1 + b2 + w * 0.04) * 0.9; }
-            }
-            const src = mixCtx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(mixGain); src.start(); mixNode = src;
-          }
-          document.getElementById('tocSoundMeta').textContent = `${k.toUpperCase()} →`;
-        });
-        document.getElementById('drFftBtn').onclick = async () => {
-          if (snoreTimer) {
-            clearInterval(snoreTimer); snoreTimer = null;
-            if (snoreStream) snoreStream.getTracks().forEach(t => t.stop()); snoreStream = null;
-            document.getElementById('drFftBtn').textContent = 'Start Local FFT Scan';
-            return;
-          }
-          try {
-            snoreStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            const AC = window.AudioContext || window.webkitAudioContext;
-            const ctx = new AC();
-            const analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
-            ctx.createMediaStreamSource(snoreStream).connect(analyser);
-            const freq = new Float32Array(analyser.frequencyBinCount);
-            const binHz = ctx.sampleRate / analyser.fftSize;
-            const lo = Math.max(1, Math.floor(100 / binHz)), hi = Math.min(freq.length - 1, Math.ceil(500 / binHz));
-            let streak = 0, lastEv = 0;
-            document.getElementById('drFftBtn').textContent = 'Stop Local FFT Scan';
-            snoreTimer = setInterval(() => {
-              analyser.getFloatFrequencyData(freq);
-              let bp = 0, tp = 1e-12;
-              for (let i = 1; i < freq.length; i++) { const p = Math.pow(10, freq[i] / 10); tp += p; if (i >= lo && i <= hi) bp += p; }
-              const ratio = bp / tp, db = 10 * Math.log10(bp / (hi - lo + 1) + 1e-12);
-              if (ratio > 0.55 && db > -48) { streak++; if (streak >= 3 && Date.now() - lastEv > 15000) { snoreEvents++; lastEv = Date.now(); streak = 0; } } else streak = 0;
-              const out = document.getElementById('drFftOut');
-              if (out) out.textContent = `${snoreEvents} events · ${Math.round(ratio * 100)}%`;
-            }, 400);
-          } catch (e) {
-            document.getElementById('drFftNote').textContent = 'Microphone permission unavailable in this browser context.';
-          }
-        };
-      } else if (kind === 'alarm') {
-        drawerTitle.textContent = 'Smart Alarm & Shifts';
-        drawerBody.innerHTML = `
-          <div class="drawer-section">
-            <span class="kicker">WAKE TARGET &amp; SHIFT ROTATION</span>
-            <input id="drAlarmTime" type="time" class="field" value="${state.alarmTime}" />
-            <select id="drShiftSel" class="field">
-              ${['Standard Mon to Fri','4 On 4 Off','DDNNO Rotation','Pitman 2 2 3'].map(s => `<option ${state.shiftPreset===s?'selected':''}>${s}</option>`).join('')}
-            </select>
-          </div>
-          <div class="drawer-section">
-            <span class="kicker">VACATION PAUSE UNTIL DATE</span>
-            <input id="drVacDate" type="date" class="field" value="${state.vacationUntil}" />
-            <p id="drAlarmNote" class="note-text">Pre bedtime check: local alarm schedule armed with zero cloud dependency.</p>
-          </div>`;
-        const updA = () => {
-          state.alarmTime = document.getElementById('drAlarmTime').value || '07:15';
-          state.shiftPreset = document.getElementById('drShiftSel').value;
-          state.vacationUntil = document.getElementById('drVacDate').value;
-          document.getElementById('drAlarmNote').textContent = state.vacationUntil
-            ? `Repeating alarm paused until ${state.vacationUntil} (${state.shiftPreset}).`
-            : `Armed for ${state.alarmTime} on ${state.shiftPreset}.`;
-          renderAll();
-        };
-        ['drAlarmTime','drShiftSel','drVacDate'].forEach(id => document.getElementById(id).onchange = updA);
-      } else if (kind === 'rituals') {
-        drawerTitle.textContent = 'Rituals, Streak & Dreams';
-        const phases = [['Inhale', 4], ['Hold', 7], ['Exhale', 8]];
-        let pi = 0;
-        drawerBody.innerHTML = `
-          <div class="drawer-section">
-            <div class="row-between"><span class="kicker">4 · 7 · 8 BREATHING PACER</span><button id="drPhaseBtn" type="button" class="e-btn subtle">Next Phase</button></div>
-            <div id="drPhaseOut" class="serif" style="font-size:34px;">Inhale · 4s</div>
-          </div>
-          <div class="drawer-section">
-            <div class="row-between"><span class="kicker">WIND DOWN STREAK</span><span id="drStreakOut" class="mono">${state.streak}d · Best ${state.bestStreak}d</span></div>
-            <button id="drSkipBtn" type="button" class="e-btn subtle ${state.skippedToday?'active':''}">Skip Today (Keep Streak)</button>
-          </div>
-          <div class="drawer-section">
-            <span class="kicker">DREAM &amp; WIND DOWN NOTES</span>
-            <div style="display:flex; gap:8px;">
-              <input id="drDreamIn" class="field" placeholder="Record a morning fragment..." />
-              <button id="drDreamSave" type="button" class="e-btn solid">Save</button>
-            </div>
-            <div id="drDreamList" class="note-text"></div>
-          </div>`;
-        const renderDreams = () => { document.getElementById('drDreamList').innerHTML = state.dreams.map(d => `<div style="padding:6px 0; border-top:1px solid var(--rule);">${d}</div>`).join(''); };
-        renderDreams();
-        document.getElementById('drPhaseBtn').onclick = () => { pi = (pi + 1) % phases.length; document.getElementById('drPhaseOut').textContent = `${phases[pi][0]} · ${phases[pi][1]}s`; };
-        document.getElementById('drSkipBtn').onclick = () => {
-          state.skippedToday = !state.skippedToday;
-          document.getElementById('drSkipBtn').classList.toggle('active', state.skippedToday);
-          document.getElementById('drStreakOut').textContent = state.skippedToday ? `${state.streak}d (Excused) · Best ${state.bestStreak}d` : `${state.streak}d · Best ${state.bestStreak}d`;
-        };
-        document.getElementById('drDreamSave').onclick = () => {
-          const v = document.getElementById('drDreamIn').value.trim();
-          if (!v) return;
-          state.dreams.unshift(v); document.getElementById('drDreamIn').value = ''; persist(); renderDreams();
-        };
-      } else if (kind === 'data') {
-        drawerTitle.textContent = 'Portable Local Data';
-        drawerBody.innerHTML = `
-          <div class="drawer-section">
-            <span class="kicker">EXPORT STANDARDS</span>
-            <div class="btn-row">
-              <button id="drOmhBtn" type="button" class="e-btn">Open mHealth JSON</button>
-              <button id="drIcsBtn" type="button" class="e-btn">.ICS Schedule</button>
-              <button id="drRepBtn" type="button" class="e-btn solid">Clinician Report</button>
-            </div>
-          </div>
-          <div class="drawer-section">
-            <span class="kicker">LOCAL JSON RESTORE &amp; DEMO MODE</span>
-            <label class="e-btn" style="cursor:pointer;">Restore JSON Backup<input id="drImpFile" type="file" accept=".json,application/json" style="display:none;" /></label>
-            <button id="drDemoReset" type="button" class="e-btn subtle">Reset 14 Night Demo Dataset</button>
-            <p id="drDataNote" class="note-text">Zero cloud accounts. Zero trackers. All analytics run locally on your device.</p>
-          </div>`;
-        const dl = (name, mime, text) => {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(new Blob([text], { type: mime }));
-          a.download = name; a.click();
-        };
-        document.getElementById('drOmhBtn').onclick = () => {
-          const payload = state.nights.map(n => ({ schema_id: { namespace: 'omh', name: 'sleep-episode', version: '1.0' }, body: { date: n.date, total_sleep_time: { value: Math.max(0, n.wake - n.onset - n.awake), unit: 'min' }, onset_min_from_noon: n.onset, wake_min_from_noon: n.wake } }));
-          dl('sleepmind-open-mhealth.json', 'application/json', JSON.stringify(payload, null, 2));
-        };
-        document.getElementById('drIcsBtn').onclick = () => {
-          const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SleepMind//Local//EN','BEGIN:VEVENT','SUMMARY:SleepMind Wind Down','DTSTART:20261224T223000','DTEND:20261224T230000','RRULE:FREQ=DAILY','END:VEVENT','END:VCALENDAR'].join('\r\n');
-          dl('sleepmind-bedtime.ics', 'text/calendar', ics);
-        };
-        document.getElementById('drRepBtn').onclick = () => {
-          const m = computeMetrics();
-          const html = `<html><body style="font-family:Georgia,serif;max-width:680px;margin:40px auto;color:#161513;"><h1>SleepMind Clinician Summary</h1><p>Phillips SRI: ${m.sri.toFixed(1)}/100 · Forger99 DLMO: ${fmtHour24(m.dlmoH)} · Signed SJL: ${m.sjlRel}m</p></body></html>`;
-          dl('sleepmind-clinician-report.html', 'text/html', html);
-        };
-        document.getElementById('drImpFile').onchange = async e => {
-          const f = e.target.files?.[0]; if (!f) return;
-          try {
-            const p = JSON.parse(await f.text());
-            const arr = Array.isArray(p) && p[0]?.schema_id?.namespace === 'omh'
-              ? p.map(x => ({ date: x.body.date, day: x.body.date.slice(-2), free: false, onset: x.body.onset_min_from_noon || 720, wake: x.body.wake_min_from_noon || 1155, awake: 8, tags: [] }))
-              : (Array.isArray(p) ? p : null);
-            if (!arr || !arr.length) throw new Error('Invalid JSON');
-            state.nights = arr; persist(); renderAll();
-            document.getElementById('drDataNote').textContent = `Restored ${arr.length} nights from ${f.name}.`;
-          } catch (err) {
-            document.getElementById('drDataNote').textContent = `Restore error: ${err.message}`;
-          }
-        };
-        document.getElementById('drDemoReset').onclick = () => {
-          state.nights = JSON.parse(JSON.stringify(DEFAULT_NIGHTS)); persist(); renderAll();
-          document.getElementById('drDataNote').textContent = 'Restored default 14 night dataset.';
-        };
+    // Check-In & Nap
+    document.querySelectorAll('.rested-opt').forEach(b => b.onclick = () => {
+      st.rested = Number(b.dataset.v);
+      document.querySelectorAll('.rested-opt').forEach(x => x.classList.toggle('active', x === b));
+      document.getElementById('checkInNote').textContent = `Logged morning energy ${st.rested}/5 locally.`;
+    });
+    document.getElementById('quickNapBtn').onclick = () => { adjLast(0, 20); document.getElementById('checkInNote').textContent = 'Added +20m power nap to today recovery balance.'; };
+
+    // Offline Coach
+    const askCoach = q => {
+      const m = computeAll(), ql = (q || '').toLowerCase();
+      let ans = `Phillips SRI is ${m.sri.toFixed(1)}/100 with ${m.debt}m recent debt. Keep your wake anchor steady.`;
+      if (ql.includes('bed')) ans = `Tonight target is ${fmtDur(m.tonightNeed)}. Start wind down 30m before your Forger99 DLMO (${fmtH24(m.dlmoH)}).`;
+      else if (ql.includes('jet')) ans = `Signed social jetlag is ${m.sjlRel >= 0 ? '+' : ''}${m.sjlRel}m and weekly sleep loss is ${fmtDur(m.sLoss)}.`;
+      else if (ql.includes('caf')) ans = `Cut off caffeine 8 to 10 hours before bed so residual levels stay under 40 mg.`;
+      document.getElementById('coachReply').textContent = ans;
+    };
+    document.querySelectorAll('.coach-chip').forEach(b => b.onclick = () => askCoach(b.dataset.q));
+    document.getElementById('coachSendBtn').onclick = () => askCoach(document.getElementById('coachInput').value);
+
+    // Caffeine & Jet Lag
+    document.getElementById('cafRange').oninput = e => {
+      const mg = Number(e.target.value), rem = Math.round(mg * Math.pow(0.5, 8.5 / 5));
+      document.getElementById('cafRemBadge').textContent = `${rem} mg at bed`;
+      document.getElementById('cafDetail').textContent = `Intake ${mg} mg · 8.5h before bed leaves ${rem} mg active at sleep onset.`;
+    };
+    document.getElementById('jlRange').oninput = e => {
+      const h = Number(e.target.value);
+      document.getElementById('jlBadge').textContent = `${h >= 0 ? '+' : ''}${h}h shift`;
+      document.getElementById('jlDetail').textContent = h === 0 ? 'No timezone shift active. Keep morning outdoor light consistent.'
+        : (h > 0 ? `Eastward (+${h}h): shift bed 60m earlier per day with morning sun.` : `Westward (${h}h): shift bed 90m later per day with late afternoon light.`);
+    };
+
+    // Hypnogram Toggle
+    document.querySelectorAll('.hyp-btn').forEach(b => b.onclick = () => {
+      st.hypMode = b.dataset.m;
+      document.querySelectorAll('.hyp-btn').forEach(x => x.classList.toggle('active', x === b));
+      drawHypno();
+    });
+
+    // Alarm & Vacation Pause
+    const updAlarm = () => {
+      const t = document.getElementById('alarmTimeIn').value, sh = document.getElementById('shiftSel').value, vac = document.getElementById('vacDateIn').value;
+      document.getElementById('alarmBadge').textContent = vac ? 'Paused' : 'Armed';
+      document.getElementById('alarmNote').textContent = vac ? `Repeating alarm paused until ${vac} (${sh}).` : `Armed for ${t} on ${sh}.`;
+    };
+    ['alarmTimeIn','shiftSel','vacDateIn'].forEach(id => document.getElementById(id).onchange = updAlarm);
+
+    // Offline Procedural Soundscape Mixer
+    let aCtx = null, aNode = null;
+    const stopSnd = () => {
+      if (aNode) { try { aNode.stop(); aNode.disconnect(); } catch (e) {} aNode = null; }
+      document.querySelectorAll('.snd-pad').forEach(p => p.classList.remove('playing'));
+      document.getElementById('sndBadge').textContent = 'Idle';
+    };
+    document.getElementById('sndStopPad').onclick = stopSnd;
+    document.querySelectorAll('.snd-pad').forEach(p => p.onclick = () => {
+      stopSnd();
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!aCtx) aCtx = new AC(); if (aCtx.state === 'suspended') aCtx.resume();
+      const g = aCtx.createGain(); g.gain.value = 0.12; g.connect(aCtx.destination);
+      const k = p.dataset.s;
+      if (k === 'drone') { const o = aCtx.createOscillator(); o.frequency.value = 136.1; o.connect(g); o.start(); aNode = o; }
+      else {
+        const buf = aCtx.createBuffer(1, aCtx.sampleRate * 3, aCtx.sampleRate), d = buf.getChannelData(0);
+        let l = 0, b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < d.length; i++) {
+          const w = Math.random() * 2 - 1;
+          if (k === 'brown') { l = (l + 0.02 * w) / 1.02; d[i] = l * 3.2; }
+          else { b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.95 * b2 + w * 0.048; d[i] = (b0 + b1 + b2 + w * 0.04) * 0.9; }
+        }
+        const s = aCtx.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(g); s.start(); aNode = s;
       }
-      backdrop.classList.add('open');
-    }
-
-    document.getElementById('drawerCloseBtn').onclick = () => backdrop.classList.remove('open');
-    backdrop.onclick = e => { if (e.target === backdrop) backdrop.classList.remove('open'); };
-    document.querySelectorAll('[data-drawer]').forEach(b => b.onclick = () => openDrawer(b.dataset.drawer));
-
-    document.querySelectorAll('.nav-item').forEach(btn => btn.onclick = () => {
-      document.querySelectorAll('.nav-item').forEach(x => x.classList.toggle('active', x === btn));
-      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${btn.dataset.view}`));
+      p.classList.add('playing');
+      document.getElementById('sndBadge').textContent = k.toUpperCase();
     });
-    document.getElementById('themeCycleBtn').onclick = () => {
-      state.theme = state.theme === 'paper' ? 'atelier' : (state.theme === 'atelier' ? 'nocturne' : 'paper');
-      persist(); renderAll();
+
+    // 100-500 Hz Local FFT Snore Monitor
+    let fftInt = null, fftStr = null, fftEv = 0;
+    document.getElementById('fftToggleBtn').onclick = async () => {
+      if (fftInt) {
+        clearInterval(fftInt); fftInt = null;
+        if (fftStr) fftStr.getTracks().forEach(t => t.stop()); fftStr = null;
+        document.getElementById('fftToggleBtn').textContent = 'Start Local 400ms FFT Scan';
+        return;
+      }
+      try {
+        fftStr = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+        const an = ctx.createAnalyser(); an.fftSize = 2048;
+        ctx.createMediaStreamSource(fftStr).connect(an);
+        const f = new Float32Array(an.frequencyBinCount), hz = ctx.sampleRate / an.fftSize;
+        const lo = Math.max(1, Math.floor(100 / hz)), hi = Math.min(f.length - 1, Math.ceil(500 / hz));
+        let streak = 0, lastEv = 0;
+        document.getElementById('fftToggleBtn').textContent = 'Stop Local FFT Scan';
+        fftInt = setInterval(() => {
+          an.getFloatFrequencyData(f);
+          let bp = 0, tp = 1e-12;
+          for (let i = 1; i < f.length; i++) { const p = Math.pow(10, f[i] / 10); tp += p; if (i >= lo && i <= hi) bp += p; }
+          const r = bp / tp, db = 10 * Math.log10(bp / (hi - lo + 1) + 1e-12);
+          if (r > 0.55 && db > -48) { streak++; if (streak >= 3 && Date.now() - lastEv > 15000) { fftEv++; lastEv = Date.now(); streak = 0; } } else streak = 0;
+          document.getElementById('fftBadge').textContent = `${fftEv} events · ${Math.round(r * 100)}%`;
+        }, 400);
+      } catch (e) { document.getElementById('fftNote').textContent = 'Microphone permission unavailable in this browser context.'; }
     };
-    document.getElementById('calmToggleBtn').onclick = e => {
-      state.calm = !state.calm;
-      e.target.setAttribute('aria-pressed', String(state.calm));
-      renderAll();
-    };
-    document.querySelectorAll('.hypno-btn').forEach(b => b.onclick = () => {
-      state.hypnoMode = b.dataset.hmode;
-      document.querySelectorAll('.hypno-btn').forEach(x => x.classList.toggle('active', x === b));
-      renderHypnogram();
-    });
-    document.querySelectorAll('.hm-btn').forEach(b => b.onclick = () => {
-      state.hmRange = Number(b.dataset.hm);
-      document.querySelectorAll('.hm-btn').forEach(x => x.classList.toggle('active', x === b));
-      renderMatrix();
-    });
 
-    renderAll();
+    // Breathing, Streak & Dreams
+    const ph = ['4·7·8: Inhale 4s', '4·7·8: Hold 7s', '4·7·8: Exhale 8s']; let pi = 0;
+    document.getElementById('breathBtn').onclick = () => { pi = (pi + 1) % 3; document.getElementById('breathBtn').textContent = ph[pi]; };
+    document.getElementById('skipBtn').onclick = () => {
+      st.skipped = !st.skipped;
+      document.getElementById('skipBtn').classList.toggle('active', st.skipped);
+      document.getElementById('streakBadge').textContent = st.skipped ? `${st.streak}d (Excused) · Best ${st.best}d` : `${st.streak}d · Best ${st.best}d`;
+    };
+    document.getElementById('dreamBtn').onclick = () => {
+      const v = document.getElementById('dreamIn').value.trim(); if (!v) return;
+      st.dreams.unshift(v); document.getElementById('dreamIn').value = ''; save(); render();
+    };
+
+    // Exports & Restore
+    const dl = (name, mime, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: mime })); a.download = name; a.click(); };
+    document.getElementById('expOmhBtn').onclick = () => {
+      const p = st.nights.map(n => ({ schema_id: { namespace: 'omh', name: 'sleep-episode', version: '1.0' }, body: { date: n.date, total_sleep_time: { value: Math.max(0, n.wake - n.onset - n.awake), unit: 'min' }, onset_min_from_noon: n.onset, wake_min_from_noon: n.wake } }));
+      dl('sleepmind-open-mhealth.json', 'application/json', JSON.stringify(p, null, 2));
+    };
+    document.getElementById('expIcsBtn').onclick = () => dl('sleepmind-bedtime.ics', 'text/calendar', ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SleepMind//Local//EN','BEGIN:VEVENT','SUMMARY:SleepMind Wind Down','DTSTART:20261224T223000','DTEND:20261224T230000','RRULE:FREQ=DAILY','END:VEVENT','END:VCALENDAR'].join('\r\n'));
+    document.getElementById('expRepBtn').onclick = () => { const m = computeAll(); dl('sleepmind-clinician-report.html', 'text/html', `<html><body style="font-family:-apple-system,sans-serif;max-width:640px;margin:40px auto;"><h1>SleepMind Summary</h1><p>Phillips SRI: ${m.sri.toFixed(1)}/100 · Forger99 DLMO: ${fmtH24(m.dlmoH)} · Signed SJL: ${m.sjlRel}m</p></body></html>`); };
+    document.getElementById('impFileIn').onchange = async e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      try {
+        const p = JSON.parse(await f.text());
+        const arr = Array.isArray(p) && p[0]?.schema_id?.namespace === 'omh' ? p.map(x => ({ date: x.body.date, day: x.body.date.slice(-2), free: false, onset: x.body.onset_min_from_noon || 720, wake: x.body.wake_min_from_noon || 1155, awake: 8 })) : (Array.isArray(p) ? p : null);
+        if (!arr || !arr.length) throw new Error('Invalid JSON');
+        st.nights = arr; save(); render();
+        document.getElementById('dataMsg').textContent = `Restored ${arr.length} nights locally from ${f.name}.`;
+      } catch (err) { document.getElementById('dataMsg').textContent = `Restore failed: ${err.message}`; }
+    };
+    document.getElementById('demoBtn').onclick = () => {
+      st.demo = !st.demo;
+      st.nights = st.demo ? JSON.parse(JSON.stringify(SEED_NIGHTS)) : JSON.parse(JSON.stringify(SEED_NIGHTS.slice(-1)));
+      document.getElementById('demoBtn').textContent = st.demo ? 'Demo Dataset: Active (Switch to Clean Start)' : 'Clean Start: 1 Night (Restore 14 Night Demo)';
+      save(); render();
+    };
+
+    render();
   </script>
 </body>
 </html>
