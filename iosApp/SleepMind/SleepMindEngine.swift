@@ -113,16 +113,30 @@ enum SleepMindEngine {
     }
 
     static func computeTagAssociations(nights: [NightWindow], tags: [String], minSample: Int = 5) -> [TagAssociation] {
-        tags.map { tag in
+        var results: [TagAssociation] = []
+        for tag in tags {
             let yes = nights.filter { $0.tags.contains(tag) }
             let no = nights.filter { !$0.tags.contains(tag) }
             let unlocked = yes.count >= minSample && no.count >= minSample
-            let delta: Int? = unlocked ? Int(round(
-                (yes.map { Double($0.tstMin) }.reduce(0, +) / Double(yes.count)) -
-                (no.map { Double($0.tstMin) }.reduce(0, +) / Double(no.count))
-            )) : nil
-            return TagAssociation(tag: tag, yesCount: yes.count, noCount: no.count, unlocked: unlocked, deltaMinutes: delta)
+            var delta: Int? = nil
+            if unlocked {
+                let yesSum: Double = yes.reduce(0.0) { $0 + Double($1.tstMin) }
+                let noSum: Double = no.reduce(0.0) { $0 + Double($1.tstMin) }
+                let yesAvg: Double = yesSum / Double(yes.count)
+                let noAvg: Double = noSum / Double(no.count)
+                delta = Int(round(yesAvg - noAvg))
+            }
+            results.append(
+                TagAssociation(
+                    tag: tag,
+                    yesCount: yes.count,
+                    noCount: no.count,
+                    unlocked: unlocked,
+                    deltaMinutes: delta
+                )
+            )
         }
+        return results
     }
 
     static func formatClockFromNoon(_ minFromNoon: Double) -> String {
