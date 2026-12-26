@@ -42,19 +42,23 @@ jobs:
         run: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/SleepMind.app Payload/
-          zip -r SleepMind-unsigned.ipa Payload
+          zip -r SleepMind-iOS-Unsigned.ipa Payload
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SleepMind-unsigned-ipa
-          path: iosApp/SleepMind-unsigned.ipa
+          name: SleepMind-iOS-Unsigned-IPA
+          path: iosApp/SleepMind-iOS-Unsigned.ipa
 
       - name: Publish Latest iOS IPA Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-ios
           name: SleepMind iOS IPA (Latest Unsigned)
-          files: iosApp/SleepMind-unsigned.ipa
+          body: |
+            Direct download for iOS 17+ (unsigned IPA for AltStore, SideStore, Sideloadly, or Xcode signing).
+
+            Download `SleepMind-iOS-Unsigned.ipa` below and sign it with your Apple ID via AltStore, SideStore, Sideloadly, or Xcode.
+          files: iosApp/SleepMind-iOS-Unsigned.ipa
           prerelease: false
           make_latest: false

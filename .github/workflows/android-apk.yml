@@ -32,17 +32,24 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --no-daemon
 
+      - name: Prepare named APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk SleepMind-Android.apk
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SleepMind-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: SleepMind-Android-APK
+          path: SleepMind-Android.apk
 
       - name: Publish Latest APK Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-apk
           name: SleepMind Android APK (Latest)
-          files: app/build/outputs/apk/debug/app-debug.apk
+          body: |
+            Direct download for Android (API 26 to 35, Android 8.0 to 15).
+
+            Download `SleepMind-Android.apk` below, open it on your Android device, allow installation from unknown sources when prompted, and install.
+          files: SleepMind-Android.apk
           prerelease: false
           make_latest: true
