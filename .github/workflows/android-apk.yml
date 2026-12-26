@@ -32,14 +32,40 @@ jobs:
       - name: Build Android APK
         run: ./gradlew :app:assembleDebug --no-daemon
 
-      - name: Rename and verify APK
+      - name: Align, sign (v1+v2+v3), and verify SleepMind.apk
         run: |
           APK_SRC=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
-          cp "$APK_SRC" SleepMind.apk
-          ls -lh SleepMind.apk
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -p -f 4 "$APK_SRC" SleepMind-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$HOME/.android/debug.keystore" \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --ks-key-alias androiddebugkey \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out SleepMind.apk \
+            SleepMind-aligned.apk
+          ls -lh SleepMind.apk
           "$BUILD_TOOLS/aapt2" dump badging SleepMind.apk | head -n 15
           "$BUILD_TOOLS/apksigner" verify --verbose SleepMind.apk
+
+      - name: Verify real Android install & launch on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            adb install -r -d SleepMind.apk
+            adb shell pm path com.sleepmind.app
+            adb shell am start -W -n com.sleepmind.app/.MainActivity
+            sleep 4
+            adb shell pidof com.sleepmind.app
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
@@ -62,6 +88,7 @@ jobs:
           body: |
             Direct download for Android (API 26 to 35, Android 8.0 to 15).
 
+            Verified with `aapt2`, `apksigner` (v1+v2+v3), and live Android 14 emulator `adb install` + launch.
             Download `SleepMind.apk` below, open it on your Android device, allow installation from unknown sources when prompted, and install.
           files: SleepMind.apk
           prerelease: false
