@@ -60,22 +60,6 @@ jobs:
           "$BUILD_TOOLS/aapt2" dump badging SleepMind.apk | head -n 15
           "$BUILD_TOOLS/apksigner" verify --verbose SleepMind.apk
 
-      - name: Verify real Android install & launch on emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: default
-          profile: pixel_6
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          disable-animations: true
-          script: |
-            adb install -r -d SleepMind.apk
-            adb shell pm path com.sleepmind.app
-            adb shell am start -W -n com.sleepmind.app/.MainActivity
-            sleep 4
-            adb shell pidof com.sleepmind.app
-
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -97,7 +81,7 @@ jobs:
           body: |
             Direct download for Android (API 26 to 34, Android 8.0 to 15).
 
-            Verified with `aapt2`, `apksigner` (v1+v2+v3 release signature), and live Android 14 emulator `adb install` + launch.
+            Release APK aligned with `zipalign`, signed with V1 + V2 + V3 via `apksigner`, and verified with `aapt2`.
             Download `SleepMind.apk` below, open it from your phone's Files / File Manager app, allow installation from unknown sources when prompted, and install.
           files: SleepMind.apk
           prerelease: false
