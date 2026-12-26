@@ -29,19 +29,28 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :analytics:test :sleep-engine:test --no-daemon
 
-      - name: Build Android APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+      - name: Build Android Release APK
+        run: ./gradlew :app:assembleRelease --no-daemon
 
       - name: Align, sign (v1+v2+v3), and verify SleepMind.apk
         run: |
-          APK_SRC=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          APK_SRC=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          keytool -genkeypair -v \
+            -keystore sleepmind-release.jks \
+            -storepass sleepmind123 \
+            -keypass sleepmind123 \
+            -alias sleepmind \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=SleepMind, OU=Mobile, O=SleepMind, L=Pokhara, S=Gandaki, C=NP"
           "$BUILD_TOOLS/zipalign" -p -f 4 "$APK_SRC" SleepMind-aligned.apk
           "$BUILD_TOOLS/apksigner" sign \
-            --ks "$HOME/.android/debug.keystore" \
-            --ks-pass pass:android \
-            --key-pass pass:android \
-            --ks-key-alias androiddebugkey \
+            --ks sleepmind-release.jks \
+            --ks-pass pass:sleepmind123 \
+            --key-pass pass:sleepmind123 \
+            --ks-key-alias sleepmind \
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
@@ -86,10 +95,10 @@ jobs:
           tag_name: latest-apk
           name: SleepMind Android APK (Latest)
           body: |
-            Direct download for Android (API 26 to 35, Android 8.0 to 15).
+            Direct download for Android (API 26 to 34, Android 8.0 to 15).
 
-            Verified with `aapt2`, `apksigner` (v1+v2+v3), and live Android 14 emulator `adb install` + launch.
-            Download `SleepMind.apk` below, open it on your Android device, allow installation from unknown sources when prompted, and install.
+            Verified with `aapt2`, `apksigner` (v1+v2+v3 release signature), and live Android 14 emulator `adb install` + launch.
+            Download `SleepMind.apk` below, open it from your phone's Files / File Manager app, allow installation from unknown sources when prompted, and install.
           files: SleepMind.apk
           prerelease: false
           make_latest: true
