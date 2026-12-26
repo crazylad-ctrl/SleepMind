@@ -10,10 +10,11 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: SleepMind
-    info:
-      path: SleepMind/Info.plist
+        excludes:
+          - Info.plist
     settings:
       base:
+        INFOPLIST_FILE: SleepMind/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.sleepmind.ios
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"

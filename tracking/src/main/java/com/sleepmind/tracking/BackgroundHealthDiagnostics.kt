@@ -1,4 +1,4 @@
-package com.sleepmind.core.util
+package com.sleepmind.tracking
 
 import android.content.Context
 import android.os.Build
@@ -25,8 +25,6 @@ data class LocalTaskTelemetryEvent(
 
 object BackgroundHealthDiagnostics {
 
-    private val aggressiveOemSet = setOf("xiaomi", "redmi", "poco", "oppo", "realme", "vivo", "huawei", "honor", "oneplus")
-
     fun captureSnapshot(context: Context): BackgroundReliabilitySnapshot {
         val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
         val inDoze = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) pm?.isDeviceIdleMode == true else false
@@ -34,12 +32,11 @@ object BackgroundHealthDiagnostics {
         val ignoringOpt = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             pm?.isIgnoringBatteryOptimizations(context.packageName) == true
         } else true
-        val aggressive = Build.MANUFACTURER.lowercase() in aggressiveOemSet
         return BackgroundReliabilitySnapshot(
             inDozeMode = inDoze,
             powerSaveEnabled = powerSave,
             ignoringBatteryOptimizations = ignoringOpt,
-            needsBatteryWhitelistGuidance = !ignoringOpt && aggressive
+            needsBatteryWhitelistGuidance = !ignoringOpt
         )
     }
 

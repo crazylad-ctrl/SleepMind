@@ -2,7 +2,7 @@ import Foundation
 import HealthKit
 
 /// Codable wrapper for HKQueryAnchor (adapted from StanfordSpezi/SpeziHealthKit, MIT).
-struct SleepQueryAnchor: Codable, Sendable {
+struct SleepQueryAnchor: Codable {
     let hkAnchor: HKQueryAnchor?
 
     init(_ hkAnchor: HKQueryAnchor? = nil) { self.hkAnchor = hkAnchor }
@@ -97,7 +97,7 @@ final class HealthKitManager: ObservableObject {
         guard isAvailable else { return }
         let sleepType = HKCategoryType(.sleepAnalysis)
         let savedAnchor = loadAnchor()
-        let descriptor = HKAnchoredObjectQueryDescriptor<HKCategorySample>(
+        let descriptor = HKAnchoredObjectQueryDescriptor(
             predicates: [.categorySample(type: sleepType)],
             anchor: savedAnchor.hkAnchor
         )
