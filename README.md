@@ -6,14 +6,14 @@ SleepMind is an offline-first, privacy-first passive sleep intelligence app for 
 
 Every push to `main` automatically builds and publishes ready-to-install binaries in this repository's **Releases** section (no login or zip extraction required):
 
-1. **Android APK (`SleepMind-Android.apk`)**: Open **Releases** on the right sidebar and click **`SleepMind-Android.apk`** under **SleepMind Android APK (Latest)**.
+1. **Android APK (`SleepMind.apk`)**: Open **Releases** on the right sidebar and click **`SleepMind.apk`** under **SleepMind Android APK (Latest)**.
 2. **iOS IPA (`SleepMind-iOS-Unsigned.ipa`)**: Open **Releases** and click **`SleepMind-iOS-Unsigned.ipa`** under **SleepMind iOS IPA (Latest Unsigned)**.
 3. **Web App (Installable PWA)**: Enable GitHub Pages from the `/docs` folder (`docs/index.html`) in repository Settings, then open it in Safari or Chrome and tap **Add to Home Screen**.
 
 ## How to Install
 
 ### Android (8.0 to 15 / API 26 to 35)
-1. Download `SleepMind-Android.apk` directly from the **Releases** page on your Android device.
+1. Download `SleepMind.apk` directly from the **Releases** page on your Android device.
 2. Open the downloaded `.apk` in your Files app, allow **Install from unknown sources** if prompted, and tap **Install**.
 3. Open **SleepMind**, tap **Enable Tracking**, and grant **Usage Access** in Android Settings.
 4. Set SleepMind battery usage to **Unrestricted** in Android App Info so background tracking runs reliably overnight.

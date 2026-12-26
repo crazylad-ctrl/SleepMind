@@ -29,9 +29,9 @@
     <application
         android:name=".SleepMindApplication"
         android:allowBackup="false"
-        android:icon="@drawable/ic_sleepmind_launcher"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/ic_sleepmind_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SleepMind">
 
